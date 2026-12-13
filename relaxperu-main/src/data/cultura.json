@@ -1,0 +1,477 @@
+[
+  {
+    "title": "Descubre el antiguo Perú con un mediador",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–17:00 cada hora en español",
+    "venue": "Museo Larco",
+    "district": "Pueblo Libre",
+    "category": "Museos",
+    "price": "S/ 15 + entrada al museo",
+    "url": "https://www.museolarco.org/educacion/recorridos-diarios/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Colección de arte peruano y exposiciones del MALI",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–18:00 · Sáb. hasta 17:00. Cerrado 24, 25 y 31 dic. y 1 ene.",
+    "venue": "Museo de Arte de Lima",
+    "district": "Cercado de Lima",
+    "category": "Museos",
+    "price": "S/ 15 residentes",
+    "url": "https://mali.pe/es/visitas/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Recorrido por Huallamarca",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00",
+    "venue": "Museo de Sitio Huallamarca",
+    "district": "San Isidro",
+    "category": "Museos",
+    "price": "S/ 5",
+    "url": "https://museos.cultura.pe/index.php/museos/museo-de-sitio-huallamarca",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Arte contemporáneo en el MAC Lima",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–19:00. Cerrado 24, 25 y 31 dic. y 1 ene.",
+    "venue": "Museo de Arte Contemporáneo de Lima",
+    "district": "Barranco",
+    "category": "Museos",
+    "price": "S/ 12 residentes",
+    "url": "https://maclima.pe/compra-tu-entrada-2/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Arqueología de Pachacamac",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00 · Dom. hasta 16:00",
+    "venue": "Museo de Sitio Pachacamac",
+    "district": "Lurín",
+    "category": "Museos",
+    "price": "S/ 15",
+    "url": "https://museos.cultura.pe/museos/museo-de-sitio-pachacamac/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Visita al Museo de Arte Italiano",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:30–17:00",
+    "venue": "Museo de Arte Italiano",
+    "district": "Cercado de Lima",
+    "category": "Museos",
+    "price": "S/ 6",
+    "url": "https://museos.cultura.pe/museos/museo-de-arte-italiano",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "El legado de Puruchuco",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00",
+    "venue": "Museo de Sitio Arturo Jiménez Borja – Puruchuco",
+    "district": "Ate",
+    "category": "Museos",
+    "price": "S/ 5",
+    "url": "https://museos.cultura.pe/index.php/node/334",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Visita diurna a Huaca Pucllana",
+    "days": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00",
+    "venue": "Huaca Pucllana",
+    "district": "Miraflores",
+    "category": "Museos",
+    "price": "S/ 15",
+    "url": "https://museos.cultura.pe/index.php/museos/museo-de-sitio-pucllana",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Historia del Perú en Plaza Bolívar",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–19:30",
+    "venue": "Museo Nacional de Arqueología, Antropología e Historia del Perú",
+    "district": "Pueblo Libre",
+    "category": "Museos",
+    "price": "Gratis",
+    "url": "https://museos.cultura.pe/node/373",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Once salas de historia marítima",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–16:00",
+    "venue": "Museo Naval del Perú",
+    "district": "Callao",
+    "category": "Museos",
+    "price": "Por consultar",
+    "url": "https://museos.cultura.pe/museos/museo-naval-del-per%C3%BA-capit%C3%A1n-de-nav%C3%ADo-julio-el%C3%ADas-murgu%C3%ADa",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Visita a la Fortaleza del Real Felipe",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–16:00",
+    "venue": "Museo del Ejército Fortaleza Real Felipe",
+    "district": "Callao",
+    "category": "Museos",
+    "price": "Por consultar",
+    "url": "https://museos.cultura.pe/museos/museo-del-ej%C3%A9rcito-fortaleza-real-felipe",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Huellas de la Lima virreinal",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–18:00",
+    "venue": "Museo de Sitio Bodega y Quadra",
+    "district": "Cercado de Lima",
+    "category": "Museos",
+    "price": "Por consultar",
+    "url": "https://museos.cultura.pe/museos/museo-de-sitio-bodega-y-quadra",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Arte virreinal en el Pedro de Osma",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–18:00 · 23 y 30 dic. hasta 13:00. Cerrado 24, 25 y 31 dic. y 1 ene. Ver otros cierres en la web.",
+    "venue": "Museo Pedro de Osma",
+    "district": "Barranco",
+    "category": "Museos",
+    "price": "S/ 30 nacionales",
+    "url": "https://www.museopedrodeosma.org/planea-tu-visita",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Flora, fauna y minerales del Perú",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00 · Sáb. desde 10:00",
+    "venue": "Museo de Historia Natural de la UNMSM",
+    "district": "Jesús María",
+    "category": "Museos",
+    "price": "S/ 10",
+    "url": "https://museohn.unmsm.edu.pe/visitas.html",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Recorrido por el Lugar de la Memoria",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "10:00–18:00 · Lleva tu documento de identidad",
+    "venue": "Lugar de la Memoria, la Tolerancia y la Inclusión Social",
+    "district": "Miraflores",
+    "category": "Museos",
+    "price": "Gratis",
+    "url": "https://lum.cultura.pe/actividades/visita-el-lum",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Fotografías históricas de Lima en el cerro San Cristóbal",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–17:00",
+    "venue": "Museo de Sitio El Mirador del Cerro San Cristóbal",
+    "district": "Lima",
+    "category": "Museos",
+    "price": "Gratis",
+    "url": "https://museos.cultura.pe/node/340",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Huáscar",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Huáscar",
+    "district": "Villa El Salvador",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-huascar/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Sinchi Roca",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Sinchi Roca",
+    "district": "Comas",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-sinchi-roca/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Wiracocha",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Wiracocha",
+    "district": "San Juan de Lurigancho",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-huiracocha/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Cahuide",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00 · Fines de semana y feriados desde 07:30",
+    "venue": "Club Metropolitano Cahuide",
+    "district": "Ate",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-cahuide/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Lloque Yupanqui",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Lloque Yupanqui",
+    "district": "Los Olivos",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-lloque-yupanqui/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Huayna Cápac",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Huayna Cápac",
+    "district": "San Juan de Miraflores",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-huayna-capac/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Flor de Amancaes",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00 · Fines de semana y feriados desde 07:30",
+    "venue": "Club Metropolitano Flor de Amancaes",
+    "district": "Villa María del Triunfo",
+    "category": "Aire libre",
+    "price": "Por consultar",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-flor-de-amancaes/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Santa Rosa",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Santa Rosa",
+    "district": "Santa Rosa",
+    "category": "Aire libre",
+    "price": "S/ 3 · Fines de semana y feriados S/ 4",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-santa-rosa/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Manco Cápac",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00 · Fines de semana y feriados desde 07:30",
+    "venue": "Club Metropolitano Manco Cápac",
+    "district": "Carabayllo",
+    "category": "Aire libre",
+    "price": "S/ 3 · Fines de semana y feriados S/ 4",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-manco-capac/",
+    "reviewedAt": "2026-12-13"
+  },
+  {
+    "title": "Día de parque en Cápac Yupanqui",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "time": "09:00–18:00",
+    "venue": "Club Metropolitano Cápac Yupanqui",
+    "district": "Rímac",
+    "category": "Aire libre",
+    "price": "S/ 5",
+    "url": "https://www.serpar.gob.pe/clubes-zonales/club-zonal-capac-yupanqui/",
+    "reviewedAt": "2026-12-13"
+  }
+]

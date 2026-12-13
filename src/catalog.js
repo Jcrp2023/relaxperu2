@@ -9,6 +9,30 @@ export const MACRO_NODE_BY_CATEGORY = {
   "travel": "Turismo Regional, Naturaleza & Agendas Municipales"
 };
 export const cities = ['all', 'Lima', 'Cusco', 'Ica', 'Piura', 'Iquitos'];
+export const agendaCategories = ['theater', 'concerts', 'fairs', 'trips', 'art', 'familyPlans', 'outdoors'];
+
+function normalized(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
+}
+
+export function agendaCategory(item) {
+  if (item.agendaCategory) return item.agendaCategory;
+  const clues = normalized([item.title, ...(item.tags || [])].join(' '));
+  if (/\bferias?\b/.test(clues)) return 'fairs';
+  if (item.category === 'travel') return 'trips';
+  if (item.category === 'culture' && /\b(teatro|comedia|obra|escenica|musical)\b/.test(clues)) return 'theater';
+  if (item.category === 'shows') return 'concerts';
+  return 'other';
+}
+
+export function editorialStatus(item) {
+  if (item.status) return item.status;
+  const label = normalized(item.confirmationLabel || '');
+  if (label.startsWith('agotad') || item.tags?.includes('agotado')) return 'sold-out';
+  if (label.startsWith('cancelad')) return 'cancelled';
+  if (label.startsWith('por confirmar')) return 'pending';
+  return item.kind === 'event' ? 'announced' : 'undated';
+}
 
 export function limaDate(date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
@@ -32,7 +56,8 @@ export function dedupeActivities(items) {
   const urls = new Set();
   return items.filter(item => {
     const id = item?.id || '';
-    const url = canonicalSourceUrl(item?.url || '');
+    const base = canonicalSourceUrl(item?.url || '');
+    const url = base && item.slots ? base + '#' + id : base;
     if ((id && ids.has(id)) || (url && urls.has(url))) return false;
     if (id) ids.add(id);
     if (url) urls.add(url);
@@ -65,17 +90,47 @@ function remainingDates(item, now) {
 }
 
 export function upcomingDate(item, today, now) {
-  return remainingDates(item, now).find(date => date >= today) || '';
+  return remainingDates(item, now).filter(date => date >= today).sort()[0] || '';
 }
 
-export function filterActivities(items, { search = '', city = 'all', category = 'all', when = 'all', exactDate = '', favoritesOnly = false, favorites = [] }, today, now) {
-  const needle = search.trim().toLocaleLowerCase();
-  const start = new Date(`${today}T12:00:00Z`);
-  const weekEnd = new Date(start);
-  weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
-  const endOfWeek = weekEnd.toISOString().slice(0, 10);
+export function upcomingDays(item, today, now) {
+  return [...new Set(remainingDates(item, now).filter(day => day >= today))];
+}
+
+export function dayOffset(day, offset) {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
+export function dateWindow(when, today) {
+  if (when === 'today') return [today, today];
+  if (when === 'week') return [today, dayOffset(today, 6)];
+  if (when === 'weekend') {
+    const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
+    const saturday = dayOffset(today, weekday === 0 ? 0 : 6 - weekday);
+    return [saturday, dayOffset(saturday, weekday === 0 ? 0 : 1)];
+  }
+  return [today, '9999-12-31'];
+}
+
+export function filterActivities(items, {
+  district = '', free = '', interest = '', search = '', city = 'all', category = 'all', agenda = 'all', when = 'all', exactDate = '',
+  audience = 'all', age = '', status = 'all', favoritesOnly = false, favorites = []
+}, today, now) {
+  const needle = normalized(search.trim().replace(/^#/,''));
+  const [start, end] = dateWindow(when, today);
   return items.filter(item => {
+    if (free && item.price !== 'Gratis') return false;
+    if (district && item.district !== district) return false;
+    if (interest && item.category !== interest && item.macroNode !== MACRO_NODE_BY_CATEGORY[interest]) return false;
     if (city !== 'all' && item.city !== city) return false;
+    if (agenda !== 'all' && agendaCategory(item) !== agenda) return false;
+    if (status !== 'all' && editorialStatus(item) !== status) return false;
+    if (audience === 'kids' && item.kids !== true) return false;
+    if (audience === 'adult' && !(item.minAge >= 18)) return false;
+    if (audience === 'unknown' && Number.isInteger(item.minAge)) return false;
+    if (age !== '' && (!Number.isInteger(item.minAge) || Number(age) < item.minAge || Number(age) > (item.maxAge ?? Infinity))) return false;
     if (category !== 'all') {
       const macroNode = MACRO_NODE_BY_CATEGORY[category];
       if (!macroNode || item.macroNode !== macroNode) return false;
@@ -84,11 +139,10 @@ export function filterActivities(items, { search = '', city = 'all', category = 
     const dates = remainingDates(item, now);
     if (item.sessions && now && !dates.length) return false;
     if (dates.length && !dates.some(date => date >= today)) return false;
-    if (exactDate && !dates.includes(exactDate)) return false;
-    if (when === 'today' && !dates.includes(today)) return false;
-    if (when === 'week' && !dates.some(date => date >= today && date <= endOfWeek)) return false;
-    if (when === 'explore' && item.kind === 'event') return false;
-    if (needle && ![item.title, item.titleEn, item.description, item.descriptionEn, item.city, item.district, item.venue, ...item.tags].join(' ').toLocaleLowerCase().includes(needle)) return false;
+    if (exactDate && (exactDate < today || !dates.includes(exactDate))) return false;
+    if (['today', 'week', 'weekend'].includes(when) && !dates.some(date => date >= start && date <= end && (!exactDate || date === exactDate))) return false;
+    if (when === 'explore' && (item.kind === 'event' || dates.length)) return false;
+    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
     return true;
   }).sort((a, b) => {
     const ad = upcomingDate(a, today, now) || '9999';
@@ -100,7 +154,7 @@ export function filterActivities(items, { search = '', city = 'all', category = 
 export function safeSourceUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && ['mallaventura.pe', 'rustica.pe', 'pucp.edu.pe', 'mali.pe', 'granteatronacional.pe', 'peru.travel', 'serpar.gob.pe', 'teleticket.com.pe', 'ticketmaster.pe', 'joinnus.com', 'plazanorte.pe', 'laplaza.com.pe', 'muniplibre.gob.pe', 'miraflores.gob.pe', 'apj.org.pe', 'eventos.bnp.gob.pe', 'gob.pe', 'vaope.com', 'aflima.org.pe', 'perumuchogusto.com', 'clubfelinoperuano.com', 'unadqtc.edu.pe', 'crespial.org', 'passline.com', 'rallycaminosdelinca.com'].some(domain => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
+    return parsed.protocol === 'https:' && ['limeo.pe','enlima.pe','calendario.net.pe','eventosenlima.com','miconcierto.pe','livefest.pe','infobae.com','peru.dldk.com','museolarco.org','museos.cultura.pe','maclima.pe','museopedrodeosma.org','museohn.unmsm.edu.pe','lum.cultura.pe','mallaventura.pe', 'rustica.pe', 'pucp.edu.pe', 'mali.pe', 'granteatronacional.pe', 'peru.travel', 'serpar.gob.pe', 'teleticket.com.pe', 'ticketmaster.pe', 'joinnus.com', 'plazanorte.pe', 'laplaza.com.pe', 'muniplibre.gob.pe', 'miraflores.gob.pe', 'apj.org.pe', 'eventos.bnp.gob.pe', 'gob.pe', 'vaope.com', 'aflima.org.pe', 'perumuchogusto.com', 'clubfelinoperuano.com', 'unadqtc.edu.pe', 'crespial.org', 'passline.com', 'rallycaminosdelinca.com', 'eventbrite.com', 'eventbrite.com.pe', 'freewalkingtoursperu.com', 'elcomercio.pe', 'cpl.org.pe', 'monumentalcallao.com', 'municallao.gob.pe', 'visitalima.pe', 'vamoseventos.com'].some(domain => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
   } catch { return false; }
 }
 

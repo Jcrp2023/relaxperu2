@@ -1,124 +1,468 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import classifications from './data/event-classifications.json';
+import areas from './data/directory.json';
+import agenda from './data/agenda.json';
+import cultura from './data/cultura.json';
+import {compileAgenda, nextWeek, openUsually} from './daily';
+import {MACRO_NODE_BY_CATEGORY} from './catalog';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Calendar from './Calendar';
 import { activities } from './data/activities';
+import { localAgenda } from './data/local-agenda';
+import { sources } from './data/sources';
 import autoActivities from './data/auto-activities.json';
 import vaopeActivities from './data/vaope-activities.json';
-import eventClassifications from './data/event-classifications.json';
-import { categories, cities, filterActivities, limaDate, safeSourceUrl, safePosterUrl, upcomingDate, upcomingSessions } from './catalog';
+import {
+  agendaCategories, agendaCategory, dedupeActivities, editorialStatus, filterActivities, limaDate,
+  safePosterUrl, safeSourceUrl, upcomingSessions
+} from './catalog';
+import { calendarCounts, readRoute, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = [...activities, ...autoActivities, ...vaopeActivities].map(item => ({ ...item, ...(eventClassifications[item.id] || {}) }));
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const localActivities = catalogActivities;
+
+const categoryKeys = ['all', ...agendaCategories, 'other'];
+const statusKeys = ['all', 'announced', 'pending', 'sold-out', 'undated'];
+const symbols = { art:'◉',outdoors:'☀',familyPlans:'☆', all: '✧', theater: '◈', concerts: '♫', fairs: '✦', trips: '⌖', other: '✳' };
 
 const copy = {
   es: {
-    explore: 'Explorar', favorites: 'Guardados', how: 'Cómo funciona', eyebrow: 'TU PRÓXIMO PLAN EMPIEZA AQUÍ', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
-    intro: 'Conciertos, cultura, escapadas y momentos para desconectar. Descubre actividades en el Perú desde un solo lugar.', search: 'Busca un concierto, lugar o experiencia', city: 'Ciudad', date: 'Fecha', exactDate: 'Fecha exacta',
-    today: 'Hoy', week: 'Próximos 7 días', anytime: 'Todos los planes', exploreAnytime: 'Para explorar', all: 'Todos', unclassified: 'Por clasificar', classificationNote: 'Las fichas pendientes de clasificación aparecen en “Todos” y en la búsqueda; los filtros de macro-nódulo solo incluyen fichas clasificadas.', shows: 'Música, conciertos y salsódromos', travel: 'Turismo regional, naturaleza y agendas municipales',
-    food: 'Gastronomía, huariques, catas y viñedos', culture: 'Arte, teatro, cines y cultura', family: 'Mascotas y Pet Friendly', wellness: 'Estilo de vida, solteros, K-Pop y geek', sports: 'Deporte, fitness y running clubs', featured: 'Ideas para salir', results: 'planes encontrados', source: 'Fuente',
-    reviewed: 'Enlace revisado', guide: 'Guía de destino', experience: 'Experiencia permanente', event: 'Evento con fecha', view: 'Ver fuente oficial', verify: 'Confirma horarios, cupos y condiciones en la fuente antes de pagar.',
-    noResults: 'Aún no hay planes confirmados para esta búsqueda.', noResultsText: 'Prueba otra ciudad, fecha o categoría. No mostramos eventos sin fecha comprobada.', clear: 'Limpiar filtros',
-    saved: 'Guardado', save: 'Guardar', remove: 'Quitar de guardados', savedEmpty: 'Todavía no has guardado planes.', savedEmptyText: 'Pulsa el corazón en una ficha para encontrarla después en este navegador.',
-    details: 'Ver detalles', close: 'Cerrar', noUpcoming: 'No quedan funciones próximas con horario confirmado.', next: 'Próximas funciones', available: 'Consulta disponibilidad', section: 'UN PLAN PARA CADA MOMENTO', trustTitle: 'Descubre con criterio.',
-    trustText: 'Cada ficha indica su fuente y cuándo se revisó. Los precios, cupos y condiciones se confirman con el organizador.', trust1: 'Explora sin cuenta', trust2: 'Filtra por ciudad, interés y fecha', trust3: 'Continúa en la fuente original',
-    update: 'Catálogo editorial: la información puede cambiar.', legal: 'RelaxPerú ayuda a descubrir planes. La compra o reserva se realiza con el proveedor enlazado; comprueba su identidad, condiciones y medios de pago.', contact: 'Contacto y sugerencias', terms: 'Términos', privacy: 'Privacidad',
-    aboutText: 'Los eventos aparecen solo cuando una fuente indica sus fechas. Las guías y experiencias son ideas para explorar y no garantizan atención ni cupos para hoy.',
-    language: 'Idioma', share: 'Compartir', copied: 'Enlace copiado', missing: 'Esta ficha ya no está disponible.', back: 'Volver al catálogo', allCities: 'Todas las ciudades', interest: 'Encuentra algo que te guste'
+    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
+    location: 'PERÚ · AGENDA DE EVENTOS', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
+    intro: 'Explora obras de teatro, conciertos, ferias y escapadas en Lima y Callao.',
+    cta: 'Explorar agenda', featured: 'Explora la agenda', plan: 'plan', plans: 'planes',
+    all: 'Todos', theater: 'Teatro', concerts: 'Conciertos', fairs: 'Ferias', trips: 'Viajes y tours', other: 'Otros planes',
+    category: 'Categoría', search: 'Buscar un plan, distrito o lugar', city: 'Zona', both: 'Todo el Perú',
+    when: 'Cuándo', anytime: 'Cualquier fecha', today: 'Hoy', week: 'Próximos 7 días', weekend: 'Este fin de semana',
+    undated: 'Sin fecha fija', exactDate: 'Fecha exacta', audience: 'Público', anyAudience: 'Todos los públicos',
+    kids: 'Apto para niños', adult: 'Solo adultos', unknown: 'Edad mínima sin verificar', age: 'Edad del asistente',
+    ageHelp: 'La búsqueda por edad solo incluye fichas con una edad mínima publicada.', ageExample: 'Ej. 8', ageFrom: 'Desde',
+    years: 'años', allAges: 'Todas las edades', status: 'Estado', anyStatus: 'Todos los estados',
+    announced: 'Fecha anunciada', pending: 'Por confirmar', 'sold-out': 'Agotado', cancelled: 'Cancelado',
+    clear: 'Limpiar filtros', noResults: 'No encontramos planes con estos filtros.',
+    noResultsText: 'Cambia la fecha, la zona o el público para ver más opciones.',
+    noSaved: 'Aún no hay planes guardados.', noSavedText: 'Usa el corazón de una ficha para guardarla en este navegador.',
+    noCalendar: 'Elige otro día o ajusta los filtros.', previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente',
+    calendarHint: 'Selecciona un día para ver sus planes. Las experiencias sin fecha fija aparecen en la agenda.',
+    details: 'Ver detalles', save: 'Guardar plan', remove: 'Quitar de guardados', close: 'Cerrar ficha',
+    missing: 'Esta ficha no está disponible.', source: 'Fuente', reviewed: 'Última revisión',
+    schedule: 'Fecha y hora', noUpcoming: 'Sin próximas funciones',
+    verify: 'Consulta horarios, cupos y condiciones directamente en la fuente.', viewSource: 'Abrir fuente original',
+    share: 'Copiar enlace', copied: 'Enlace copiado', shareError: 'No se pudo copiar el enlace.',
+    sourcesIntro: 'Carteleras y organizadores consultados para la revisión editorial de la agenda.',
+    tickets: 'Boletería o plataforma', discovery: 'Descubrimiento', travelSource: 'Turismo', organizer: 'Organizador',
+    joinnus: 'Algunas fichas restringen la consulta. Cuando el recinto confirma una función, indicamos si faltan verificar los cupos.',
+    eventbrite: 'El listado de Lima limita la consulta. Los anuncios sin verificación completa figuran por confirmar.',
+    vamos: 'Enlace de consulta directa a su cartelera.', contact: 'Contacto', terms: 'Términos', privacy: 'Privacidad',
+    legal: 'Las compras y reservas se realizan en la fuente enlazada.', illustrative: 'Imagen IA',
+    clearDay: 'Quitar fecha'
   },
   en: {
-    explore: 'Explore', favorites: 'Saved', how: 'How it works', eyebrow: 'YOUR NEXT PLAN STARTS HERE', heading: 'Break the routine.', highlight: 'Find your plan.',
-    intro: 'Concerts, culture, short trips and moments to unwind. Discover activities in Peru from one place.', search: 'Search concerts, places or experiences', city: 'City', date: 'Date', exactDate: 'Exact date',
-    today: 'Today', week: 'Next 7 days', anytime: 'All plans', exploreAnytime: 'Explore anytime', all: 'All', unclassified: 'Unclassified', classificationNote: 'Unclassified listings remain under “All” and in search; macro-node filters include classified listings only.', shows: 'Music, concerts & salsa clubs', travel: 'Regional travel, nature & municipal events',
-    food: 'Food, huariques, tastings & vineyards', culture: 'Arts, theater, cinema & culture', family: 'Pets & pet-friendly', wellness: 'Lifestyle, singles, K-pop & geek', sports: 'Sports, fitness & running clubs', featured: 'Ideas to go out', results: 'plans found', source: 'Source',
-    reviewed: 'Link reviewed', guide: 'Destination guide', experience: 'Ongoing experience', event: 'Dated event', view: 'Visit official source', verify: 'Confirm times, availability and terms at the source before paying.',
-    noResults: 'No confirmed plans match this search yet.', noResultsText: 'Try another city, date or category. We do not display events without confirmed dates.', clear: 'Clear filters',
-    saved: 'Saved', save: 'Save', remove: 'Remove saved plan', savedEmpty: 'You have no saved plans yet.', savedEmptyText: 'Tap the heart on a card to find it later in this browser.',
-    details: 'View details', close: 'Close', noUpcoming: 'No upcoming shows with a confirmed time remain.', next: 'Upcoming shows', available: 'Check availability', section: 'A PLAN FOR EVERY MOOD', trustTitle: 'Explore with confidence.',
-    trustText: 'Each listing names its source and review date. Check prices, availability and terms with the organizer.', trust1: 'Explore without an account', trust2: 'Filter by city, interest and date', trust3: 'Continue at the original source',
-    update: 'Editorial catalog: information can change.', legal: 'RelaxPerú helps you discover plans. Purchases and bookings take place with the linked provider; check its identity, terms and payment methods.', contact: 'Contact and suggestions', terms: 'Terms', privacy: 'Privacy',
-    aboutText: 'Dated events appear only when a source states their dates. Guides and ongoing experiences are ideas to explore and do not guarantee availability today.',
-    language: 'Language', share: 'Share', copied: 'Link copied', missing: 'This listing is no longer available.', back: 'Back to catalog', allCities: 'All cities', interest: 'Find something you like'
+    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
+    location: 'PERU · EVENTS', heading: 'Break the routine.', highlight: 'Find your next plan.',
+    intro: 'Explore theater, concerts, fairs and getaways in Lima and Callao.',
+    cta: 'Explore listings', featured: 'Explore events', plan: 'plan', plans: 'plans',
+    all: 'All', theater: 'Theater', concerts: 'Concerts', fairs: 'Fairs', trips: 'Trips and tours', other: 'Other plans',
+    category: 'Category', search: 'Search for a plan, district or venue', city: 'Area', both: 'All Peru',
+    when: 'When', anytime: 'Any date', today: 'Today', week: 'Next 7 days', weekend: 'This weekend',
+    undated: 'No fixed date', exactDate: 'Exact date', audience: 'Audience', anyAudience: 'Any audience',
+    kids: 'Suitable for children', adult: 'Adults only', unknown: 'Minimum age unverified', age: 'Attendee age',
+    ageHelp: 'The age filter only includes listings with a published minimum age.', ageExample: 'E.g. 8', ageFrom: 'Ages',
+    years: 'years', allAges: 'All ages', status: 'Status', anyStatus: 'Any status',
+    announced: 'Date announced', pending: 'To be confirmed', 'sold-out': 'Sold out', cancelled: 'Cancelled',
+    clear: 'Reset filters', noResults: 'No plans match these filters.',
+    noResultsText: 'Change the date, area or audience to see more options.',
+    noSaved: 'No saved plans yet.', noSavedText: 'Use the heart on a listing to save it in this browser.',
+    noCalendar: 'Choose another day or adjust the filters.', previousMonth: 'Previous month', nextMonth: 'Next month',
+    calendarHint: 'Choose a day to see its plans. Experiences without a fixed date are in the listings.',
+    details: 'View details', save: 'Save plan', remove: 'Remove saved plan', close: 'Close listing',
+    missing: 'This listing is unavailable.', source: 'Source', reviewed: 'Last reviewed',
+    schedule: 'Date and time', noUpcoming: 'No upcoming performances',
+    verify: 'Check times, availability and conditions directly with the source.', viewSource: 'Open original source',
+    share: 'Copy link', copied: 'Link copied', shareError: 'Could not copy the link.',
+    sourcesIntro: 'Browse the listings and organizers used to check this calendar.',
+    tickets: 'Ticket seller or platform', discovery: 'Discovery', travelSource: 'Tourism', organizer: 'Organizer',
+    joinnus: 'Some listings restrict access. When the venue confirms a show, we indicate if availability is unverified.',
+    eventbrite: 'The Lima listings restrict access. Entries that cannot be fully checked are marked to be confirmed.',
+    vamos: 'Open the event listings directly.', contact: 'Contact', terms: 'Terms', privacy: 'Privacy',
+    legal: 'Buy or book through the linked source.', illustrative: 'AI illustration',
+    clearDay: 'Clear date'
   }
 };
-const glyphs = { shows: '♫', travel: '✳', food: '✦', culture: '◈', family: '♡', wellness: '☼', sports: '⚑', all: '✧' };
-const macroNodeLabelsEn = {
-  'Música, Conciertos & Salsódromos': 'Music, concerts & salsa clubs',
-  'Gastronomía, Huariques, Catas & Viñedos': 'Food, huariques, tastings & vineyards',
-  'Arte, Teatro, Cines & Cultura': 'Arts, theater, cinema & culture',
-  'Estilo de Vida, Solteros, K-Pop & Geek': 'Lifestyle, singles, K-pop & geek',
-  'Mascotas & Pet Friendly': 'Pets & pet-friendly',
-  'Deporte, Fitness & Running Clubs': 'Sports, fitness & running clubs',
-  'Turismo Regional, Naturaleza & Agendas Municipales': 'Regional travel, nature & municipal events',
-};
-function categoryLabel(item, lang, t) {
-  if (item.macroNode) return lang === 'en' ? (macroNodeLabelsEn[item.macroNode] || item.macroNode) : item.macroNode;
-  return t.unclassified;
+
+function readStorage(key) {
+  try {
+    const value = localStorage.getItem(`relaxperu:${key}`);
+    return key === 'lang' && ['es', 'en'].includes(value) ? value : JSON.parse(value);
+  }
+  catch { return null; }
+}
+function saveStorage(key, value) {
+  try { localStorage.setItem(`relaxperu:${key}`, JSON.stringify(value)); }
+  catch { /* Private browsing may disable local storage. */ }
+}
+function itemText(item, key, lang) {
+  return (lang === 'en' && item[`${key}En`]) || item[key];
+}
+function formatDay(iso, lang, options = { day: 'numeric', month: 'short' }) {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { ...options, timeZone: 'America/Lima' })
+    .format(new Date(`${iso}T12:00:00-05:00`));
+}
+function formatSession(iso, lang) {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', {
+    timeZone: 'America/Lima', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'
+  }).format(new Date(iso));
+}
+function ageLabel(item, t) {
+  if (item.minAge === 0) return t.allAges;
+  if (Number.isInteger(item.minAge)) return `${t.ageFrom} ${item.minAge} ${t.years}`;
+  return t.unknown;
 }
 
-function illustration(item) {
-  if (item.category === 'family' && item.tags?.includes('mascotas')) return '/illustrations/wellness.webp';
-  const category = item.category === 'family' || item.category === 'sports' ? 'culture' : item.category;
-  return `/illustrations/${category}.webp`;
-}
-function EventImage({ item, lang, loading = 'lazy' }) {
+function EventImage({ item, t }) {
   const [failed, setFailed] = useState(false);
   const official = item.imageUrl && safePosterUrl(item.imageUrl) && !failed;
-  return <><img src={official ? item.imageUrl : illustration(item)} alt={official ? (lang === 'es' ? `Imagen oficial de ${item.title}` : `Official image for ${item.titleEn}`) : ''} loading={loading} onError={official ? () => setFailed(true) : undefined}/><span className="image-caption">{official ? (lang === 'es' ? `Imagen: ${item.source}` : `Image: ${item.source}`) : (lang === 'es' ? 'Ilustración referencial' : 'Illustrative image')}</span></>;
+  const art = /salsa|cumbia|jazz|orquesta|folclore/i.test(item.title)?7:
+    /navid|christmas|noel/i.test(item.title)&&agendaCategory(item)!=='theater'?8:
+    ({art:3,concerts:0,fairs:2,trips:6,theater:1,outdoors:5,familyPlans:4})[agendaCategory(item)]??6;
+  return <>
+    <img src={official ? item.imageUrl : `/photos/${art}.webp`} alt="" loading="lazy"
+      onError={official ? () => setFailed(true) : undefined}/>
+    <span className="image-caption">{official ? item.source : t.illustrative}</span>
+  </>;
 }
-function ConfirmationNotice({ item, lang }) {
-  if (!item.confirmationLabel) return null;
-  return <p className="detail-notice"><strong>{lang === 'en' ? item.confirmationLabelEn : item.confirmationLabel}</strong>{item.confirmationNote && <span> · {lang === 'en' ? item.confirmationNoteEn : item.confirmationNote}</span>}</p>;
+function Status({ item, t }) {
+  const status = editorialStatus(item);
+  return <span className={`status-pill status-${status}`}>{t[status]}</span>;
 }
-function readSaved() {
-  try { const value = JSON.parse(localStorage.getItem('relaxperu:favorites') || '[]'); return Array.isArray(value) ? value.filter(x => typeof x === 'string') : []; }
-  catch { return []; }
+
+function priceOf(item,lang){
+  const value=item.price;
+  if(!value)return '';
+  return (lang==='en' && ({Gratis:'Free', Consultar:'Check price','Por consultar':'Check price'})[value])||value;
 }
-function formatDay(iso, lang) { return new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { timeZone: 'America/Lima', day: 'numeric', month: 'short' }).format(new Date(`${iso}T12:00:00-05:00`)); }
-function formatSession(iso, lang) { return new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(iso)); }
+function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }) {
+  const detailRoute = { ...route, plan: item.id };
+  return <article className="plan-card">
+    <div className={`card-art ${item.imageUrl ? 'poster-real' : ''}`}>
+      <EventImage item={item} t={t}/>
+      <span className="kind-pill">{t[agendaCategory(item)]}</span>
+      <button type="button" className={`save-button ${saved ? 'is-saved' : ''}`}
+        onClick={() => onSave(item.id)} aria-pressed={saved} aria-label={saved ? t.remove : t.save}>♥</button>
+    </div>
+    <div className="card-content">
+      <p className="card-kicker">{item.city} <span>·</span> {item.district}</p>
+      <h3><a href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
+      <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
+      <p className="card-description">{itemText(item, 'description', lang)}</p>
+      <div className="card-meta">{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
+      <div className="card-bottom"><span className="source-name">{item.source}</span>
+        <a className="card-link" href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
+      </div>
+    </div>
+  </article>;
+}
+
+function Notes({item,lang}){
+  const key='notes:'+item.id;
+  const [data,set]=useState(()=>readStorage(key)||{rating:'',note:''});
+  function edit(field,value){const updated={...data,[field]:value};set(updated);saveStorage(key,updated)}
+  return <details className="personal"><summary>{lang==='es'?'Mi valoración y notas · solo en este navegador':'My rating and notes · this browser only'}</summary>
+    <select aria-label={lang==='es'?'Valoración':'Rating'} value={data.rating} onChange={e=>edit('rating',e.target.value)}><option value="">—</option>{[1,2,3,4,5].map(i=><option key={i} value={i}>{'★'.repeat(i)}</option>)}</select>
+    <textarea placeholder={lang==='es'?'Escribe una nota privada':'Write a private note'} maxLength={1000} value={data.note} onChange={e=>edit('note',e.target.value)}/>
+  </details>
+}
+function Detail({ selectedDay, item, saved, lang, t, today, now, onClose, onSave, onShare }) {
+  const [picked,pick]=useState('');
+  const dialog = useRef(null);
+  useEffect(() => {
+    const node = dialog.current;
+    const opener = document.activeElement;
+    node.showModal();
+    document.body.classList.add('has-dialog');
+    return () => {
+      node.close();
+      document.body.classList.remove('has-dialog');
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, []);
+
+  const sessions = item ? upcomingSessions(item, now) : [];
+  const available=selectedDay?sessions.filter(x=>x.startsWith(selectedDay)):sessions;
+  const chosen=available.includes(picked)?picked:available[0];
+  const ticket= item?.sales?.[chosen] || item?.ticketUrl;
+  return <dialog ref={dialog} className="modal" aria-labelledby="detail-title"
+    onCancel={event => { event.preventDefault(); onClose(); }}
+    onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="modal-shell">
+      <button className="modal-close" type="button" onClick={onClose} aria-label={t.close} autoFocus>×</button>
+      {!item ? <div className="modal-body"><h2 id="detail-title">{t.missing}</h2>
+        <button className="outline-button" type="button" onClick={onClose}>{t.close}</button>
+      </div> : <>
+        <div className={`modal-art ${item.imageUrl ? 'poster-real' : ''}`}><EventImage key={item.id} item={item} t={t}/></div>
+        <div className="modal-body">
+          <p className="card-kicker">{t[agendaCategory(item)]} · {item.city}</p>
+          <h2 id="detail-title">{itemText(item, 'title', lang)}</h2>
+          <div className="card-badges"><Status item={item} t={t}/></div>
+          <p className="modal-description">{itemText(item, 'description', lang)}</p>
+          <div className="detail-facts">
+            {item.price && <div><p><strong>{lang==='es'?'Entrada':'Admission'}</strong><small>{priceOf(item,lang)}</small></p></div>}
+            <div><p><strong>{item.venue || item.city}</strong><small>{item.district}, {item.city}</small></p></div>
+            <div><p><strong>{t.schedule}</strong>
+              <small>{item.scheduleNote ? [item.days?.map(d=>new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,13+d)))).join(', '),itemText(item, 'scheduleNote', lang)].filter(Boolean).join(' · ') : item.sessions
+                ? (item.sessions.filter(x=>x.slice(0,10)>=today).map(session => formatSession(session, lang)).join(' · ') || t.noUpcoming)
+                : item.dates
+                  ? (item.dates.filter(day => day >= today).map(day => [formatDay(day, lang),...(item.slots?.[day]||[])].join(' ')).join(' · ') || t.noUpcoming)
+                  : t.undated}</small></p></div>
+            <div><p><strong>{ageLabel(item, t)}</strong>
+              {item.ageNote && <small>{itemText(item, 'ageNote', lang)}</small>}</p></div>
+            <div><p><strong>{t.source} · {item.source}</strong>
+              {item.reviewedAt && <small>{t.reviewed} · {formatDay(item.reviewedAt, lang, { dateStyle: 'long' })}</small>}</p></div>
+          </div>
+          <Notes key={item.id} item={item} lang={lang}/>
+          <p className="detail-notice">{itemText(item, 'confirmationNote', lang) || t.verify}</p>
+          <div className="modal-actions">
+            {safeSourceUrl(ticket)&&<a href={ticket} target="_blank" rel="noopener noreferrer" className="primary-button">{lang==='es'?'Entradas en':'Tickets at'} {new URL(ticket).hostname.replace(/^(www|compra)\./,'')} ↗</a>}
+            {item.venue && <a className="outline-button" target="_blank" rel="noopener noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([item.venue,item.district,item.city,'Perú'].join(', '))}>{lang==='es'?'Cómo llegar':'Directions'} ↗</a>}
+            {available.length>1 && <label className="agenda-field"><span>{lang==='es'?'Función para agendar':'Showtime to save'}</span><select value={chosen} onChange={e=>pick(e.target.value)}>{available.map(time=><option key={time} value={time}>{formatSession(time,lang)}</option>)}</select></label>}
+            {available.length>0 && <a className="outline-button" target="_blank" rel="noopener noreferrer" href={'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:item.title,location:[item.venue,item.district,item.city].join(', '),details:ticket||item.url,dates:[0,60].map(min=>new Date(Date.parse(chosen)+min*60000).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z').join('/')})}>{lang==='es'?'Agendar inicio (1 h)':'Calendar (1 h)'}</a>}
+            {safeSourceUrl(item.url) && item.url!==ticket && <a href={item.url} target="_blank" rel="noopener noreferrer" className="primary-button">{t.viewSource} ↗</a>}
+            {safeSourceUrl(item.referenceUrl) && <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer" className="outline-button">{item.referenceSource} ↗</a>}
+            <button className="outline-button" type="button" aria-pressed={saved} onClick={() => onSave(item.id)}>♡ {saved ? t.remove : t.save}</button>
+            <button className="outline-button" type="button" onClick={onShare}>{t.share}</button>
+          </div>
+        </div>
+      </>}
+    </div>
+  </dialog>;
+}
+
+function SourceDirectory({ t }) {
+  const [query,setQuery]=useState('');
+  const norm=x=>x.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  const matching=areas.filter(a=>norm([a.title,...a.links.flat()].join(' ')).includes(norm(query.trim())));
+  const es=t===copy.es;
+  return <section id="planes" className="container catalog" aria-labelledby="sources-title">
+    <div className="catalog-top"><h2 id="sources-title">{t.sources}<span className="heading-dot">.</span></h2>
+      <p className="catalog-subtitle">{t.sourcesIntro}</p></div>
+    <div className="directory">
+      <h3>{es?'Explora las 22 áreas de interés':'Explore 22 areas of interest'}</h3>
+      <p>{es?'Consulta la programación de cada entidad. Los enlaces de este directorio no cuentan como eventos.':'Check each provider’s schedule. Directory links are excluded from event totals.'}</p>
+      <label className="agenda-field"><span>{es?'Buscar tema o fuente':'Search topic or source'}</span><input type="search" value={query} placeholder="K-pop, Cusco, ballet…" onChange={e=>setQuery(e.target.value)}/></label>
+      {!matching.length && <p>{es?'Prueba con otro término.':'Try a different term.'}</p>}
+      {matching.map(a=><details key={a.title} open={!!query}><summary>{a.title}</summary>{a.links.map(([name,url])=><a href={url} key={url} rel="noopener noreferrer" target="_blank">{name} ↗</a>)}</details>)}
+    </div>
+    <div className="source-grid">{sources.filter(source => safeSourceUrl(source.url)).map(source => <article className="source-card" key={source.name}>
+      <p>{t[source.type]}</p><h3><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} <span aria-hidden="true">↗</span></a></h3>
+      {source.note && <p>{t[source.note]}</p>}
+    </article>)}</div>
+  </section>;
+}
 
 export default function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem('relaxperu:lang') === 'en' ? 'en' : 'es');
-  const [search, setSearch] = useState('');
-  const [city, setCity] = useState('all');
-  const [category, setCategory] = useState('all');
-  const [when, setWhen] = useState('all');
-  const [exactDate, setExactDate] = useState('');
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [favorites, setFavorites] = useState(readSaved);
-  const [selected, setSelected] = useState(() => new URLSearchParams(location.search).get('plan'));
+  const [lang, setLang] = useState(() => readStorage('lang') === 'en' ? 'en' : 'es');
+  const [route, setRoute] = useState(() => readRoute(location.search));
+  const [favorites, setFavorites] = useState(() => {
+    const ids = readStorage('favorites');
+    return Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : [];
+  });
+  const [compact,setCompact]=useState(()=>readStorage('compact')===true);
+  const [advanced,expand]=useState(()=>Boolean(route.city!=='all'||route.status!=='all'||route.age||route.interest||route.audience!=='all'));
+  const [allDay,setAllDay]=useState(true);
   const [toast, setToast] = useState('');
   const [now, setNow] = useState(() => new Date());
-  useEffect(() => { const timer = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(timer); }, []);
-  const t = copy[lang]; const today = limaDate(now);
-  const visible = useMemo(() => filterActivities(catalogActivities, { search, city, category, when, exactDate, favoritesOnly, favorites }, today, now), [search, city, category, when, exactDate, favoritesOnly, favorites, today, now]);
-  const detail = catalogActivities.find(item => item.id === selected);
-  useEffect(() => { localStorage.setItem('relaxperu:lang', lang); document.documentElement.lang = lang; }, [lang]);
-  useEffect(() => { localStorage.setItem('relaxperu:favorites', JSON.stringify(favorites)); }, [favorites]);
-  useEffect(() => { const sync = () => setSelected(new URLSearchParams(location.search).get('plan')); window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync); }, []);
+  const t = copy[lang];
+  const today = limaDate(now);
+  const dayStart=useMemo(()=>new Date(today+'T00:00:00-05:00'),[today]);
+  const clock=allDay?dayStart:now;
+  const districts=useMemo(()=>[...new Set(filterActivities(localActivities,{city:route.city},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city]);
+  const favoritesOnly = route.view === 'guardados';
+  const inCalendar = route.view === 'calendario';
+  const currentMonth = today.slice(0, 7);
+  const month = [currentMonth, route.month || route.exactDate.slice(0, 7)].sort().at(-1);
+  const detail = route.plan ? catalogActivities.find(item => item.id === route.plan) : null;
+
   useEffect(() => {
-    if (!selected) return;
-    const onEsc = event => { if (event.key === 'Escape') openDetail(null); };
-    document.addEventListener('keydown', onEsc); document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', onEsc); document.body.style.overflow = ''; };
-  }, [selected]);
-  useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 2500); return () => clearTimeout(timer); }, [toast]);
-  function openDetail(id) { const url = new URL(location.href); if (id) url.searchParams.set('plan', id); else url.searchParams.delete('plan'); history.pushState({}, '', url); setSelected(id); }
-  function toggleSaved(id) { setFavorites(previous => previous.includes(id) ? previous.filter(x => x !== id) : [...previous, id]); }
-  function reset() { setSearch(''); setCity('all'); setCategory('all'); setWhen('all'); setExactDate(''); setFavoritesOnly(false); }
-  async function share(item) {
-    const url = new URL(location.href); url.searchParams.set('plan', item.id);
-    try { if (navigator.share) await navigator.share({ title: item.title, url: url.href }); else { await navigator.clipboard.writeText(url.href); setToast(t.copied); } }
-    catch (error) { if (error.name !== 'AbortError') setToast(lang === 'es' ? 'No se pudo compartir' : 'Could not share'); }
+    const sync = () => setRoute(readRoute(location.search));
+    window.addEventListener('popstate', sync);
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => { window.removeEventListener('popstate', sync); clearInterval(timer); };
+  }, []);
+  useEffect(() => { saveStorage('lang', lang); document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { saveStorage('favorites', favorites); }, [favorites]);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(''), 2500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+  useEffect(() => {
+    if (location.search && !new URLSearchParams(location.search).has('plan')) {
+      document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
+  const visible = useMemo(
+    () => filterActivities(localActivities, { ...route, favorites, favoritesOnly }, today, clock)
+      .filter(item => route.status === 'cancelled' || editorialStatus(item) !== 'cancelled'),
+    [route, favorites, favoritesOnly, today, clock]
+  );
+  const counts = useMemo(() => {
+
+    const matches = filterActivities(localActivities, { ...route, favorites, favoritesOnly, when:inCalendar?route.when:'all', exactDate: '' }, today, clock)
+      .filter(item => route.status === 'cancelled' || editorialStatus(item) !== 'cancelled');
+    return calendarCounts(matches, today, clock, inCalendar?route.when:"all");
+  }, [route, inCalendar, today, clock, favorites, favoritesOnly]);
+  const firstTime=(item,day)=>item.slots?.[day]?.find(time=>!item.sessions||Date.parse(day+'T'+time+':00-05:00')>clock.getTime())||'';
+  const results = visible.map(item => ({
+    item,
+    day: route.exactDate || visibleDays(item, today, clock, route.when).find(date => !inCalendar || date.startsWith(month))
+  }));
+  const shown = inCalendar ? results.filter(result => result.day) : results;
+  const sortKey=({day,item})=>{
+    const h=firstTime(item,day);
+    const started=day===today && h && Date.parse(day+'T'+h+':00-05:00')<=now.getTime();
+    return (day||'9999')+(started?'2':h?'0':'1')+h;
+  };
+  shown.sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||a.item.title.localeCompare(b.item.title,lang));
+
+  const selected=route.exactDate || (route.when==='today'?today:'');
+  const extras=selected && selected>=today ? filterActivities(localActivities.filter(x=>openUsually(x,selected)),{...route,exactDate:'',when:'all',favorites,favoritesOnly},today,clock):[];
+  const es=lang==='es';
+  const extraFilters=['city','age','interest','status','audience','when','exactDate'].filter(k=>route[k]!==routeDefaults[k]).length;
+  function update(next, { replace = false, scroll = false } = {}) {
+    const href = routeHref(next);
+    if (href !== `${location.pathname}${location.search}${location.hash}`) {
+      const state = next.plan && !route.plan && !replace ? { openedPlan: true } : {};
+      history[replace ? 'replaceState' : 'pushState'](state, '', href);
+    }
+    setRoute(next);
+    if (scroll) requestAnimationFrame(() => document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' }));
   }
-  const kindLabel = item => item.kind === 'event' ? t.event : item.kind === 'guide' ? t.guide : t.experience;
-  function Card({ item }) {
-    const date = upcomingDate(item, today, now); const title = lang === 'en' ? item.titleEn : item.title;
-    return <article className="plan-card"><div className={`card-art ${item.imageUrl ? 'poster-real' : ''}`}><EventImage item={item} lang={lang}/><span className="kind-pill">{kindLabel(item)}</span><button className={`save-button ${favorites.includes(item.id) ? 'is-saved' : ''}`} onClick={() => toggleSaved(item.id)} aria-label={favorites.includes(item.id) ? t.remove : t.save} title={favorites.includes(item.id) ? t.remove : t.save}>♥</button></div><div className="card-content"><p className="card-kicker">{categoryLabel(item, lang, t)} <span>·</span> {item.city}</p><h3>{title}</h3><ConfirmationNotice item={item} lang={lang}/><p className="card-description">{lang === 'en' ? item.descriptionEn : item.description}</p><div className="card-meta"><span>⌖ {item.district}</span><span>◷ {date ? formatDay(date, lang) : t.available}</span></div><div className="card-bottom"><span className="source-name">{t.source}: {item.source}</span><button className="card-link" onClick={() => openDetail(item.id)}>{t.details} <span aria-hidden="true">↗</span></button></div></div></article>;
+  function link(event, next, scroll = false) {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    update(next, { scroll });
   }
+  function patch(values, replace = false) { update({ ...route, ...values }, { replace }); }
+  function navRoute(view) {
+    return ['fuentes', 'guardados'].includes(view) ? { ...routeDefaults, view } : { ...route, view, plan: '' };
+  }
+  function save(id) {
+    setFavorites(previous => previous.includes(id) ? previous.filter(saved => saved !== id) : [...previous, id]);
+  }
+  async function share() {
+    const url = new URL(routeHref({ plan: route.plan }), location.origin);
+    try { await navigator.clipboard.writeText(url.href); setToast(t.copied); }
+    catch { setToast(t.shareError); }
+  }
+  function closeDetail() {
+    if (history.state?.openedPlan) history.back();
+    else patch({ plan: '' }, true);
+  }
+
   return <>
-    <header className="site-header"><div className="container header-inner"><a className="brand" href="/" onClick={event => { event.preventDefault(); reset(); openDetail(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="RelaxPerú"><span className="brand-mark">✳</span><span>relax<span>perú</span><i>.</i></span></a><nav aria-label="Principal"><a href="#planes" onClick={() => setFavoritesOnly(false)}>{t.explore}</a><a href="#planes" onClick={() => setFavoritesOnly(true)}>{t.favorites}{favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a><a className="nav-how" href="#como-funciona">{t.how}</a></nav><button className="lang-button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label={t.language}>{lang === 'es' ? 'EN' : 'ES'} ↗</button></div></header>
-    <main><section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/>{t.eyebrow}</p><h1>{t.heading}<br/><em>{t.highlight}</em></h1><p className="hero-intro">{t.intro}</p><a className="primary-button" href="#planes">{t.explore} <span aria-hidden="true">→</span></a><div className="hero-proof"><span className="proof-icons">✦ ✳ ✺</span><span>{t.trust1}</span></div></div><div className="hero-visual" aria-hidden="true"><img src="/illustrations/hero.webp" alt="" fetchPriority="high"/><span className="hero-illustration-caption">{lang === 'es' ? 'Ilustración referencial' : 'Illustrative image'}</span></div></div></section>
-    <section id="planes" className="catalog container"><div className="catalog-top"><div><p className="eyebrow small">{t.section}</p><h2>{favoritesOnly ? t.favorites : t.featured}<span className="heading-dot">.</span></h2></div><p className="catalog-subtitle">{t.trustText}</p></div><div className="filter-panel"><label className="search-field"><span className="sr-only">{t.search}</span><span aria-hidden="true">⌕</span><input value={search} onChange={event => setSearch(event.target.value)} placeholder={t.search}/>{search && <button onClick={() => setSearch('')} aria-label={t.clear}>×</button>}</label><label className="select-field"><span aria-hidden="true">⌖</span><span className="sr-only">{t.city}</span><select value={city} onChange={event => setCity(event.target.value)}><option value="all">{t.allCities}</option>{cities.slice(1).map(value => <option key={value} value={value}>{value === 'Ica' ? 'Ica / Pisco' : value}</option>)}</select></label><label className="select-field"><span aria-hidden="true">◷</span><span className="sr-only">{t.date}</span><select value={when} onChange={event => { setWhen(event.target.value); setExactDate(''); }}><option value="all">{t.anytime}</option><option value="today">{t.today}</option><option value="week">{t.week}</option><option value="explore">{t.exploreAnytime}</option></select></label><label className="date-field"><span>{t.exactDate}</span><input type="date" min={today} value={exactDate} onChange={event => { setExactDate(event.target.value); if (event.target.value) setWhen('all'); }} aria-label={t.exactDate}/>{exactDate && <button type="button" onClick={() => setExactDate('')} aria-label={t.clear}>×</button>}</label></div><div className="category-list" aria-label={t.interest}>{categories.map(value => <button key={value} className={category === value ? 'category active' : 'category'} onClick={() => setCategory(value)} aria-pressed={category === value}><span aria-hidden="true">{glyphs[value]}</span>{t[value]}</button>)}</div><p className="classification-note">{t.classificationNote}</p><div className="results-header"><p><strong>{visible.length}</strong> {t.results}</p>{favoritesOnly && <button className="text-button" onClick={() => setFavoritesOnly(false)}>{t.back}</button>}</div>{visible.length ? <div className="cards-grid">{visible.map(item => <Card key={item.id} item={item}/>)}</div> : <div className="empty-state"><span className="empty-icon">{favoritesOnly ? '♡' : '⌕'}</span><h3>{favoritesOnly && favorites.length === 0 ? t.savedEmpty : t.noResults}</h3><p>{favoritesOnly && favorites.length === 0 ? t.savedEmptyText : t.noResultsText}</p><button className="outline-button" onClick={reset}>{t.clear} →</button></div>}</section>
-    <section id="como-funciona" className="trust-section"><div className="container trust-grid"><div><p className="eyebrow small">RELAXPERÚ</p><h2>{t.trustTitle}</h2><p>{t.aboutText}</p></div><div className="steps"><div><span>01</span><p>{t.trust1}</p></div><div><span>02</span><p>{t.trust2}</p></div><div><span>03</span><p>{t.trust3}</p></div></div></div></section></main>
-    <footer className="site-footer"><div className="container footer-inner"><div><span className="footer-brand">relaxperú<span>.</span></span><p>{t.update}</p><p className="footer-links"><a href="/contacto.html">{t.contact}</a><a href="/terminos.html">{t.terms}</a><a href="/privacidad.html">{t.privacy}</a></p></div><p>{t.legal}</p><span>© {new Date().getFullYear()} RelaxPerú</span></div></footer>
-    {selected && <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) openDetail(null); }}><div className="modal" role="dialog" aria-modal="true" aria-label={detail ? (lang === 'en' ? detail.titleEn : detail.title) : t.missing}><button className="modal-close" onClick={() => openDetail(null)} aria-label={t.close}>×</button>{detail ? <><div className={`modal-art ${detail.imageUrl ? 'poster-real' : ''}`}><EventImage key={detail.id} item={detail} lang={lang} loading="eager"/></div><div className="modal-body"><p className="card-kicker">{categoryLabel(detail, lang, t)} · {detail.city}</p><h2>{lang === 'en' ? detail.titleEn : detail.title}</h2><ConfirmationNotice item={detail} lang={lang}/><p className="modal-description">{lang === 'en' ? detail.descriptionEn : detail.description}</p><div className="detail-facts"><div><span>⌖</span><p><strong>{detail.venue}</strong><small>{detail.district}, {detail.city}</small></p></div><div><span>◷</span><p><strong>{detail.sessions ? t.next : kindLabel(detail)}</strong><small>{detail.sessions ? (upcomingSessions(detail, now).map(x => formatSession(x, lang)).join(' · ') || t.noUpcoming) : detail.dates ? detail.dates.filter(x => x >= today).map(x => formatDay(x, lang)).join(' · ') : detail.startDate ? `${formatDay(detail.startDate, lang)} – ${formatDay(detail.endDate, lang)}` : t.available}</small></p></div><div><span>↗</span><p><strong>{t.source}: {detail.source}</strong><small>{t.reviewed}: {formatDay(detail.reviewedAt, lang)}</small></p></div></div><p className="detail-notice">{t.verify}</p><div className="modal-actions">{safeSourceUrl(detail.url) && <a href={detail.url} target="_blank" rel="noopener noreferrer" className="primary-button">{t.view} ↗</a>}<button className="outline-button" onClick={() => toggleSaved(detail.id)}>♡ {favorites.includes(detail.id) ? t.saved : t.save}</button><button className="icon-action" onClick={() => share(detail)} aria-label={t.share} title={t.share}>↗</button></div></div></> : <div className="modal-body"><h2>{t.missing}</h2><button className="primary-button" onClick={() => openDetail(null)}>{t.back}</button></div>}</div></div>}
+    <header className="site-header">
+      <div className="container header-inner">
+        <a className="brand" href="/" aria-label="RelaxPerú"><span className="brand-mark">✳</span><span>relax<span>perú</span><i>.</i></span></a>
+        <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+          {[['agenda', 'explore'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
+            key={view} href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}
+            aria-current={route.view === view ? 'page' : undefined}>{t[name]}{view === 'guardados' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a>)}
+        </nav>
+        <button className="lang-button" type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label={t.language}>{lang === 'es' ? 'EN' : 'ES'}</button>
+      </div>
+    </header>
+    <main>
+      {route.view === 'fuentes' ? <SourceDirectory t={t}/> : <>
+        {route.view === 'agenda' && <section className="hero">
+          <div className="container hero-grid">
+            <div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/>{t.location}</p>
+              <h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>
+              <p className="hero-intro">{es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
+              <div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
+              <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>
+            </div>
+            <div className="hero-visual" aria-hidden="true"><img src="/illustrations/hero.webp" alt="" fetchPriority="high"/><span className="hero-illustration-caption">{t.illustrative}</span></div>
+          </div>
+        </section>}
+        <section id="planes" className="catalog container">
+          <div className="catalog-top">
+            <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
+            <a href="/contacto.html" className="text-button">{es?'＋ Proponer un evento':'＋ Suggest an event'}</a>
+            <div className="view-switch">
+              {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
+                href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}>
+                {view === 'agenda' ? t.explore : t.calendar}
+              </a>)}
+            </div>
+          </div>
+          {!inCalendar && <div className="day-strip">{nextWeek(today).map((day,i)=>{
+            const count=counts.get(day)||0;
+            return <button key={day} aria-pressed={selected===day} onClick={()=>patch({when:'all',exactDate:selected===day?'':day,month:day.slice(0,7)})}>
+              <strong>{i===0?t.today:formatDay(day,lang,{weekday:'short',day:'numeric'})}</strong>
+              <span>{count} {count===1?(es?'evento':'event'):(es?'eventos':'events')}</span></button>
+          })}</div>}
+          <div className="category-list"  aria-label={t.category}>
+            {categoryKeys.map(key => <a key={key} className={route.agenda === key ? 'category active' : 'category'}
+              aria-current={route.agenda === key ? 'true' : undefined} href={routeHref({ ...route, agenda: key }, '#planes')}
+              onClick={event => link(event, { ...route, agenda: key })}><span aria-hidden="true">{symbols[key]}</span>{t[key]}</a>)}
+          </div>
+          <div className={advanced?'filter-panel expanded':'filter-panel'}>
+            <button className="filter-trigger" aria-expanded={advanced} onClick={()=>expand(!advanced)}>{es?'Más filtros':'More filters'} {extraFilters>0?'('+extraFilters+')':''} {advanced?'−':'+'}</button>
+            <label className="agenda-field search-control"><span>{t.search}</span>
+              <input type="search" placeholder={es?"Artista, evento o lugar":"Artist, event or venue"} value={route.search} maxLength={160} onChange={event => patch({ search: event.target.value }, true)}/></label>
+            <label className="agenda-field"><span>{t.city}</span><select value={route.city} onChange={event => patch({ city: event.target.value,district:'' })}>
+              <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Iquitos</option></select></label>
+            <label className="agenda-field"><span>{t.when}</span><select value={route.when} onChange={event => patch({ when: event.target.value, exactDate: '' })}>
+              {['all', 'today', 'weekend', 'week', 'explore'].map(key => <option key={key} value={key}>{key === 'all' ? t.anytime : key === 'explore' ? t.undated : t[key]}</option>)}
+            </select></label>
+            <label className="agenda-field"><span>{t.exactDate}</span><input type="date" min={today} value={route.exactDate}
+              onChange={event => patch({ exactDate: event.target.value, month: event.target.value.slice(0, 7), when: 'all' })}/></label>
+            <label className="agenda-field"><span>{t.audience}</span><select value={route.audience} onChange={event => patch({ audience: event.target.value })}>
+              {['all', 'kids', 'adult', 'unknown'].map(key => <option key={key} value={key}>{key === 'all' ? t.anyAudience : t[key]}</option>)}
+            </select></label>
+            <label className="agenda-field"><span>{t.age}</span><input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={3} value={route.age}
+              placeholder={t.ageExample} aria-describedby="age-help"
+              onChange={event => { const age = event.target.value; if (/^\d{0,3}$/.test(age) && Number(age) <= 120) patch({ age }, true); }}/></label>
+            <label className="agenda-field"><span>{t.status}</span><select value={route.status} onChange={event => patch({ status: event.target.value })}>
+              {statusKeys.map(key => <option key={key} value={key}>{key === 'all' ? t.anyStatus : t[key]}</option>)}
+            </select></label>
+            <label className="agenda-field"><span>{es?'Distrito':'District'}</span><select value={route.district} onChange={e=>patch({district:e.target.value})}><option value="">{t.all}</option>{districts.map(d=><option key={d}>{d}</option>)}</select></label>
+            <label className="agenda-field"><span>{es?'Interés':'Interest'}</span><select value={route.interest} onChange={e=>patch({interest:e.target.value})}><option value="">{t.all}</option>{Object.entries(MACRO_NODE_BY_CATEGORY).map(([k,v],i)=><option key={k} value={k}>{es?v:['Music','Food','Culture','Lifestyle','Pets','Sports','Tourism'][i]}</option>)}</select></label>
+            <label className="agenda-field"><span>{es?'Precio':'Price'}</span><select value={route.free} onChange={e=>patch({free:e.target.value})}><option value="">{t.all}</option><option value="1">{es?'Solo gratis':'Free only'}</option></select></label>
+            <button className="text-button clear-filters"  type="button" onClick={() => {setAllDay(true);update({ ...routeDefaults, view: route.view })}}>{t.clear}</button>
+            <small className="filter-help" id="age-help">{t.ageHelp}</small>
+          </div>
+          {inCalendar && <Calendar month={month} today={today} selected={route.exactDate} counts={counts} lang={lang} t={t}
+            onMonth={(value, toToday) => patch({ month: value, exactDate: toToday ? today : '', ...(toToday ? { when: 'all' } : {}) })}
+            onDay={day => patch({ exactDate: route.exactDate === day ? '' : day, month })}/>}
+          <div className="results-header">
+            <div className="mode-switch">
+              <button aria-pressed={!compact} onClick={()=>{setCompact(false);saveStorage('compact',false)}}>{es?'Tarjetas':'Cards'}</button>
+              <button aria-pressed={compact} onClick={()=>{setCompact(true);saveStorage('compact',true)}}>{es?'Lista':'List'}</button>
+            </div>
+            {(!selected||selected===today)&&<label className="clock"><input type="checkbox" checked={!allDay} onChange={()=>setAllDay(!allDay)}/>{es?'Ocultar funciones ya iniciadas':'Hide past showtimes'}</label>}
+            <p aria-live="polite"><strong>{shown.length}</strong> {shown.length === 1 ? t.plan : t.plans}
+              {route.exactDate && <span> · {formatDay(route.exactDate, lang, { dateStyle: 'long' })}</span>}</p>
+            {extras.length>0&&<a href="#visitas" className="text-button">{extras.length} {es?"visitas habituales":"regular visits"} ↓</a>}
+            {route.exactDate && <button className="text-button" type="button" onClick={() => patch({ exactDate: '' })}>{t.clearDay} ×</button>}
+          </div>
+          {shown.length ? <div className={compact?'cards-grid compact':'cards-grid'}>{shown.map(({ item, day }) => <Card clock={clock} now={now} key={item.id} item={item} route={route} saved={favorites.includes(item.id)}
+            date={day} lang={lang} t={t} onSave={save} onRoute={link}/>)}</div>
+            : <div className="empty-state"><h3>{favoritesOnly && !favorites.length ? t.noSaved : t.noResults}</h3>
+              <p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
+          {extras.length>0 && <section id="visitas" className="visits"><h2>{es?'Visitas con horario habitual':'Regular visiting hours'} · {extras.length}</h2>
+            <p>{es?'Confirma horarios y cierres especiales antes de salir. Estas visitas se cuentan aparte.':'Check hours and closures before visiting. These are counted separately.'}</p>
+            {extras.map(({id,title,price,scheduleNote,district})=><a key={id} href={routeHref({...route,plan:id})} onClick={e=>link(e,{...route,plan:id})}><strong>{title} ↗</strong><span>{district} · {scheduleNote}</span><b>{priceOf({price},lang)}</b></a>)}
+          </section>}
+        </section>
+      </>}
+    </main>
+    <footer className="site-footer"><div className="container footer-inner">
+      <div><span className="footer-brand">relaxperú<span>.</span></span><p className="footer-links"><a href="/contacto.html">{t.contact}</a><a href="/terminos.html">{t.terms}</a><a href="/privacidad.html">{t.privacy}</a></p></div>
+      <p>{t.legal}</p><span>© {Number(today.slice(0, 4))} RelaxPerú</span>
+    </div></footer>
+    {route.plan && <Detail selectedDay={selected} item={detail} saved={favorites.includes(route.plan)} lang={lang} t={t} today={today} now={now}
+      onClose={closeDetail} onSave={save} onShare={share}/>}
     {toast && <div role="status" className="toast">{toast}</div>}
   </>;
 }
