@@ -4,6 +4,7 @@ import Visitors, {VisitorArt} from './Visitors';
 import {topics, tourismTopic, touristActivities} from './tourism';
 import classifications from './data/event-classifications.json';
 import areas from './data/directory.json';
+import regiones from './data/regiones.json';
 import agenda from './data/agenda.json';
 import cultura from './data/cultura.json';
 import {compileAgenda, nextWeek, openUsually} from './daily';
@@ -21,7 +22,7 @@ import {
 } from './catalog';
 import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...regiones,...cultura]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
@@ -250,7 +251,9 @@ function SourceDirectory({ t }) {
   const matching=areas.filter(a=>norm([a.title,...a.links.flat()].join(' ')).includes(norm(query.trim())));
   const es=t===copy.es;
   return <section id="planes" className="container catalog" aria-labelledby="sources-title">
-    <div className="catalog-top"><h2 id="sources-title">{t.sources}<span className="heading-dot">.</span></h2>
+    <nav aria-label={es?'Organizadores':'Organizers'} style={{display:'flex',flexWrap:'wrap',gap:10,marginBottom:18}}>
+{[['eventos','Publica tu evento','Submit an event','#176448'],['alianzas','Colabora con nosotros','Partner with us','#5930ad'],['publicidad','Promociona tu negocio','Advertise with us','#a63d08']].map(([key,label,en,color])=><a key={key} href={'/contacto.html?tipo='+key} style={{background:color,color:'white',fontWeight:700,borderRadius:22,padding:'10px 16px',textDecoration:'none'}}>{es?label:en} ↗</a>)}</nav>
+<div className="catalog-top"><h2 id="sources-title">{t.sources}<span className="heading-dot">.</span></h2>
       <p className="catalog-subtitle">{t.sourcesIntro}</p></div>
     <div className="directory">
       <h3>{es?'Explora las 22 áreas de interés':'Explore 22 areas of interest'}</h3>
@@ -407,7 +410,7 @@ export default function App() {
           {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
             <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : ['sports','familyPlans'].includes(route.agenda)?t[route.agenda]:t.featured}<span className="heading-dot">.</span></h2>
-            <a href="/contacto.html?tipo=eventos" className="text-button">{es?'＋ Publica tu evento':'＋ Submit an event'}</a>
+            
             <div className="view-switch">
               {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
                 href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}>
@@ -431,7 +434,7 @@ export default function App() {
             <label className="agenda-field search-control"><span>{t.search}</span>
               <input type="search" placeholder={es?"Artista, evento o lugar":"Artist, event or venue"} value={route.search} maxLength={160} onChange={event => patch({ search: event.target.value }, true)}/></label>
             <label className="agenda-field"><span>{t.city}</span><select value={route.city} onChange={event => patch({ city: event.target.value,district:'' })}>
-              <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Iquitos</option></select></label>
+              <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Iquitos</option>{[...new Set(catalogActivities.map(x=>x.city))].filter(x=>x&&!['Lima','Callao','Cusco','Ica','Piura','Iquitos'].includes(x)).sort().map(x=><option key={x}>{x}</option>)}</select></label>
             <label className="agenda-field" hidden={touring}><span>{t.when}</span><select value={route.when} onChange={event => patch({ when: event.target.value, exactDate: '' })}>
               {['all', 'today', 'weekend', 'week', 'explore'].map(key => <option key={key} value={key}>{key === 'all' ? t.anytime : key === 'explore' ? t.undated : t[key]}</option>)}
             </select></label>
@@ -497,3 +500,4 @@ export default function App() {
     {toast && <div role="status" className="toast">{toast}</div>}
   </>;
 }
+
