@@ -1,3 +1,4 @@
+import Visitors, {VisitorArt} from './Visitors';
 import {topics, tourismTopic, touristActivities} from './tourism';
 import classifications from './data/event-classifications.json';
 import areas from './data/directory.json';
@@ -122,6 +123,7 @@ function ageLabel(item, t) {
 function EventImage({ item, t }) {
   const [failed, setFailed] = useState(false);
   const official = item.imageUrl && safePosterUrl(item.imageUrl) && !failed;
+  if(!official && tourismTopic(item))return <><VisitorArt item={item}/><span className="image-caption">{t.illustrative}</span></>;
   const art = /salsa|cumbia|jazz|orquesta|folclore/i.test(item.title)?7:
     /navid|christmas|noel/i.test(item.title)&&agendaCategory(item)!=='theater'?8:
     ({art:3,concerts:0,fairs:2,trips:6,theater:1,outdoors:5,familyPlans:4})[agendaCategory(item)]??6;
@@ -155,7 +157,7 @@ function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }
       <h3><a href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
       <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
       <p className="card-description">{itemText(item, 'description', lang)}</p>
-      <div className="card-meta">{!date && item.topic && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
+      <div className="card-meta">{!date && (item.topic||route.view==="turistas") && item.scheduleNote && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
       <div className="card-bottom"><span className="source-name">{item.source}</span>
         <a className="card-link" href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
       </div>
@@ -276,6 +278,7 @@ export default function App() {
   const dayStart=useMemo(()=>new Date(today+'T00:00:00-05:00'),[today]);
   const clock=allDay?dayStart:now;
   const touring = route.view==='turistas';
+  const visitorItems=useMemo(()=>touring ? filterActivities(localActivities,{},today,clock).filter(x=>tourismTopic(x)&&editorialStatus(x)!=='cancelled') : [],[touring,today,clock]);
   const pool = useMemo(()=>touring ? localActivities.filter(x=>tourismTopic(x) && (!route.topic||tourismTopic(x)===route.topic)) : localActivities,[touring,route.topic]);
   const districts=useMemo(()=>[...new Set(filterActivities(pool,{city:route.city},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city,pool]);
   const favoritesOnly = route.view === 'guardados';
@@ -298,7 +301,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    if (location.search && !new URLSearchParams(location.search).has('plan')) {
+    if (location.search && !new URLSearchParams(location.search).has('plan') && readRoute(location.search).view!=='turistas') {
       document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' });
     }
   }, []);
@@ -338,7 +341,8 @@ export default function App() {
       history[replace ? 'replaceState' : 'pushState'](state, '', href);
     }
     setRoute(next);
-    if (scroll) requestAnimationFrame(() => document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' }));
+    if(scroll && next.view==='turistas')window.scrollTo(0,0);
+    else if (scroll) requestAnimationFrame(() => document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' }));
   }
   function link(event, next, scroll = false) {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -382,14 +386,16 @@ export default function App() {
               <h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>
               <p className="hero-intro">{es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
               <div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
+              <a href={routeHref(navRoute('turistas'))} onClick={event=>link(event,navRoute('turistas'),true)}>{es?'Guía turística':'Travel guide'} ↗</a>
               <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>
             </div>
             <div className="hero-visual" aria-hidden="true"><img src="/illustrations/hero.webp" alt="" fetchPriority="high"/><span className="hero-illustration-caption">{t.illustrative}</span></div>
           </div>
         </section>}
         <section id="planes" className="catalog container">
+          {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
-            <h2>{touring ? (es?'Perú para turistas':'Explore Peru') : favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
+            <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
             <a href="/contacto.html" className="text-button">{es?'＋ Proponer un evento':'＋ Suggest an event'}</a>
             <div className="view-switch">
               {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
@@ -398,12 +404,6 @@ export default function App() {
               </a>)}
             </div>
           </div>
-          {touring ? <section className="visitor-panel" aria-label={t.tourists}>
-            <p>{es?'Elige una experiencia. Antes de salir, confirma el horario y los cupos con el operador.':'Choose an experience. Check opening hours and availability with the operator before you go.'}</p>
-            <div>{[['',[t.all,t.all]],...Object.entries(topics)].map(([key,names])=>
-              <a key={key} aria-current={route.topic===key?'true':undefined} href={routeHref({...routeDefaults,view:'turistas',topic:key},'#planes')}
-                onClick={event=>link(event,{...routeDefaults,view:'turistas',topic:key})}>{names[es?0:1]}</a>)}</div>
-          </section> : <>
           {!inCalendar && <div className="day-strip">{nextWeek(today).map((day,i)=>{
             const count=counts.get(day)||0;
             return <button key={day} aria-pressed={selected===day} onClick={()=>patch({when:'all',exactDate:selected===day?'':day,month:day.slice(0,7)})}>
@@ -415,7 +415,6 @@ export default function App() {
               aria-current={route.agenda === key ? 'true' : undefined} href={routeHref({ ...route, agenda: key }, '#planes')}
               onClick={event => link(event, { ...route, agenda: key })}><span aria-hidden="true">{symbols[key]}</span>{t[key]}</a>)}
           </div>
-          </>}
           <div className={advanced?'filter-panel expanded':'filter-panel'}>
             <button className="filter-trigger" aria-expanded={advanced} onClick={()=>expand(!advanced)}>{es?'Más filtros':'More filters'} {extraFilters>0?'('+extraFilters+')':''} {advanced?'−':'+'}</button>
             <label className="agenda-field search-control"><span>{t.search}</span>
@@ -442,10 +441,12 @@ export default function App() {
             <button className="text-button clear-filters"  type="button" onClick={() => {setAllDay(true);update({ ...routeDefaults, view: route.view })}}>{t.clear}</button>
             <small className="filter-help" id="age-help">{t.ageHelp}</small>
           </div>
+          </>}
           {inCalendar && <Calendar month={month} today={today} selected={route.exactDate} counts={counts} lang={lang} t={t}
             onMonth={(value, toToday) => patch({ month: value, exactDate: toToday ? today : '', ...(toToday ? { when: 'all' } : {}) })}
             onDay={day => patch({ exactDate: route.exactDate === day ? '' : day, month })}/>}
           <div className="results-header">
+            {touring&&<h2 className="trip-results">{route.topic?topics[route.topic][es?0:1]:es?'Todos los planes':'All experiences'}</h2>}
             <div className="mode-switch">
               <button aria-pressed={!compact} onClick={()=>{setCompact(false);saveStorage('compact',false)}}>{es?'Tarjetas':'Cards'}</button>
               <button aria-pressed={compact} onClick={()=>{setCompact(true);saveStorage('compact',true)}}>{es?'Lista':'List'}</button>
@@ -459,7 +460,7 @@ export default function App() {
           {shown.length ? <div className={compact?'cards-grid compact':'cards-grid'}>{shown.map(({ item, day }) => <Card clock={clock} now={now} key={item.id} item={item} route={route} saved={favorites.includes(item.id)}
             date={day} lang={lang} t={t} onSave={save} onRoute={link}/>)}</div>
             : extras.length ? null : <div className="empty-state"><h3>{favoritesOnly && !favorites.length ? t.noSaved : t.noResults}</h3>
-              <p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
+              {touring&&<button className="text-button" onClick={()=>update(navRoute('turistas'))}>{t.clear}</button>}<p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
           {extras.length>0 && <section id="visitas" className="visits"><h2>{es?'Visitas con horario habitual':'Regular visiting hours'} · {extras.length}</h2>
             <p>{es?'Confirma horarios y cierres especiales antes de salir. Estas visitas se cuentan aparte.':'Check hours and closures before visiting. These are counted separately.'}</p>
             {extras.map(({id,title,price,scheduleNote,district})=><a key={id} href={routeHref({...route,plan:id})} onClick={e=>link(e,{...route,plan:id})}><strong>{title} ↗</strong><span>{district} · {scheduleNote}</span><b>{priceOf({price},lang)}</b></a>)}
