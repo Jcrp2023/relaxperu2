@@ -1,0 +1,54 @@
+import {randomUUID,createHmac,timingSafeEqual} from 'node:crypto';
+const limits={type:15,name:95,email:150,phone:32,title:115,category:100,date:120,place:160,price:100,audience:140,map:360,media:360,social:360,link:360,message:1000};
+export function validate(body){
+ if(!body||body.trap||body.consent!==true)return;
+ const data={};
+ for(const [k,max] of Object.entries(limits)){
+  const s=body[k]??'';
+  if(typeof s!=='string'||s.length>max)return;
+  data[k]=s.trim();
+ }
+ if(!['contacto','eventos','turismo','alianzas','publicidad','correccion'].includes(data.type)||!data.name||!data.title||data.message.length<10||!/^\S+@[^@\s]+\.[^@\s]+$/.test(data.email))return;
+ if(['eventos','turismo'].includes(data.type)&&['category','place','date','price','link','audience'].some(k=>!data[k]))return;
+ if(data.type==='correccion'&&!data.link)return;
+ for(const k of ['link','media','map','social'])if(data[k]){
+  try{const u=new URL(data[k]);if(u.protocol!=='https:'||u.username||u.password)return}catch{return}
+ }
+ return data;
+}
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','private, no-store');
+ const {KV_REST_API_URL:url,KV_REST_API_TOKEN:token,RELAX_ADMIN_KEY:key}=process.env;
+ const fail=n=>res.status(n).json({ok:false});
+ if(!url?.startsWith('https://')||!token||!key||key.length<32)return fail(503);
+ async function db(...args){
+  const r=await fetch(url,{method:'POST',headers:{authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(5000)});
+  const j=await r.json();if(!r.ok||j.error)throw Error();return j.result;
+ }
+ try{
+  if(req.method!=='GET'&&!/^application\/json\b/.test(req.headers['content-type']||''))return fail(415);
+  if(req.method==='POST'){
+   const fields=validate(req.body);if(!fields)return fail(400);
+   const client=createHmac('sha256',key).update(req.headers['x-real-ip']||req.socket?.remoteAddress||'unknown').digest('hex');
+   const n=await db('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],600) end;return n",1,'rp:limit:'+client);
+   if(n>8)return fail(429);
+   const id=randomUUID(),now=Date.now(),record={id,created:new Date(now).toISOString(),status:'pendiente',...fields};
+   const ok=await db('EVAL',"redis.call('ZREMRANGEBYSCORE',KEYS[1],0,ARGV[1]-2592000000);redis.call('ZADD',KEYS[1],ARGV[1],ARGV[2]);return redis.call('SET',KEYS[2],ARGV[3],'EX',2592000)",2,'rp:index','rp:'+id,now,id,JSON.stringify(record));
+   if(ok!=='OK')return fail(503);
+   return res.status(201).json({id});
+  }
+  const a=Buffer.from(req.headers.authorization||''),b=Buffer.from('Bearer '+key);
+  if(a.length!==b.length||!timingSafeEqual(a,b))return fail(401);
+  if(req.method==='GET'){
+   const offset=Math.max(0,parseInt(req.query?.offset,10)||0);
+   const ids=await db('ZREVRANGEBYSCORE','rp:index','+inf',Date.now()-2592000000,'LIMIT',offset,51);
+   const rows=ids.length?await db('MGET',...ids.slice(0,50).map(id=>'rp:'+id)):[];
+   return res.json({rows:rows.filter(Boolean).map(s=>JSON.parse(s)),more:ids.length>50});
+  }
+  if(req.method!=='PATCH')return fail(405);
+  const {id,status}=req.body||{};
+  if(!/^[a-f0-9-]{36}$/.test(id)||!['aprobada','rechazada','pendiente'].includes(status))return fail(400);
+  const result=await db('EVAL',"local v=redis.call('GET',KEYS[1]);if not v then return 0 end;local o=cjson.decode(v);o.status=ARGV[1];return redis.call('SET',KEYS[1],cjson.encode(o),'KEEPTTL')",1,'rp:'+id,status);
+  return result?res.json({ok:true}):fail(404);
+ }catch{return fail(503)}
+}

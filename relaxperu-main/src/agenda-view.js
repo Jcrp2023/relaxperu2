@@ -9,7 +9,7 @@ export const routeDefaults = {
 const allowed = {
   topic:Object.keys(topics), view: ['turistas','agenda', 'calendario', 'guardados', 'fuentes'],
   agenda: ['all', ...agendaCategories, 'other'],
-  city: ['all', 'Lima', 'Callao', 'Cusco', 'Ica', 'Piura', 'Iquitos'],
+  city: ['all', 'Lima', 'Callao', 'Cusco', 'Ica', 'Piura', 'Iquitos', 'Chiclayo', 'Arequipa', 'Huancayo', 'Trujillo', 'Ayacucho', 'Cajamarca', 'Chachapoyas', 'Huaraz', 'Abancay', 'Huancavelica', 'Huánuco', 'Puerto Maldonado', 'Moquegua', 'Cerro de Pasco', 'Puno', 'Tarapoto', 'Tacna', 'Tumbes', 'Pucallpa', 'Moyobamba'],
   when: ['all', 'today', 'week', 'weekend', 'explore'],
   audience: ['all', 'kids', 'adult', 'unknown'],
   status: ['all', 'announced', 'pending', 'sold-out', 'cancelled', 'undated']
@@ -77,3 +77,4 @@ export function calendarCounts(items, today, now, when) {
   }
   return counts;
 }
+
