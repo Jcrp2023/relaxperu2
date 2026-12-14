@@ -10,7 +10,7 @@ test('Falla cerrada, autorización y recepción con almacenamiento simulado',asy
  const res={setHeader(){},status(n){this.code=n;return this},json(v){this.value=v}};
  const req={headers:{'content-type':'application/json'},method:'GET'};
  delete process.env.RELAX_ADMIN_KEY;await handler(req,res);assert.equal(res.code,503);
- Object.assign(process.env,{RELAX_ADMIN_KEY:'x'.repeat(32),UPSTASH_REDIS_REST_TOKEN:'test',UPSTASH_REDIS_REST_URL:'https://example.org'});
+ Object.assign(process.env,{RELAX_ADMIN_KEY:'x'.repeat(32),KV_REST_API_TOKEN:'test',KV_REST_API_URL:'https://example.org'});
  await handler(req,res);assert.equal(res.code,401);
  let calls=0;global.fetch=async(_,opts)=>{const a=JSON.parse(opts.body);calls++;return {ok:true,json:async()=>({result:calls===1?1:'OK'})}};
  await handler({...req,body,method:'POST'},res);assert.equal(res.code,201);assert.ok(res.value.id);assert.equal(calls,2)

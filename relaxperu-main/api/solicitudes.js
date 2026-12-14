@@ -18,7 +18,7 @@ export function validate(body){
 }
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
- const {UPSTASH_REDIS_REST_URL:url,UPSTASH_REDIS_REST_TOKEN:token,RELAX_ADMIN_KEY:key}=process.env;
+ const {KV_REST_API_URL:url,KV_REST_API_TOKEN:token,RELAX_ADMIN_KEY:key}=process.env;
  const fail=n=>res.status(n).json({ok:false});
  if(!url?.startsWith('https://')||!token||!key||key.length<32)return fail(503);
  async function db(...args){
