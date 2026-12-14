@@ -9,7 +9,7 @@ export const routeDefaults = {
 const allowed = {
   topic:Object.keys(topics), view: ['turistas','agenda', 'calendario', 'guardados', 'fuentes'],
   agenda: ['all', ...agendaCategories, 'other'],
-  city: ['all', 'Lima', 'Callao', 'Cusco', 'Ica', 'Piura', 'Iquitos'],
+  city: ['all', 'Lima', 'Callao', 'Trujillo', 'Tarapoto', 'Tacna', 'Puno', 'Otuzco', 'Mollendo', 'Juliaca', 'Huancayo', 'Concepción', 'Chimbote', 'Ayacucho', 'Arequipa', 'Cusco', 'Ica', 'Piura', 'Iquitos'],
   when: ['all', 'today', 'week', 'weekend', 'explore'],
   audience: ['all', 'kids', 'adult', 'unknown'],
   status: ['all', 'announced', 'pending', 'sold-out', 'cancelled', 'undated']
