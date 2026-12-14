@@ -1,12 +1,13 @@
+import {topics} from './tourism.js';
 import { agendaCategories, dateWindow, dayOffset, upcomingDays } from './catalog.js';
 
 export const routeDefaults = {
-  free:'', interest:'', district:'', view: 'agenda', agenda: 'all', city: 'all', when: 'all', exactDate: '',
+  topic:'', free:'', interest:'', district:'', view: 'agenda', agenda: 'all', city: 'all', when: 'all', exactDate: '',
   audience: 'all', age: '', status: 'all', search: '', month: '', plan: ''
 };
 
 const allowed = {
-  view: ['agenda', 'calendario', 'guardados', 'fuentes'],
+  topic:Object.keys(topics), view: ['turistas','agenda', 'calendario', 'guardados', 'fuentes'],
   agenda: ['all', ...agendaCategories, 'other'],
   city: ['all', 'Lima', 'Callao', 'Cusco', 'Ica', 'Piura', 'Iquitos'],
   when: ['all', 'today', 'week', 'weekend', 'explore'],
@@ -14,7 +15,7 @@ const allowed = {
   status: ['all', 'announced', 'pending', 'sold-out', 'cancelled', 'undated']
 };
 const params = {
-  free:'gratis', interest:'tema', district:'distrito', view: 'vista', agenda: 'categoria', city: 'ciudad', when: 'cuando', exactDate: 'fecha',
+  topic:'ruta', free:'gratis', interest:'tema', district:'distrito', view: 'vista', agenda: 'categoria', city: 'ciudad', when: 'cuando', exactDate: 'fecha',
   audience: 'publico', age: 'edad', status: 'estado', search: 'q', month: 'mes', plan: 'plan'
 };
 

@@ -172,3 +172,11 @@ dialog.modal::backdrop { background: #152c35b0; }
 .compact .source-name{max-width:160px;font-size:12px}.compact .card-bottom{min-width:126px}
 .hero h1 em{margin-left:.06em}
 @media(max-width:900px){.compact .card-bottom{display:none}}
+
+.visitor-panel{background:linear-gradient(118deg,#17295a,#5630af);border-radius:22px;color:white;padding:clamp(16px,3vw,30px);margin-bottom:16px}
+.visitor-panel p{margin:0 0 18px;line-height:1.5;color:white}
+.visitor-panel div{display:flex;flex-wrap:wrap;gap:9px}
+.visitor-panel a{display:inline-flex;align-items:center;padding:10px 15px;border-radius:24px;border:1px solid #ffffff75;font-weight:700;font-size:14px;color:#fff}
+.visitor-panel a:hover,.visitor-panel a[aria-current]{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.filter-panel [hidden]{display:none!important}
+@media(max-width:850px){.header-inner{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}.site-header nav{order:3;flex-basis:100%;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}.visitor-panel a{font-size:13px;padding:9px 11px}}

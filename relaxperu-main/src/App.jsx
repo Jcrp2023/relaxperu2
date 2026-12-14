@@ -1,3 +1,4 @@
+import {topics, tourismTopic, touristActivities} from './tourism';
 import classifications from './data/event-classifications.json';
 import areas from './data/directory.json';
 import agenda from './data/agenda.json';
@@ -17,7 +18,7 @@ import {
 } from './catalog';
 import { calendarCounts, readRoute, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
@@ -26,7 +27,7 @@ const symbols = { art:'◉',outdoors:'☀',familyPlans:'☆', all: '✧', theate
 
 const copy = {
   es: {
-    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
+    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', tourists:'Turistas', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
     location: 'PERÚ · AGENDA DE EVENTOS', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
     intro: 'Explora obras de teatro, conciertos, ferias y escapadas en Lima y Callao.',
     cta: 'Explorar agenda', featured: 'Explora la agenda', plan: 'plan', plans: 'planes',
@@ -57,7 +58,7 @@ const copy = {
     clearDay: 'Quitar fecha'
   },
   en: {
-    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
+    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', tourists:'Visitors', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
     location: 'PERU · EVENTS', heading: 'Break the routine.', highlight: 'Find your next plan.',
     intro: 'Explore theater, concerts, fairs and getaways in Lima and Callao.',
     cta: 'Explore listings', featured: 'Explore events', plan: 'plan', plans: 'plans',
@@ -138,14 +139,14 @@ function Status({ item, t }) {
 function priceOf(item,lang){
   const value=item.price;
   if(!value)return '';
-  return (lang==='en' && ({Gratis:'Free', Consultar:'Check price','Por consultar':'Check price'})[value])||value;
+  return (lang==='en' && ({'S/ 100 (adulto)':'S/ 100 (adult)','S/ 80 (adulto)':'S/ 80 (adult)',Gratis:'Free', Consultar:'Check price','Por consultar':'Check price'})[value])||value;
 }
 function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }) {
   const detailRoute = { ...route, plan: item.id };
   return <article className="plan-card">
     <div className={`card-art ${item.imageUrl ? 'poster-real' : ''}`}>
       <EventImage item={item} t={t}/>
-      <span className="kind-pill">{t[agendaCategory(item)]}</span>
+      <span className="kind-pill">{route.view==='turistas' ? topics[tourismTopic(item)][lang==='es'?0:1] : t[agendaCategory(item)]}</span>
       <button type="button" className={`save-button ${saved ? 'is-saved' : ''}`}
         onClick={() => onSave(item.id)} aria-pressed={saved} aria-label={saved ? t.remove : t.save}>♥</button>
     </div>
@@ -154,7 +155,7 @@ function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }
       <h3><a href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
       <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
       <p className="card-description">{itemText(item, 'description', lang)}</p>
-      <div className="card-meta">{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
+      <div className="card-meta">{!date && item.topic && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
       <div className="card-bottom"><span className="source-name">{item.source}</span>
         <a className="card-link" href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
       </div>
@@ -274,7 +275,9 @@ export default function App() {
   const today = limaDate(now);
   const dayStart=useMemo(()=>new Date(today+'T00:00:00-05:00'),[today]);
   const clock=allDay?dayStart:now;
-  const districts=useMemo(()=>[...new Set(filterActivities(localActivities,{city:route.city},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city]);
+  const touring = route.view==='turistas';
+  const pool = useMemo(()=>touring ? localActivities.filter(x=>tourismTopic(x) && (!route.topic||tourismTopic(x)===route.topic)) : localActivities,[touring,route.topic]);
+  const districts=useMemo(()=>[...new Set(filterActivities(pool,{city:route.city},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city,pool]);
   const favoritesOnly = route.view === 'guardados';
   const inCalendar = route.view === 'calendario';
   const currentMonth = today.slice(0, 7);
@@ -301,16 +304,16 @@ export default function App() {
   }, []);
 
   const visible = useMemo(
-    () => filterActivities(localActivities, { ...route, favorites, favoritesOnly }, today, clock)
+    () => filterActivities(pool, { ...route, favorites, favoritesOnly }, today, clock)
       .filter(item => route.status === 'cancelled' || editorialStatus(item) !== 'cancelled'),
-    [route, favorites, favoritesOnly, today, clock]
+    [route, favorites, favoritesOnly, today, clock,pool]
   );
   const counts = useMemo(() => {
 
-    const matches = filterActivities(localActivities, { ...route, favorites, favoritesOnly, when:inCalendar?route.when:'all', exactDate: '' }, today, clock)
+    const matches = filterActivities(pool, { ...route, favorites, favoritesOnly, when:inCalendar?route.when:'all', exactDate: '' }, today, clock)
       .filter(item => route.status === 'cancelled' || editorialStatus(item) !== 'cancelled');
     return calendarCounts(matches, today, clock, inCalendar?route.when:"all");
-  }, [route, inCalendar, today, clock, favorites, favoritesOnly]);
+  }, [route, inCalendar, today, clock, favorites, favoritesOnly,pool]);
   const firstTime=(item,day)=>item.slots?.[day]?.find(time=>!item.sessions||Date.parse(day+'T'+time+':00-05:00')>clock.getTime())||'';
   const results = visible.map(item => ({
     item,
@@ -325,7 +328,7 @@ export default function App() {
   shown.sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||a.item.title.localeCompare(b.item.title,lang));
 
   const selected=route.exactDate || (route.when==='today'?today:'');
-  const extras=selected && selected>=today ? filterActivities(localActivities.filter(x=>openUsually(x,selected)),{...route,exactDate:'',when:'all',favorites,favoritesOnly},today,clock):[];
+  const extras=selected && selected>=today ? filterActivities(pool.filter(x=>openUsually(x,selected)),{...route,exactDate:'',when:'all',favorites,favoritesOnly},today,clock):[];
   const es=lang==='es';
   const extraFilters=['city','age','interest','status','audience','when','exactDate'].filter(k=>route[k]!==routeDefaults[k]).length;
   function update(next, { replace = false, scroll = false } = {}) {
@@ -344,7 +347,7 @@ export default function App() {
   }
   function patch(values, replace = false) { update({ ...route, ...values }, { replace }); }
   function navRoute(view) {
-    return ['fuentes', 'guardados'].includes(view) ? { ...routeDefaults, view } : { ...route, view, plan: '' };
+    return touring || ['turistas','fuentes', 'guardados'].includes(view) ? { ...routeDefaults, view } : { ...route, view, plan: '' };
   }
   function save(id) {
     setFavorites(previous => previous.includes(id) ? previous.filter(saved => saved !== id) : [...previous, id]);
@@ -364,7 +367,7 @@ export default function App() {
       <div className="container header-inner">
         <a className="brand" href="/" aria-label="RelaxPerú"><span className="brand-mark">✳</span><span>relax<span>perú</span><i>.</i></span></a>
         <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
-          {[['agenda', 'explore'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
+          {[['agenda', 'explore'], ['turistas','tourists'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
             key={view} href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}
             aria-current={route.view === view ? 'page' : undefined}>{t[name]}{view === 'guardados' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a>)}
         </nav>
@@ -386,7 +389,7 @@ export default function App() {
         </section>}
         <section id="planes" className="catalog container">
           <div className="catalog-top">
-            <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
+            <h2>{touring ? (es?'Perú para turistas':'Explore Peru') : favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
             <a href="/contacto.html" className="text-button">{es?'＋ Proponer un evento':'＋ Suggest an event'}</a>
             <div className="view-switch">
               {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
@@ -395,6 +398,12 @@ export default function App() {
               </a>)}
             </div>
           </div>
+          {touring ? <section className="visitor-panel" aria-label={t.tourists}>
+            <p>{es?'Elige una experiencia. Antes de salir, confirma el horario y los cupos con el operador.':'Choose an experience. Check opening hours and availability with the operator before you go.'}</p>
+            <div>{[['',[t.all,t.all]],...Object.entries(topics)].map(([key,names])=>
+              <a key={key} aria-current={route.topic===key?'true':undefined} href={routeHref({...routeDefaults,view:'turistas',topic:key},'#planes')}
+                onClick={event=>link(event,{...routeDefaults,view:'turistas',topic:key})}>{names[es?0:1]}</a>)}</div>
+          </section> : <>
           {!inCalendar && <div className="day-strip">{nextWeek(today).map((day,i)=>{
             const count=counts.get(day)||0;
             return <button key={day} aria-pressed={selected===day} onClick={()=>patch({when:'all',exactDate:selected===day?'':day,month:day.slice(0,7)})}>
@@ -406,16 +415,17 @@ export default function App() {
               aria-current={route.agenda === key ? 'true' : undefined} href={routeHref({ ...route, agenda: key }, '#planes')}
               onClick={event => link(event, { ...route, agenda: key })}><span aria-hidden="true">{symbols[key]}</span>{t[key]}</a>)}
           </div>
+          </>}
           <div className={advanced?'filter-panel expanded':'filter-panel'}>
             <button className="filter-trigger" aria-expanded={advanced} onClick={()=>expand(!advanced)}>{es?'Más filtros':'More filters'} {extraFilters>0?'('+extraFilters+')':''} {advanced?'−':'+'}</button>
             <label className="agenda-field search-control"><span>{t.search}</span>
               <input type="search" placeholder={es?"Artista, evento o lugar":"Artist, event or venue"} value={route.search} maxLength={160} onChange={event => patch({ search: event.target.value }, true)}/></label>
             <label className="agenda-field"><span>{t.city}</span><select value={route.city} onChange={event => patch({ city: event.target.value,district:'' })}>
               <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Iquitos</option></select></label>
-            <label className="agenda-field"><span>{t.when}</span><select value={route.when} onChange={event => patch({ when: event.target.value, exactDate: '' })}>
+            <label className="agenda-field" hidden={touring}><span>{t.when}</span><select value={route.when} onChange={event => patch({ when: event.target.value, exactDate: '' })}>
               {['all', 'today', 'weekend', 'week', 'explore'].map(key => <option key={key} value={key}>{key === 'all' ? t.anytime : key === 'explore' ? t.undated : t[key]}</option>)}
             </select></label>
-            <label className="agenda-field"><span>{t.exactDate}</span><input type="date" min={today} value={route.exactDate}
+            <label className="agenda-field" hidden={touring}><span>{t.exactDate}</span><input type="date" min={today} value={route.exactDate}
               onChange={event => patch({ exactDate: event.target.value, month: event.target.value.slice(0, 7), when: 'all' })}/></label>
             <label className="agenda-field"><span>{t.audience}</span><select value={route.audience} onChange={event => patch({ audience: event.target.value })}>
               {['all', 'kids', 'adult', 'unknown'].map(key => <option key={key} value={key}>{key === 'all' ? t.anyAudience : t[key]}</option>)}
@@ -440,7 +450,7 @@ export default function App() {
               <button aria-pressed={!compact} onClick={()=>{setCompact(false);saveStorage('compact',false)}}>{es?'Tarjetas':'Cards'}</button>
               <button aria-pressed={compact} onClick={()=>{setCompact(true);saveStorage('compact',true)}}>{es?'Lista':'List'}</button>
             </div>
-            {(!selected||selected===today)&&<label className="clock"><input type="checkbox" checked={!allDay} onChange={()=>setAllDay(!allDay)}/>{es?'Ocultar funciones ya iniciadas':'Hide past showtimes'}</label>}
+            {!touring&&(!selected||selected===today)&&<label className="clock"><input type="checkbox" checked={!allDay} onChange={()=>setAllDay(!allDay)}/>{es?'Ocultar funciones ya iniciadas':'Hide past showtimes'}</label>}
             <p aria-live="polite"><strong>{shown.length}</strong> {shown.length === 1 ? t.plan : t.plans}
               {route.exactDate && <span> · {formatDay(route.exactDate, lang, { dateStyle: 'long' })}</span>}</p>
             {extras.length>0&&<a href="#visitas" className="text-button">{extras.length} {es?"visitas habituales":"regular visits"} ↓</a>}
@@ -448,7 +458,7 @@ export default function App() {
           </div>
           {shown.length ? <div className={compact?'cards-grid compact':'cards-grid'}>{shown.map(({ item, day }) => <Card clock={clock} now={now} key={item.id} item={item} route={route} saved={favorites.includes(item.id)}
             date={day} lang={lang} t={t} onSave={save} onRoute={link}/>)}</div>
-            : <div className="empty-state"><h3>{favoritesOnly && !favorites.length ? t.noSaved : t.noResults}</h3>
+            : extras.length ? null : <div className="empty-state"><h3>{favoritesOnly && !favorites.length ? t.noSaved : t.noResults}</h3>
               <p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
           {extras.length>0 && <section id="visitas" className="visits"><h2>{es?'Visitas con horario habitual':'Regular visiting hours'} · {extras.length}</h2>
             <p>{es?'Confirma horarios y cierres especiales antes de salir. Estas visitas se cuentan aparte.':'Check hours and closures before visiting. These are counted separately.'}</p>
