@@ -175,3 +175,13 @@ dialog.modal::backdrop { background: #152c35b0; }
 
 .filter-panel [hidden]{display:none!important}
 @media(max-width:850px){.header-inner{flex-wrap:wrap;height:auto;padding-block:10px;gap:8px}.site-header nav{order:3;flex-basis:100%;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}}
+.site-header .tourism-cta{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;line-height:1;padding:11px 17px;border-radius:28px;color:white;background:linear-gradient(110deg,#5024bd,#7039e3);box-shadow:0 4px 12px #512bba26;margin-right:auto}
+.tourism-cta svg,.tourism-cta span{color:var(--lime)}
+.tourism-cta:hover,.tourism-cta[aria-current]{outline:3px solid #cbb6ff;outline-offset:2px}
+.hero-links .hero-travel{display:inline-flex;align-items:center;background:white;color:var(--ink);padding:14px 19px;border-radius:28px}
+.rp-links{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding-block:30px;border-top:1px solid #e4def6}
+.rp-links strong{display:block;margin-bottom:9px}.rp-links a{display:inline-block;margin:0 18px 9px 0;font-size:14px;color:#5730b8}
+.rp-links a:hover{text-decoration:underline}
+@media(max-width:1000px){.site-header nav{gap:14px}.site-header .tourism-cta{margin:0 auto;font-size:14px;padding:10px 12px;gap:6px}}
+@media(max-width:650px){.rp-links{grid-template-columns:1fr}.site-header nav{gap:5px}.hero-links .hero-travel{padding:12px 14px}}
+@media(max-width:390px){.site-header .tourism-cta{font-size:13px;padding:8px 10px}.tourism-cta span{display:none}.header-inner{padding-inline:10px;gap:4px}.site-header .brand{font-size:17px;gap:4px}}

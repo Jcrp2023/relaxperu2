@@ -1,3 +1,4 @@
+import {sections,fromLocation,eventHref} from './discovery';
 import Visitors, {VisitorArt} from './Visitors';
 import {topics, tourismTopic, touristActivities} from './tourism';
 import classifications from './data/event-classifications.json';
@@ -17,7 +18,7 @@ import {
   agendaCategories, agendaCategory, dedupeActivities, editorialStatus, filterActivities, limaDate,
   safePosterUrl, safeSourceUrl, upcomingSessions
 } from './catalog';
-import { calendarCounts, readRoute, routeDefaults, routeHref, visibleDays } from './agenda-view';
+import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
 const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
@@ -28,7 +29,7 @@ const symbols = { art:'◉',outdoors:'☀',familyPlans:'☆', all: '✧', theate
 
 const copy = {
   es: {
-    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', tourists:'Turistas', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
+    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', tourists:'Turismo', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
     location: 'PERÚ · AGENDA DE EVENTOS', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
     intro: 'Explora obras de teatro, conciertos, ferias y escapadas en Lima y Callao.',
     cta: 'Explorar agenda', featured: 'Explora la agenda', plan: 'plan', plans: 'planes',
@@ -59,7 +60,7 @@ const copy = {
     clearDay: 'Quitar fecha'
   },
   en: {
-    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', tourists:'Visitors', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
+    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', tourists:'Travel', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
     location: 'PERU · EVENTS', heading: 'Break the routine.', highlight: 'Find your next plan.',
     intro: 'Explore theater, concerts, fairs and getaways in Lima and Callao.',
     cta: 'Explore listings', featured: 'Explore events', plan: 'plan', plans: 'plans',
@@ -154,12 +155,12 @@ function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }
     </div>
     <div className="card-content">
       <p className="card-kicker">{item.city} <span>·</span> {item.district}</p>
-      <h3><a href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
+      <h3><a href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
       <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
       <p className="card-description">{itemText(item, 'description', lang)}</p>
       <div className="card-meta">{!date && (item.topic||route.view==="turistas") && item.scheduleNote && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
       <div className="card-bottom"><span className="source-name">{item.source}</span>
-        <a className="card-link" href={routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
+        <a className="card-link" href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
       </div>
     </div>
   </article>;
@@ -231,6 +232,7 @@ function Detail({ selectedDay, item, saved, lang, t, today, now, onClose, onSave
             {safeSourceUrl(item.url) && item.url!==ticket && <a href={item.url} target="_blank" rel="noopener noreferrer" className="primary-button">{t.viewSource} ↗</a>}
             {safeSourceUrl(item.referenceUrl) && <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer" className="outline-button">{item.referenceSource} ↗</a>}
             <button className="outline-button" type="button" aria-pressed={saved} onClick={() => onSave(item.id)}>♡ {saved ? t.remove : t.save}</button>
+            <a className="outline-button" href={'https://wa.me/?text='+encodeURIComponent(item.title+' '+new URL(eventHref(item),location.origin).href)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
             <button className="outline-button" type="button" onClick={onShare}>{t.share}</button>
           </div>
         </div>
@@ -263,7 +265,7 @@ function SourceDirectory({ t }) {
 
 export default function App() {
   const [lang, setLang] = useState(() => readStorage('lang') === 'en' ? 'en' : 'es');
-  const [route, setRoute] = useState(() => readRoute(location.search));
+  const [route, setRoute] = useState(() => fromLocation(location));
   const [favorites, setFavorites] = useState(() => {
     const ids = readStorage('favorites');
     return Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : [];
@@ -288,7 +290,7 @@ export default function App() {
   const detail = route.plan ? catalogActivities.find(item => item.id === route.plan) : null;
 
   useEffect(() => {
-    const sync = () => setRoute(readRoute(location.search));
+    const sync = () => setRoute(fromLocation(location));
     window.addEventListener('popstate', sync);
     const timer = setInterval(() => setNow(new Date()), 60000);
     return () => { window.removeEventListener('popstate', sync); clearInterval(timer); };
@@ -301,7 +303,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    if (location.search && !new URLSearchParams(location.search).has('plan') && readRoute(location.search).view!=='turistas') {
+    if (location.search && !new URLSearchParams(location.search).has('plan') && fromLocation(location).view!=='turistas') {
       document.getElementById('planes')?.scrollIntoView({ behavior: 'instant' });
     }
   }, []);
@@ -357,7 +359,7 @@ export default function App() {
     setFavorites(previous => previous.includes(id) ? previous.filter(saved => saved !== id) : [...previous, id]);
   }
   async function share() {
-    const url = new URL(routeHref({ plan: route.plan }), location.origin);
+    const url = new URL(detail?eventHref(detail):routeHref({ plan: route.plan }), location.origin);
     try { await navigator.clipboard.writeText(url.href); setToast(t.copied); }
     catch { setToast(t.shareError); }
   }
@@ -370,8 +372,12 @@ export default function App() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="/" aria-label="RelaxPerú"><span className="brand-mark">✳</span><span>relax<span>perú</span><i>.</i></span></a>
+        <a href="/turismo-peru.html" className="tourism-cta" aria-current={touring?'page':undefined}>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2Z" fill="currentColor"/></svg>
+          {t.tourists}<span aria-hidden="true">↗</span>
+        </a>
         <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
-          {[['agenda', 'explore'], ['turistas','tourists'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
+          {[['agenda', 'explore'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
             key={view} href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}
             aria-current={route.view === view ? 'page' : undefined}>{t[name]}{view === 'guardados' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a>)}
         </nav>
@@ -386,7 +392,7 @@ export default function App() {
               <h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>
               <p className="hero-intro">{es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
               <div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
-              <a href={routeHref(navRoute('turistas'))} onClick={event=>link(event,navRoute('turistas'),true)}>{es?'Guía turística':'Travel guide'} ↗</a>
+              <a className="hero-travel" href="/turismo-peru.html">{es?'Explora el Perú':'Explore Peru'} ↗</a>
               <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>
             </div>
             <div className="hero-visual" aria-hidden="true"><img src="/illustrations/hero.webp" alt="" fetchPriority="high"/><span className="hero-illustration-caption">{t.illustrative}</span></div>
@@ -396,7 +402,7 @@ export default function App() {
           {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
             <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
-            <a href="/contacto.html" className="text-button">{es?'＋ Proponer un evento':'＋ Suggest an event'}</a>
+            <a href="/contacto.html?tipo=eventos" className="text-button">{es?'＋ Publica tu evento':'＋ Submit an event'}</a>
             <div className="view-switch">
               {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
                 href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}>
@@ -468,6 +474,15 @@ export default function App() {
         </section>
       </>}
     </main>
+    <aside className="rp-links container">
+      <div><strong>{es?'Explora RelaxPerú':'Explore RelaxPerú'}</strong>
+      {Object.entries(sections).map(([key,[title]],i)=><a key={key} href={'/'+key+'.html'}>{es?title:['Peru travel guide','Lima today','Free events','Lima concerts','Weekend plans','For kids','Visit Lima'][i]}</a>)}</div>
+      <div><strong>{es?'Organizadores y marcas':'Organizers & brands'}</strong>
+      <a href="/contacto.html?tipo=eventos">{es?'Publica tu evento':'Submit an event'}</a>
+      <a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>
+      <a href="/contacto.html?tipo=alianzas">{es?'Colabora con nosotros':'Partner with us'}</a>
+      <a href="/contacto.html?tipo=publicidad">{es?'Publicidad':'Advertising'}</a></div>
+    </aside>
     <footer className="site-footer"><div className="container footer-inner">
       <div><span className="footer-brand">relaxperú<span>.</span></span><p className="footer-links"><a href="/contacto.html">{t.contact}</a><a href="/terminos.html">{t.terms}</a><a href="/privacidad.html">{t.privacy}</a></p></div>
       <p>{t.legal}</p><span>© {Number(today.slice(0, 4))} RelaxPerú</span>

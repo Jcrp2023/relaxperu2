@@ -53,5 +53,6 @@ export default function Visitors({route,patch,link,items,es,t}){
       })}
     </nav>
     <div className="trip-note">{es?'Imágenes ilustrativas. Confirma horarios, precios y cupos con el operador.':'Illustrative images. Confirm hours, prices and availability with the operator.'}</div>
+    <a className="text-button" href="/contacto.html?tipo=turismo">{es?"¿Organizas tours? Propón tu experiencia":"Tour operator? Submit an experience"} ↗</a>
   </>;
 }
