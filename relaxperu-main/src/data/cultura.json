@@ -233,7 +233,7 @@
     "reviewedAt": "2026-12-13"
   },
   {
-    "title": "Flora, fauna y minerales del Perú",
+    "title": "Dinosaurios, fósiles, flora y fauna del Perú",
     "days": [
       2,
       3,
@@ -243,6 +243,7 @@
     ],
     "time": "09:00–17:00 · Sáb. desde 10:00",
     "venue": "Museo de Historia Natural de la UNMSM",
+    "kids": true,
     "district": "Jesús María",
     "category": "Museos",
     "price": "S/ 10",

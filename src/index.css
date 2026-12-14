@@ -185,3 +185,9 @@ dialog.modal::backdrop { background: #152c35b0; }
 @media(max-width:1000px){.site-header nav{gap:14px}.site-header .tourism-cta{margin:0 auto;font-size:14px;padding:10px 12px;gap:6px}}
 @media(max-width:650px){.rp-links{grid-template-columns:1fr}.site-header nav{gap:5px}.hero-links .hero-travel{padding:12px 14px}}
 @media(max-width:390px){.site-header .tourism-cta{font-size:13px;padding:8px 10px}.tourism-cta span{display:none}.header-inner{padding-inline:10px;gap:4px}.site-header .brand{font-size:17px;gap:4px}}
+.scene.play-art>span{background-image:url('/photos/familia.webp');background-size:max(204cqw,306cqh) max(136cqw,204cqh)}
+.hero-links.shortcuts{gap:9px}.shortcuts a{background:white;color:#432595;border-radius:22px;padding:10px 14px}
+.hero-visual:has(.play-art){overflow:hidden}
+@media(max-width:1150px){.site-header nav{gap:14px}}
+@media(max-width:980px){.header-inner{flex-wrap:wrap;gap:8px;padding-block:10px;height:auto}.site-header nav{order:3;flex-basis:100%;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px}}
+@media(max-width:480px){.site-header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.site-header nav a{justify-content:center;min-height:32px;background:#f7f4ff;border-radius:10px}}

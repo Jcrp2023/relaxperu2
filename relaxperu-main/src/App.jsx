@@ -1,3 +1,4 @@
+import {outings} from './outings';
 import {sections,fromLocation,eventHref} from './discovery';
 import Visitors, {VisitorArt} from './Visitors';
 import {topics, tourismTopic, touristActivities} from './tourism';
@@ -20,16 +21,16 @@ import {
 } from './catalog';
 import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
 const statusKeys = ['all', 'announced', 'pending', 'sold-out', 'undated'];
-const symbols = { art:'◉',outdoors:'☀',familyPlans:'☆', all: '✧', theater: '◈', concerts: '♫', fairs: '✦', trips: '⌖', other: '✳' };
+const symbols = { art:'◉',outdoors:'☀',familyPlans:'☆',sports:'⚽', all: '✧', theater: '◈', concerts: '♫', fairs: '✦', trips: '⌖', other: '✳' };
 
 const copy = {
   es: {
-    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', tourists:'Turismo', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
+    art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', sports:'Deportes', tourists:'Turismo', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
     location: 'PERÚ · AGENDA DE EVENTOS', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
     intro: 'Explora obras de teatro, conciertos, ferias y escapadas en Lima y Callao.',
     cta: 'Explorar agenda', featured: 'Explora la agenda', plan: 'plan', plans: 'planes',
@@ -60,7 +61,7 @@ const copy = {
     clearDay: 'Quitar fecha'
   },
   en: {
-    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', tourists:'Travel', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
+    art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', sports:'Sports', tourists:'Travel', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
     location: 'PERU · EVENTS', heading: 'Break the routine.', highlight: 'Find your next plan.',
     intro: 'Explore theater, concerts, fairs and getaways in Lima and Callao.',
     cta: 'Explore listings', featured: 'Explore events', plan: 'plan', plans: 'plans',
@@ -124,6 +125,8 @@ function ageLabel(item, t) {
 function EventImage({ item, t }) {
   const [failed, setFailed] = useState(false);
   const official = item.imageUrl && safePosterUrl(item.imageUrl) && !failed;
+  const picture=/dinosaurios/i.test(item.title)?0:/parque de las leyendas/i.test(item.title)?1:/juegos infantiles|día de parque en/i.test(item.title)?2:agendaCategory(item)==='sports'?3:null;
+  if(!official && picture!==null)return <><span className="scene play-art" aria-hidden="true"><span style={{backgroundPosition:(picture%2?'99%':'1%')+' '+(picture>1?'99%':'1%')}}/></span><span className="image-caption">{t.illustrative}</span></>;
   if(!official && tourismTopic(item))return <><VisitorArt item={item}/><span className="image-caption">{t.illustrative}</span></>;
   const art = /salsa|cumbia|jazz|orquesta|folclore/i.test(item.title)?7:
     /navid|christmas|noel/i.test(item.title)&&agendaCategory(item)!=='theater'?8:
@@ -379,7 +382,9 @@ export default function App() {
         <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           {[['agenda', 'explore'], ['calendario', 'calendar'], ['guardados', 'saved'], ['fuentes', 'sources']].map(([view, name]) => <a
             key={view} href={routeHref(navRoute(view), '#planes')} onClick={event => link(event, navRoute(view), true)}
-            aria-current={route.view === view ? 'page' : undefined}>{t[name]}{view === 'guardados' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a>)}
+            aria-current={route.view === view && !['sports','familyPlans'].includes(route.agenda) ? 'page' : undefined}>{t[name]}{view === 'guardados' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</a>)}
+          <a href="/actividades-con-ninos.html" aria-current={route.agenda==='familyPlans'?'page':undefined}>{t.familyPlans}</a>
+          <a href="/deportes-lima.html" aria-current={route.agenda==='sports'?'page':undefined}>{t.sports}</a>
         </nav>
         <button className="lang-button" type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label={t.language}>{lang === 'es' ? 'EN' : 'ES'}</button>
       </div>
@@ -389,19 +394,19 @@ export default function App() {
         {route.view === 'agenda' && <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/>{t.location}</p>
-              <h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>
-              <p className="hero-intro">{es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
-              <div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
+              {['sports','familyPlans'].includes(route.agenda)?<h1>{t[route.agenda]} <em>{es?'en Lima':'in Lima'}</em></h1>:<h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>}
+              <p className="hero-intro">{route.agenda==='sports'?(es?'Partidos, carreras, escuelas deportivas y canchas para reservar.':'Games, races, sports schools and court rentals.'):route.agenda==='familyPlans'?(es?'Dinosaurios, animales, ciencia y parques infantiles.':'Dinosaurs, animals, science and playgrounds.'):es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
+              {['sports','familyPlans'].includes(route.agenda)?<div className="hero-links shortcuts">{(route.agenda==='sports'?[['Canchas','Courts'],['Escuelas','Schools'],['Vóley','Volleyball'],['Fútbol','Football']]:[['Dinosaurios','Dinosaurs'],['Leyendas','Zoo'],['Imaginación','Science'],['Juegos infantiles','Playgrounds']]).map(([q,en])=><a key={q} href={routeHref({...routeDefaults,agenda:route.agenda,search:q},'#planes')} onClick={event=>link(event,{...routeDefaults,agenda:route.agenda,search:q},true)}>{es?q:en}</a>)}</div>:<div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
               <a className="hero-travel" href="/turismo-peru.html">{es?'Explora el Perú':'Explore Peru'} ↗</a>
-              <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>
+              <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>}
             </div>
-            <div className="hero-visual" aria-hidden="true"><img src="/illustrations/hero.webp" alt="" fetchPriority="high"/><span className="hero-illustration-caption">{t.illustrative}</span></div>
+            <div className="hero-visual" aria-hidden="true">{['sports','familyPlans'].includes(route.agenda)?<span className="scene play-art"><span style={{backgroundPosition:route.agenda==='sports'?'99% 99%':'1% 1%'}}/></span>:<img src="/illustrations/hero.webp" alt="" fetchPriority="high"/>}<span className="hero-illustration-caption">{t.illustrative}</span></div>
           </div>
         </section>}
         <section id="planes" className="catalog container">
           {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
-            <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : t.featured}<span className="heading-dot">.</span></h2>
+            <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : ['sports','familyPlans'].includes(route.agenda)?t[route.agenda]:t.featured}<span className="heading-dot">.</span></h2>
             <a href="/contacto.html?tipo=eventos" className="text-button">{es?'＋ Publica tu evento':'＋ Submit an event'}</a>
             <div className="view-switch">
               {['agenda', 'calendario'].map(view => <a key={view} className={route.view === view ? 'active' : ''}
@@ -476,7 +481,7 @@ export default function App() {
     </main>
     <aside className="rp-links container">
       <div><strong>{es?'Explora RelaxPerú':'Explore RelaxPerú'}</strong>
-      {Object.entries(sections).map(([key,[title]],i)=><a key={key} href={'/'+key+'.html'}>{es?title:['Peru travel guide','Lima today','Free events','Lima concerts','Weekend plans','For kids','Visit Lima'][i]}</a>)}</div>
+      {Object.entries(sections).map(([key,[title]],i)=><a key={key} href={'/'+key+'.html'}>{es?title:['Peru travel guide','Lima today','Free events','Lima concerts','Weekend plans','For kids','Sports','Visit Lima'][i]}</a>)}</div>
       <div><strong>{es?'Organizadores y marcas':'Organizers & brands'}</strong>
       <a href="/contacto.html?tipo=eventos">{es?'Publica tu evento':'Submit an event'}</a>
       <a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>

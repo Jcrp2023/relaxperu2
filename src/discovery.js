@@ -5,7 +5,8 @@ export const sections={
   'eventos-gratis':['Eventos gratis','Ferias, exposiciones y actividades con entrada libre.',{free:'1'}],
   'conciertos-lima':['Conciertos en Lima','Encuentra conciertos, fechas y enlaces a las entradas.',{city:'Lima',agenda:'concerts'}],
   'planes-fin-de-semana':['Planes de fin de semana','Agenda de sábado y domingo para elegir dónde salir.',{when:'weekend'}],
-  'actividades-con-ninos':['Actividades para niños','Planes con información de público infantil.',{audience:'kids'}],
+  'actividades-con-ninos':['Actividades para niños','Planes con información de público infantil.',{agenda:'familyPlans'}],
+  'deportes-lima':['Deportes en Lima','Partidos, carreras, escuelas y reservas de canchas.',{agenda:'sports'}],
   'turismo-lima':['Turismo en Lima','Paseos por Lima, visitas a museos y experiencias locales.',{view:'turistas',city:'Lima'}]
 };
 export function fromLocation({pathname,search}){

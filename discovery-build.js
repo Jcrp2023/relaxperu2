@@ -1,3 +1,4 @@
+import {outings} from './src/outings.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {sections,eventHref} from './src/discovery.js';
@@ -20,7 +21,7 @@ export function discoveryPages(dir){
    return page.replace('</head>','<link rel="stylesheet" href="/legal.css" id="rp-intro"></head>').replace('<div id="root"></div>',()=>'<div id="root"><header><a href="/">✳ relaxperú.</a> · <a href="/turismo-peru.html">Turismo</a></header><main><article><h1>'+esc(title)+'</h1>'+html+'</article></main></div>');
  };
  const today=limaDate(), now=new Date(today+'T00:00:00-05:00');
- const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura')]),...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
+ const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura')]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
  const urls=['/','/contacto.html'];
  const publish=(path,html,index=true)=>{writeFileSync(join(dir,path),html);if(index)urls.push(path)};
  mkdirSync(join(dir,'evento'),{recursive:true});

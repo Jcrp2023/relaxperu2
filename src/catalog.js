@@ -9,13 +9,14 @@ export const MACRO_NODE_BY_CATEGORY = {
   "travel": "Turismo Regional, Naturaleza & Agendas Municipales"
 };
 export const cities = ['all', 'Lima', 'Cusco', 'Ica', 'Piura', 'Iquitos'];
-export const agendaCategories = ['theater', 'concerts', 'fairs', 'trips', 'art', 'familyPlans', 'outdoors'];
+export const agendaCategories = ['theater', 'concerts', 'fairs', 'trips', 'art', 'familyPlans', 'sports', 'outdoors'];
 
 function normalized(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
 }
 
 export function agendaCategory(item) {
+  if(item.category==='sports'||item.tags?.includes('Deporte'))return 'sports';
   if (item.agendaCategory) return item.agendaCategory;
   const clues = normalized([item.title, ...(item.tags || [])].join(' '));
   if (/\bferias?\b/.test(clues)) return 'fairs';
@@ -125,7 +126,7 @@ export function filterActivities(items, {
     if (district && item.district !== district) return false;
     if (interest && item.category !== interest && item.macroNode !== MACRO_NODE_BY_CATEGORY[interest]) return false;
     if (city !== 'all' && item.city !== city) return false;
-    if (agenda !== 'all' && agendaCategory(item) !== agenda) return false;
+    if (agenda !== 'all' && agendaCategory(item) !== agenda && !(agenda==='familyPlans' && (item.kids===true||item.title.startsWith('Día de parque en')))) return false;
     if (status !== 'all' && editorialStatus(item) !== status) return false;
     if (audience === 'kids' && item.kids !== true) return false;
     if (audience === 'adult' && !(item.minAge >= 18)) return false;
@@ -154,7 +155,7 @@ export function filterActivities(items, {
 export function safeSourceUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && ['exquisitoperu.com','chocomuseo.com','barrancobikes.com','pantanosdevilla.pe','mirabusperu.com','running4peru.com','x1platano.com','puroteatro.pe','eventbrite.com.au','limeo.pe','enlima.pe','calendario.net.pe','eventosenlima.com','miconcierto.pe','livefest.pe','infobae.com','peru.dldk.com','museolarco.org','museos.cultura.pe','maclima.pe','museopedrodeosma.org','museohn.unmsm.edu.pe','lum.cultura.pe','mallaventura.pe', 'rustica.pe', 'pucp.edu.pe', 'mali.pe', 'granteatronacional.pe', 'peru.travel', 'serpar.gob.pe', 'teleticket.com.pe', 'ticketmaster.pe', 'joinnus.com', 'plazanorte.pe', 'laplaza.com.pe', 'muniplibre.gob.pe', 'miraflores.gob.pe', 'apj.org.pe', 'eventos.bnp.gob.pe', 'gob.pe', 'vaope.com', 'aflima.org.pe', 'perumuchogusto.com', 'clubfelinoperuano.com', 'unadqtc.edu.pe', 'crespial.org', 'passline.com', 'rallycaminosdelinca.com', 'eventbrite.com', 'eventbrite.com.pe', 'freewalkingtoursperu.com', 'elcomercio.pe', 'cpl.org.pe', 'monumentalcallao.com', 'municallao.gob.pe', 'visitalima.pe', 'vamoseventos.com'].some(domain => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
+    return parsed.protocol === 'https:' && ['perulandia.pe','exquisitoperu.com','chocomuseo.com','barrancobikes.com','pantanosdevilla.pe','mirabusperu.com','running4peru.com','x1platano.com','puroteatro.pe','eventbrite.com.au','limeo.pe','enlima.pe','calendario.net.pe','eventosenlima.com','miconcierto.pe','livefest.pe','infobae.com','peru.dldk.com','museolarco.org','museos.cultura.pe','maclima.pe','museopedrodeosma.org','museohn.unmsm.edu.pe','lum.cultura.pe','mallaventura.pe', 'rustica.pe', 'pucp.edu.pe', 'mali.pe', 'granteatronacional.pe', 'peru.travel', 'serpar.gob.pe', 'teleticket.com.pe', 'ticketmaster.pe', 'joinnus.com', 'plazanorte.pe', 'laplaza.com.pe', 'muniplibre.gob.pe', 'miraflores.gob.pe', 'apj.org.pe', 'eventos.bnp.gob.pe', 'gob.pe', 'vaope.com', 'aflima.org.pe', 'perumuchogusto.com', 'clubfelinoperuano.com', 'unadqtc.edu.pe', 'crespial.org', 'passline.com', 'rallycaminosdelinca.com', 'eventbrite.com', 'eventbrite.com.pe', 'freewalkingtoursperu.com', 'elcomercio.pe', 'cpl.org.pe', 'monumentalcallao.com', 'municallao.gob.pe', 'visitalima.pe', 'vamoseventos.com'].some(domain => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
   } catch { return false; }
 }
 
