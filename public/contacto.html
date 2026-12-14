@@ -19,7 +19,14 @@ body{background:#f6f4ff;color:#231c3b}header,footer{background:#221741}header{di
 <p class="notice" id="channel"></p>
 <p class="muted">El mensaje se prepara en tu dispositivo. Puedes añadir un afiche en tu aplicación de correo. Evita documentos personales y datos sensibles. <a href="/privacidad.html">Privacidad</a></p>
 <button type="submit">Preparar correo ↗</button> <button type="submit" value="copy">Copiar propuesta</button>
-<p role="status" id="feedback"></p></form></article></main>
+<p role="status" id="feedback"></p></form>
+<h2>Otros canales de RelaxPerú</h2>
+<ul><li>Consultas y correcciones · <a href="mailto:contacto@relaxperu.com">contacto@relaxperu.com</a></li>
+<li>Publicación de eventos · <a href="mailto:eventos@relaxperu.com">eventos@relaxperu.com</a></li>
+<li>Tours y experiencias · <a href="mailto:turismo@relaxperu.com">turismo@relaxperu.com</a></li>
+<li>Colaboraciones · <a href="mailto:alianzas@relaxperu.com">alianzas@relaxperu.com</a></li>
+<li>Publicidad · <a href="mailto:publicidad@relaxperu.com">publicidad@relaxperu.com</a></li></ul>
+</article></main>
 <footer><a href="/">Agenda</a><a href="/turismo-peru.html">Turismo</a><a href="/terminos.html">Términos</a><a href="/privacidad.html">Privacidad</a></footer>
 <script>
 const el=id=>document.getElementById(id), type=el('type');
@@ -33,9 +40,12 @@ function update(){
  for(const id of ['place','date','price'])el(id).required=activity;
  el('link').required=activity||type.value==='correccion';el('optional').hidden=el('link').required;
  el('message').placeholder=hints[type.value];el('feedback').textContent='';
- el('channel').textContent='Destino previsto · '+address()+'. Recepción pendiente de verificación. Conserva una copia. El botón abre tu aplicación de correo y debes pulsar Enviar allí.';
+ const email=document.createElement('a');
+ email.href='mailto:'+address();
+ email.textContent=address();
+ el('channel').replaceChildren('Escribe a ',email,' o completa los campos para preparar el correo. Pulsa Enviar en tu aplicación para que recibamos la propuesta.');
 }
-type.onchange=update;update();
+type.onchange=()=>{update();history.replaceState(null,'','?tipo='+type.value)};update();
 el('contact').onsubmit=async e=>{
  e.preventDefault();
  const subject='RelaxPerú · '+type.selectedOptions[0].text+' · '+el('title').value.trim();
