@@ -191,3 +191,8 @@ dialog.modal::backdrop { background: #152c35b0; }
 @media(max-width:1150px){.site-header nav{gap:14px}}
 @media(max-width:980px){.header-inner{flex-wrap:wrap;gap:8px;padding-block:10px;height:auto}.site-header nav{order:3;flex-basis:100%;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px}}
 @media(max-width:480px){.site-header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.site-header nav a{justify-content:center;min-height:32px;background:#f7f4ff;border-radius:10px}}
+
+.sort-plans{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.sort-plans select{min-height:40px;border:1px solid #ded9ed;border-radius:12px;background:#fff;padding:7px 10px;color:var(--ink);font-weight:600}
+.price-note{display:block;margin:10px 0;color:#51496b}
+@media(max-width:650px){.sort-plans select{font-size:16px}}

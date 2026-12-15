@@ -14,7 +14,7 @@ export function compileAgenda(rows) {
     if(district==="San Juan de Lurigancho") tags.push("SJL");
     if(price==='Gratis')tags.push('Gratis');
     if(/k[ -]?pop/i.test(title))tags.push('KPop');
-    const item=byId.get(id)||{id,title,venue,district,price,url,reviewedAt,agendaCategory,category,tags,
+    const item=byId.get(id)||{id,title,venue,department:row.department,province:row.province,organizer:row.organizer,district,price,url,reviewedAt,agendaCategory,category,tags,
       macroNode:MACRO_NODE_BY_CATEGORY[category],city:row.city || (/Callao|La Punta|Bellavista|Ventanilla/.test(district)?'Callao':'Lima'),
       source:new URL(url).hostname.replace(/^www\./,''),kind:days?'experience':'event',
       imageUrl:row.imageUrl,ticketUrl:row.ticketUrl,description:venue,descriptionEn:venue, ageNote:row.ageNote, minAge:row.minAge,kids:row.kids,maxAge:row.maxAge,

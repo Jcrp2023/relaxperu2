@@ -2,20 +2,22 @@ import {topics} from './tourism.js';
 import { agendaCategories, dateWindow, dayOffset, upcomingDays } from './catalog.js';
 
 export const routeDefaults = {
-  topic:'', free:'', interest:'', district:'', view: 'agenda', agenda: 'all', city: 'all', when: 'all', exactDate: '',
+  limit:'', period:'', order:'', region:'', topic:'', free:'', interest:'', district:'', view: 'agenda', agenda: 'all', city: 'all', when: 'all', exactDate: '',
   audience: 'all', age: '', status: 'all', search: '', month: '', plan: ''
 };
 
 const allowed = {
+  limit:['20','30','50','100','150','200'], order:['price'], free:['1'],
+  period:['morning','afternoon','night'],
   topic:Object.keys(topics), view: ['turistas','agenda', 'calendario', 'guardados', 'fuentes'],
   agenda: ['all', ...agendaCategories, 'other'],
   city: ['all', 'Lima', 'Callao', 'Abancay', 'Cabana', 'Carhuaz', 'Cañete', 'Chavín de Huántar', 'Chiclayo', 'Huancavelica', 'Huaral', 'Huaraz', 'Huarochirí', 'Lambayeque', 'Oyón', 'Recuay', 'Tarma', 'Tumbes', 'Trujillo', 'Tarapoto', 'Tacna', 'Puno', 'Otuzco', 'Mollendo', 'Juliaca', 'Huancayo', 'Concepción', 'Chimbote', 'Ayacucho', 'Arequipa', 'Cusco', 'Ica', 'Piura', 'Iquitos'],
-  when: ['all', 'today', 'week', 'weekend', 'explore'],
+  when: ['all', 'today', 'month', 'week', 'weekend', 'explore'],
   audience: ['all', 'kids', 'adult', 'unknown'],
   status: ['all', 'announced', 'pending', 'sold-out', 'cancelled', 'undated']
 };
 const params = {
-  topic:'ruta', free:'gratis', interest:'tema', district:'distrito', view: 'vista', agenda: 'categoria', city: 'ciudad', when: 'cuando', exactDate: 'fecha',
+  limit:'hasta',period:'franja',order:'orden',region:'region',topic:'ruta', free:'gratis', interest:'tema', district:'distrito', view: 'vista', agenda: 'categoria', city: 'ciudad', when: 'cuando', exactDate: 'fecha',
   audience: 'publico', age: 'edad', status: 'estado', search: 'q', month: 'mes', plan: 'plan'
 };
 

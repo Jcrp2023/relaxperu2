@@ -105,6 +105,11 @@ export function dayOffset(day, offset) {
 }
 
 export function dateWindow(when, today) {
+  if (when === 'month') {
+    const last = new Date(today+'T12:00:00Z');
+    last.setUTCMonth(last.getUTCMonth()+1,0);
+    return [today,last.toISOString().slice(0,10)];
+  }
   if (when === 'today') return [today, today];
   if (when === 'week') return [today, dayOffset(today, 6)];
   if (when === 'weekend') {
@@ -115,13 +120,39 @@ export function dateWindow(when, today) {
   return [today, '9999-12-31'];
 }
 
+// Compare the lowest advertised tariff, never treating an unknown price as free.
+export function startingPrice(item) {
+  if (item.price==='Gratis') return 0;
+  const match=/^(?:(?:Preventa )?desde\s+)?S\/\.?\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d.,])/i.exec(item.price||'');
+  return match ? Number(match[1].replaceAll(',','')) : Infinity;
+}
+
+export function regionOf(item) {
+  return item.department || ({Iquitos:'Loreto',Trujillo:'La Libertad',Lima:'Lima',Callao:'Callao',Cusco:'Cusco',Piura:'Piura',Ica:'Ica',Arequipa:'Arequipa'})[item.city] || '';
+}
+
+// Narrow dates and slots together so the calendar, cards and ticket picker agree.
+export function byPeriod(items,period,clock) {
+  if (!period) return items;
+  const matches=h=>period==='morning' ? h<'12:00' : period==='afternoon' ? h>='12:00' && h<'18:00' : h>='18:00';
+  return items.flatMap(item=>{
+    const sessions=item.sessions?.filter(s=>matches(s.slice(11,16)) && Date.parse(s)>=clock.getTime());
+    const slots=Object.fromEntries(Object.entries(item.slots||{}).map(([day,hours])=>
+      [day,hours.filter(h=>matches(h)&&Date.parse(day+'T'+h+':00-05:00')>=clock.getTime())]).filter(([,hours])=>hours.length));
+    if (sessions ? !sessions.length : !Object.keys(slots).length) return [];
+    return [{...item,slots,sessions,dates:sessions?undefined:Object.keys(slots)}];
+  });
+}
+
 export function filterActivities(items, {
-  district = '', free = '', interest = '', search = '', city = 'all', category = 'all', agenda = 'all', when = 'all', exactDate = '',
+  region = '', limit = '', district = '', free = '', interest = '', search = '', city = 'all', category = 'all', agenda = 'all', when = 'all', exactDate = '',
   audience = 'all', age = '', status = 'all', favoritesOnly = false, favorites = []
 }, today, now) {
   const needle = normalized(search.trim().replace(/^#/,''));
   const [start, end] = dateWindow(when, today);
   return items.filter(item => {
+    if (region && regionOf(item)!==region) return false;
+    if (limit && startingPrice(item)>Number(limit)) return false;
     if (free && item.price !== 'Gratis') return false;
     if (district && item.district !== district) return false;
     if (interest && item.category !== interest && item.macroNode !== MACRO_NODE_BY_CATEGORY[interest]) return false;
@@ -141,9 +172,9 @@ export function filterActivities(items, {
     if (item.sessions && now && !dates.length) return false;
     if (dates.length && !dates.some(date => date >= today)) return false;
     if (exactDate && (exactDate < today || !dates.includes(exactDate))) return false;
-    if (['today', 'week', 'weekend'].includes(when) && !dates.some(date => date >= start && date <= end && (!exactDate || date === exactDate))) return false;
+    if (['today', 'week', 'weekend', 'month'].includes(when) && !dates.some(date => date >= start && date <= end && (!exactDate || date === exactDate))) return false;
     if (when === 'explore' && (item.kind === 'event' || dates.length)) return false;
-    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
+    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, regionOf(item), item.province, item.organizer, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
     return true;
   }).sort((a, b) => {
     const ad = upcomingDate(a, today, now) || '9999';
