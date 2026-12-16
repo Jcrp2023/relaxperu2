@@ -6,19 +6,20 @@ body{background:#f6f4ff;color:#231c3b}header,footer{background:#221741}header{di
 </style></head><body><header><a href="/">✳ relaxperú.</a><a href="/turismo-peru.html">Turismo ↗</a></header>
 <main><article><h1>Conecta con RelaxPerú</h1>
 <p>Proponer un evento es gratis. Revisamos cada propuesta antes de publicarla.</p>
-<form id="contact" method="post" action="https://formsubmit.co/contacto@relaxperu.com"><input type="hidden" name="_subject" id="asunto"><input type="hidden" name="Detalle" id="detalle"><label for="type">¿Qué quieres hacer?</label><select id="type">
+<form id="contact" method="post" action="/api/solicitudes"><label for="type">¿Qué quieres hacer?</label><select id="type">
 <option value="contacto">Hacer una consulta</option><option value="eventos">Publicar un evento</option><option value="turismo">Proponer una experiencia turística</option><option value="alianzas">Colaborar con RelaxPerú</option><option value="publicidad">Consultar por publicidad</option><option value="correccion">Corregir o retirar una ficha</option></select>
 <label for="name">Nombre u organización</label><input id="name" required maxlength="95" autocomplete="organization">
-<label for="reply">Tu correo para recibir respuesta</label><input type="email" id="reply" name="email" autocomplete="email" maxlength="254" required><label for="title">Título o asunto</label><input id="title" required maxlength="115">
+<label for="email">Correo de respuesta</label><input id="email" maxlength="150" type="email"><label for="phone">WhatsApp (opcional)</label><input id="phone" maxlength="32" type="tel"><label for="social">Red social (URL opcional)</label><input id="social" maxlength="360" type="url"><input type="hidden" id="trap"><label for="title">Título o asunto</label><input id="title" required maxlength="115">
 <div id="activity" hidden>
-<label for="date">Fecha y horario o frecuencia</label><input id="date" maxlength="120" placeholder="Incluye el año y la hora de inicio">
+<label for="category">Categoría y subcategoría</label><input id="category" maxlength="100" type="text"><label for="audience">Público y restricciones de edad</label><input id="audience" maxlength="140" type="text"><label for="map">Google Maps (URL opcional)</label><input id="map" maxlength="360" type="url"><label for="media">Afiche, fotos o video (URL opcional)</label><input id="media" maxlength="360" type="url"><label for="date">Fecha y horario o frecuencia</label><input id="date" maxlength="120" placeholder="Incluye el año y la hora de inicio">
 <label for="place">Lugar, distrito y ciudad</label><input id="place" maxlength="160">
 <label for="price">Precio y condiciones de ingreso</label><input id="price" maxlength="100" placeholder="Gratis o tarifa por persona"></div>
 <label for="link">Enlace oficial, entradas o ficha <span id="optional">(opcional)</span></label><input id="link" type="url" pattern="https?://.+" placeholder="https://…" maxlength="360">
 <label for="message">Mensaje</label><textarea id="message" minlength="10" maxlength="1000" required></textarea>
 <p class="notice" id="channel"></p>
-<p class="muted">Al enviar, FormSubmit procesa tu correo y tu propuesta y los conserva 30 días. También puedes escribirnos directamente. Evita documentos personales y datos sensibles. <a href="/privacidad.html">Privacidad</a></p>
-<button type="submit">Enviar propuesta</button> <button type="submit" value="copy">Copiar propuesta</button>
+<p class="muted">Usa enlaces https. El envío directo requiere un código de recepción para considerarse completado. Evita documentos personales y datos sensibles. <a href="/privacidad.html">Privacidad</a></p>
+<label><input style="width:auto" type=checkbox id="consent"> Autorizo el uso de mis datos para revisar y responder la solicitud según el aviso de privacidad.</label>
+<button id="direct" type="submit" value="direct">Enviar solicitud</button> <button type="submit" value="mail">Preparar correo ↗</button> <button type="submit" value="copy">Copiar propuesta</button>
 <p role="status" id="feedback"></p></form>
 <h2>Otros canales de RelaxPerú</h2>
 <ul><li>Consultas y correcciones · <a href="mailto:contacto@relaxperu.com">contacto@relaxperu.com</a></li>
@@ -33,26 +34,43 @@ const el=id=>document.getElementById(id), type=el('type');
 const hints={eventos:'Describe el evento, categoría, edades y organizador.',turismo:'Describe la ruta, duración, idiomas, punto de encuentro y operador.',alianzas:'Cuéntanos qué colaboración propones y a quién beneficia.',publicidad:'Describe la marca, público y fechas de campaña.',correccion:'Explica tu relación con la ficha y qué debemos corregir o retirar.',contacto:'Cuéntanos en qué podemos ayudarte.'};
 const key=new URLSearchParams(location.search).get('tipo');
 if(Object.hasOwn(hints,key))type.value=key;
-function address(){return (type.value==='correccion'?'contacto':type.value)+'@relaxperu.com'}
+function address(){return 'contacto@relaxperu.com'}
 function update(){
  const activity=['eventos','turismo'].includes(type.value);
- el('activity').hidden=!activity;
- for(const id of ['place','date','price'])el(id).required=activity;
+ el('activity').hidden=!activity; el('activity').querySelectorAll('input').forEach(n=>n.disabled=!activity);
+ for(const id of ['place','date','price','category','audience'])el(id).required=activity;
  el('link').required=activity||type.value==='correccion';el('optional').hidden=el('link').required;
  el('message').placeholder=hints[type.value];el('feedback').textContent='';
  const email=document.createElement('a');
  email.href='mailto:'+address();
  email.textContent=address();
- el('channel').replaceChildren('Escribe a ',email,' o usa este formulario. Las propuestas llegan a contacto@relaxperu.com con el motivo en el asunto.');
+ el('channel').replaceChildren('Escribe a ',email,' si prefieres enviar la propuesta desde tu aplicación de correo.');
 }
 type.onchange=()=>{update();history.replaceState(null,'','?tipo='+type.value)};update();
 el('contact').onsubmit=async e=>{
-
+ e.preventDefault();
+ const keys=['name','email','phone','social',...(!el('activity').hidden?['category','audience','date','place','price','map','media']:[]),'link','message'];
+ const feedback=el('feedback');
+ if(e.submitter?.value==='direct'||!e.submitter){
+ if(!el('consent').checked||!el('email').value){feedback.textContent='Indica un correo de respuesta y marca la autorización para enviar.';return}
+ const data=Object.fromEntries(['type','title','trap',...keys].map(k=>[k,el(k).value]));
+ const buttons=[...el('contact').querySelectorAll('button,input,textarea,select')].filter(b=>!b.disabled);
+ buttons.forEach(b=>b.disabled=true);feedback.textContent='Enviando…';
+ try{
+ const r=await fetch('/api/solicitudes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,consent:true})});
+ if(r.status===400){feedback.textContent='Revisa los campos y usa enlaces https completos.';return}
+ if(r.status===429){feedback.textContent='Demasiados envíos. Espera diez minutos.';return}
+ if(r.status!==201)throw Error();const result=await r.json();if(!result.id)throw Error();
+ el('contact').reset();update();feedback.textContent='Solicitud recibida y pendiente de revisión. Guarda este código: '+result.id;
+ }catch{feedback.textContent='Sin confirmación de recepción. Copia tu propuesta o usa Preparar correo y envíala desde tu aplicación.'}
+ finally{buttons.forEach(b=>b.disabled=false);if(el('activity').hidden)el('activity').querySelectorAll('input').forEach(n=>n.disabled=true)}
+ return}
  const subject='RelaxPerú · '+type.selectedOptions[0].text+' · '+el('title').value.trim();
- const body=['name',...(!el('activity').hidden?['date','place','price']:[]),'link','message'].filter(id=>el(id).value.trim()).map(id=>el(id).labels[0].innerText+'\n'+el(id).value.trim()).join('\n\n');
+ const body=keys.filter(id=>el(id).value.trim()).map(id=>el(id).labels[0].innerText+'\n'+el(id).value.trim()).join('\n\n');
  const full=address()+'\n'+subject+'\n\n'+body;
- if(e.submitter?.value==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(full);el('feedback').textContent='Propuesta copiada. Todavía no se ha enviado.'}catch{el('feedback').textContent=full}return}
- el('asunto').value=subject;
- el('detalle').value=body;
+ if(e.submitter?.value==='copy'){try{await navigator.clipboard.writeText(full);el('feedback').textContent='Propuesta copiada. Todavía no se ha enviado.'}catch{el('feedback').textContent=full}return}
+ el('feedback').textContent='Si tu correo no se abre, pulsa Copiar propuesta para conservar los datos.';
+ location.href='mailto:'+address()+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
 }
 </script><script defer src="/_vercel/insights/script.js"></script></body></html>
+
