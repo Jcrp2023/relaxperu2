@@ -384,7 +384,7 @@ export default function App() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="/" aria-label="RelaxPerú"><span className="brand-mark">✳</span><span>relax<span>perú</span><i>.</i></span></a>
-        <a href="/turismo-peru.html" className="tourism-cta" aria-current={touring?'page':undefined}>
+        <a onClick={()=>countAction('turismo')} href="/turismo-peru.html" className="tourism-cta" aria-current={touring?'page':undefined}>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2Z" fill="currentColor"/></svg>
           {t.tourists}<span aria-hidden="true">↗</span>
         </a>
@@ -406,7 +406,7 @@ export default function App() {
               {['sports','familyPlans'].includes(route.agenda)?<h1>{t[route.agenda]} <em>{es?'en Lima':'in Lima'}</em></h1>:<h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>}
               <p className="hero-intro">{route.agenda==='sports'?(es?'Partidos, carreras, escuelas deportivas y canchas para reservar.':'Games, races, sports schools and court rentals.'):route.agenda==='familyPlans'?(es?'Dinosaurios, animales, ciencia y parques infantiles.':'Dinosaurs, animals, science and playgrounds.'):es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
               {['sports','familyPlans'].includes(route.agenda)?<div className="hero-links shortcuts">{(route.agenda==='sports'?[['Canchas','Courts'],['Escuelas','Schools'],['Vóley','Volleyball'],['Fútbol','Football']]:[['Dinosaurios','Dinosaurs'],['Leyendas','Zoo'],['Imaginación','Science'],['Juegos infantiles','Playgrounds']]).map(([q,en])=><a key={q} href={routeHref({...routeDefaults,agenda:route.agenda,search:q},'#planes')} onClick={event=>link(event,{...routeDefaults,agenda:route.agenda,search:q},true)}>{es?q:en}</a>)}</div>:<div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
-              <a className="hero-travel" href="/turismo-peru.html">{es?'Explora el Perú':'Explore Peru'} ↗</a>
+              <a onClick={()=>countAction('turismo')} className="hero-travel" href="/turismo-peru.html">{es?'Explora el Perú':'Explore Peru'} ↗</a>
               <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>}
             </div>
             <div className="hero-visual" aria-hidden="true">{['sports','familyPlans'].includes(route.agenda)?<span className="scene play-art"><span style={{backgroundPosition:route.agenda==='sports'?'99% 99%':'1% 1%'}}/></span>:<img src="/illustrations/hero.webp" alt="" fetchPriority="high"/>}<span className="hero-illustration-caption">{t.illustrative}</span></div>
@@ -503,7 +503,7 @@ export default function App() {
       <a href="/contacto.html?tipo=eventos">{es?'Publica tu evento':'Submit an event'}</a>
       <a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>
       <a href="/contacto.html?tipo=alianzas">{es?'Colabora con nosotros':'Partner with us'}</a>
-      <a onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'Publicidad':'Advertising'}</a></div>
+      <a onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'Anúnciate con nosotros':'Advertise with us'}</a></div>
     </aside>
     <aside className="container" style={{paddingBlock:'1.5rem'}}><a className="outline-button" onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'¿Organizas un evento? Explora opciones de difusión':'Planning an event? Explore promotion options'}</a></aside>
     <footer className="site-footer"><div className="container footer-inner">

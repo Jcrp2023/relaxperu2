@@ -18,7 +18,7 @@ async function load(change){
  const box=$('#stats'),table=document.createElement('table');
  const line=(values,tag)=>{const tr=table.insertRow();for(const value of values){const cell=document.createElement(tag);cell.textContent=value;cell.style.cssText='text-align:left;padding:9px;border-bottom:1px solid #ddd';tr.append(cell)}};
  line(['Actividad · Lima','Hoy',dates[7]+' a '+dates[1],dates[14]+' a '+dates[8]],'th');
- ['Aperturas de ficha','Clics en entradas','Clics en fuente','Interés en publicidad','Solicitudes recibidas','De ellas, publicidad o alianzas'].forEach((label,i)=>{
+ ['Aperturas de ficha','Clics en entradas','Clics en fuente','Interés en publicidad','Solicitudes recibidas','De ellas, publicidad o alianzas','Clics hacia Turismo'].forEach((label,i)=>{
  const total=(a,b)=>counts.slice(a,b).reduce((n,row)=>n+Number(row[i]||0),0);
  line([label,total(0,1),total(1,8),total(8,15)],'td')});
  box.append(table,'Conteos desde la activación. Los primeros periodos pueden estar incompletos. Incluyen pruebas. Los clics no acreditan ventas ni visitantes únicos.');

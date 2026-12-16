@@ -29,10 +29,10 @@ export default async function handler(req,res){
  try{
   if(req.method!=='GET'&&!/^application\/json\b/.test(req.headers['content-type']||''))return fail(415);
   const day=(n=0)=>new Date(Date.now()-18000000-86400000*n).toISOString().slice(0,10);
- const actions=['ficha','entradas','fuente','publicidad','solicitudes','comerciales'];
+ const actions=['ficha','entradas','fuente','publicidad','solicitudes','comerciales','turismo'];
  if(req.method==='POST'&&req.query?.metric==='1'){
   const action=req.body?.action;
-  if(!actions.slice(0,4).includes(action))return fail(400);
+  if(!['ficha','entradas','fuente','publicidad','turismo'].includes(action))return fail(400);
   const bucket=createHmac('sha256',key).update(req.headers['x-real-ip']||'unknown').digest('hex');
   await db('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; if n<=45 then redis.call('HINCRBY',KEYS[2],ARGV[1],1);redis.call('EXPIRE',KEYS[2],1728000) end;return n",2,'rp:click:'+bucket,'rp:day:'+day(),action);
   return res.status(204).end();

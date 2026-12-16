@@ -22,7 +22,7 @@ export function discoveryPages(dir){
  };
  const today=limaDate(), now=new Date(today+'T00:00:00-05:00');
  const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura')]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
- const urls=['/','/contacto.html'];
+ const urls=['/','/contacto.html','/publicidad.html'];
  const publish=(path,html,index=true)=>{writeFileSync(join(dir,path),html);if(index)urls.push(path)};
  mkdirSync(join(dir,'evento'),{recursive:true});
  for(const item of items){
