@@ -159,12 +159,12 @@ function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }
     </div>
     <div className="card-content">
       <p className="card-kicker">{item.city} <span>·</span> {item.district}</p>
-      <h3><a href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{itemText(item, 'title', lang)}</a></h3>
+      <h3><a href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{itemText(item, 'title', lang)}</a></h3>
       <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
       <p className="card-description">{itemText(item, 'description', lang)}</p>
       <div className="card-meta">{!date && (item.topic||route.view==="turistas") && item.scheduleNote && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
       <div className="card-bottom"><span className="source-name">{item.source}</span>
-        <a className="card-link" href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => onRoute(event, detailRoute)}>{t.details} ↗</a>
+        <a className="card-link" href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{t.details} ↗</a>
       </div>
     </div>
   </article>;
@@ -230,11 +230,11 @@ function Detail({ selectedDay, item, saved, lang, t, today, now, onClose, onSave
           <Notes key={item.id} item={item} lang={lang}/>
           <p className="detail-notice">{itemText(item, 'confirmationNote', lang) || t.verify}</p>
           <div className="modal-actions">
-            {safeSourceUrl(ticket)&&<a href={ticket} target="_blank" rel="noopener noreferrer" className="primary-button">{lang==='es'?'Entradas en':'Tickets at'} {new URL(ticket).hostname.replace(/^(www|compra)\./,'')} ↗</a>}
+            {safeSourceUrl(ticket)&&<a onClick={()=>countAction('entradas')} href={ticket} target="_blank" rel="noopener noreferrer" className="primary-button">{lang==='es'?'Entradas en':'Tickets at'} {new URL(ticket).hostname.replace(/^(www|compra)\./,'')} ↗</a>}
             {item.venue && <a className="outline-button" target="_blank" rel="noopener noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([item.venue,item.district,item.city,'Perú'].join(', '))}>{lang==='es'?'Cómo llegar':'Directions'} ↗</a>}
             {available.length>1 && <label className="agenda-field"><span>{lang==='es'?'Función para agendar':'Showtime to save'}</span><select value={chosen} onChange={e=>pick(e.target.value)}>{available.map(time=><option key={time} value={time}>{formatSession(time,lang)}</option>)}</select></label>}
             {available.length>0 && <a className="outline-button" target="_blank" rel="noopener noreferrer" href={'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:item.title,location:[item.venue,item.district,item.city].join(', '),details:ticket||item.url,dates:[0,60].map(min=>new Date(Date.parse(chosen)+min*60000).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z').join('/')})}>{lang==='es'?'Agendar inicio (1 h)':'Calendar (1 h)'}</a>}
-            {safeSourceUrl(item.url) && item.url!==ticket && <a href={item.url} target="_blank" rel="noopener noreferrer" className="primary-button">{t.viewSource} ↗</a>}
+            {safeSourceUrl(item.url) && item.url!==ticket && <a onClick={()=>countAction('fuente')} href={item.url} target="_blank" rel="noopener noreferrer" className="primary-button">{t.viewSource} ↗</a>}
             {safeSourceUrl(item.referenceUrl) && <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer" className="outline-button">{item.referenceSource} ↗</a>}
             <button className="outline-button" type="button" aria-pressed={saved} onClick={() => onSave(item.id)}>♡ {saved ? t.remove : t.save}</button>
             <a className="outline-button" href={'https://wa.me/?text='+encodeURIComponent(item.title+' '+new URL(eventHref(item),location.origin).href)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
@@ -268,6 +268,12 @@ function SourceDirectory({ t }) {
   </section>;
 }
 
+function countAction(action){
+  try {
+    if(navigator.globalPrivacyControl || navigator.doNotTrack==='1')return;
+    fetch('/api/solicitudes?metric=1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action})}).catch(()=>{});
+  }catch{}
+}
 export default function App() {
   const [lang, setLang] = useState(() => readStorage('lang') === 'en' ? 'en' : 'es');
   const [route, setRoute] = useState(() => fromLocation(location));
@@ -497,8 +503,9 @@ export default function App() {
       <a href="/contacto.html?tipo=eventos">{es?'Publica tu evento':'Submit an event'}</a>
       <a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>
       <a href="/contacto.html?tipo=alianzas">{es?'Colabora con nosotros':'Partner with us'}</a>
-      <a href="/contacto.html?tipo=publicidad">{es?'Publicidad':'Advertising'}</a></div>
+      <a onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'Publicidad':'Advertising'}</a></div>
     </aside>
+    <aside className="container" style={{paddingBlock:'1.5rem'}}><a className="outline-button" onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'¿Organizas un evento? Explora opciones de difusión':'Planning an event? Explore promotion options'}</a></aside>
     <footer className="site-footer"><div className="container footer-inner">
       <div><span className="footer-brand">relaxperú<span>.</span></span><p className="footer-links"><a href="/contacto.html">{t.contact}</a><a href="/terminos.html">{t.terms}</a><a href="/privacidad.html">{t.privacy}</a></p></div>
       <p>{t.legal}</p><span>© {Number(today.slice(0, 4))} RelaxPerú</span>

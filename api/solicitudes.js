@@ -28,13 +28,22 @@ export default async function handler(req,res){
  }
  try{
   if(req.method!=='GET'&&!/^application\/json\b/.test(req.headers['content-type']||''))return fail(415);
-  if(req.method==='POST'){
+  const day=(n=0)=>new Date(Date.now()-18000000-86400000*n).toISOString().slice(0,10);
+ const actions=['ficha','entradas','fuente','publicidad','solicitudes','comerciales'];
+ if(req.method==='POST'&&req.query?.metric==='1'){
+  const action=req.body?.action;
+  if(!actions.slice(0,4).includes(action))return fail(400);
+  const bucket=createHmac('sha256',key).update(req.headers['x-real-ip']||'unknown').digest('hex');
+  await db('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; if n<=45 then redis.call('HINCRBY',KEYS[2],ARGV[1],1);redis.call('EXPIRE',KEYS[2],1728000) end;return n",2,'rp:click:'+bucket,'rp:day:'+day(),action);
+  return res.status(204).end();
+ }
+ if(req.method==='POST'){
    const fields=validate(req.body);if(!fields)return fail(400);
    const client=createHmac('sha256',key).update(req.headers['x-real-ip']||req.socket?.remoteAddress||'unknown').digest('hex');
    const n=await db('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],600) end;return n",1,'rp:limit:'+client);
    if(n>8)return fail(429);
    const id=randomUUID(),now=Date.now(),record={id,created:new Date(now).toISOString(),status:'pendiente',...fields};
-   const ok=await db('EVAL',"redis.call('ZREMRANGEBYSCORE',KEYS[1],0,ARGV[1]-2592000000);redis.call('ZADD',KEYS[1],ARGV[1],ARGV[2]);return redis.call('SET',KEYS[2],ARGV[3],'EX',2592000)",2,'rp:index','rp:'+id,now,id,JSON.stringify(record));
+   const ok=await db('EVAL',"redis.call('ZREMRANGEBYSCORE',KEYS[1],0,ARGV[1]-2592000000);redis.call('ZADD',KEYS[1],ARGV[1],ARGV[2]);redis.call('HINCRBY',KEYS[3],'solicitudes',1);if ARGV[4]=='publicidad' or ARGV[4]=='alianzas' then redis.call('HINCRBY',KEYS[3],'comerciales',1) end;redis.call('EXPIRE',KEYS[3],1728000);return redis.call('SET',KEYS[2],ARGV[3],'EX',2592000)",3,'rp:index','rp:'+id,'rp:day:'+day(),now,id,JSON.stringify(record),fields.type);
    if(ok!=='OK')return fail(503);
    // The stored request remains accessible even if email delivery fails.
    const {RESEND_API_KEY:api,RELAX_FROM:from}=process.env;
@@ -56,6 +65,11 @@ export default async function handler(req,res){
   const a=Buffer.from(req.headers.authorization||''),b=Buffer.from('Bearer '+key);
   if(a.length!==b.length||!timingSafeEqual(a,b))return fail(401);
   if(req.method==='GET'){
+   if(req.query?.summary==='1'){
+    const dates=Array.from({length:15},(_,i)=>day(i));
+    const counts=await db('EVAL',"local r={};for i,k in ipairs(KEYS) do r[i]=redis.call('HMGET',k,unpack(ARGV)) end;return r",dates.length,...dates.map(d=>'rp:day:'+d),...actions);
+    return res.json({dates,counts});
+   }
    const offset=Math.max(0,parseInt(req.query?.offset,10)||0);
    const ids=await db('ZREVRANGEBYSCORE','rp:index','+inf',Date.now()-2592000000,'LIMIT',offset,51);
    const rows=ids.length?await db('MGET',...ids.slice(0,50).map(id=>'rp:'+id)):[];
