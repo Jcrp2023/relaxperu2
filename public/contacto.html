@@ -43,7 +43,7 @@ function update(){
  const email=document.createElement('a');
  email.href='mailto:'+address();
  email.textContent=address();
- el('channel').replaceChildren('Escribe a ',email,' o envía tu propuesta desde aquí.');
+ el('channel').replaceChildren('Escribe a ',email,' o usa este formulario. Las propuestas llegan a contacto@relaxperu.com con el motivo en el asunto.');
 }
 type.onchange=()=>{update();history.replaceState(null,'','?tipo='+type.value)};update();
 el('contact').onsubmit=async e=>{
@@ -52,9 +52,6 @@ el('contact').onsubmit=async e=>{
  const body=['name',...(!el('activity').hidden?['date','place','price']:[]),'link','message'].filter(id=>el(id).value.trim()).map(id=>el(id).labels[0].innerText+'\n'+el(id).value.trim()).join('\n\n');
  const full=address()+'\n'+subject+'\n\n'+body;
  if(e.submitter?.value==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(full);el('feedback').textContent='Propuesta copiada. Todavía no se ha enviado.'}catch{el('feedback').textContent=full}return}
- const target=address();
- if(!/^(contacto|turismo|publicidad|eventos|alianzas)@relaxperu\.com$/.test(target)){e.preventDefault();return}
- el('contact').action='https://formsubmit.co/'+target;
  el('asunto').value=subject;
  el('detalle').value=body;
 }
