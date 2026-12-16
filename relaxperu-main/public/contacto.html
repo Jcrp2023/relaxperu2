@@ -6,10 +6,10 @@ body{background:#f6f4ff;color:#231c3b}header,footer{background:#221741}header{di
 </style></head><body><header><a href="/">✳ relaxperú.</a><a href="/turismo-peru.html">Turismo ↗</a></header>
 <main><article><h1>Conecta con RelaxPerú</h1>
 <p>Proponer un evento es gratis. Revisamos cada propuesta antes de publicarla.</p>
-<form id="contact"><label for="type">¿Qué quieres hacer?</label><select id="type">
+<form id="contact" method="post" action="https://formsubmit.co/contacto@relaxperu.com"><input type="hidden" name="_subject" id="asunto"><input type="hidden" name="Detalle" id="detalle"><label for="type">¿Qué quieres hacer?</label><select id="type">
 <option value="contacto">Hacer una consulta</option><option value="eventos">Publicar un evento</option><option value="turismo">Proponer una experiencia turística</option><option value="alianzas">Colaborar con RelaxPerú</option><option value="publicidad">Consultar por publicidad</option><option value="correccion">Corregir o retirar una ficha</option></select>
 <label for="name">Nombre u organización</label><input id="name" required maxlength="95" autocomplete="organization">
-<label for="title">Título o asunto</label><input id="title" required maxlength="115">
+<label for="reply">Tu correo para recibir respuesta</label><input type="email" id="reply" name="email" autocomplete="email" maxlength="254" required><label for="title">Título o asunto</label><input id="title" required maxlength="115">
 <div id="activity" hidden>
 <label for="date">Fecha y horario o frecuencia</label><input id="date" maxlength="120" placeholder="Incluye el año y la hora de inicio">
 <label for="place">Lugar, distrito y ciudad</label><input id="place" maxlength="160">
@@ -17,8 +17,8 @@ body{background:#f6f4ff;color:#231c3b}header,footer{background:#221741}header{di
 <label for="link">Enlace oficial, entradas o ficha <span id="optional">(opcional)</span></label><input id="link" type="url" pattern="https?://.+" placeholder="https://…" maxlength="360">
 <label for="message">Mensaje</label><textarea id="message" minlength="10" maxlength="1000" required></textarea>
 <p class="notice" id="channel"></p>
-<p class="muted">El mensaje se prepara en tu dispositivo. Puedes añadir un afiche en tu aplicación de correo. Evita documentos personales y datos sensibles. <a href="/privacidad.html">Privacidad</a></p>
-<button type="submit">Preparar correo ↗</button> <button type="submit" value="copy">Copiar propuesta</button>
+<p class="muted">Al enviar, FormSubmit procesa tu correo y tu propuesta y los conserva 30 días. También puedes escribirnos directamente. Evita documentos personales y datos sensibles. <a href="/privacidad.html">Privacidad</a></p>
+<button type="submit">Enviar propuesta</button> <button type="submit" value="copy">Copiar propuesta</button>
 <p role="status" id="feedback"></p></form>
 <h2>Otros canales de RelaxPerú</h2>
 <ul><li>Consultas y correcciones · <a href="mailto:contacto@relaxperu.com">contacto@relaxperu.com</a></li>
@@ -43,16 +43,19 @@ function update(){
  const email=document.createElement('a');
  email.href='mailto:'+address();
  email.textContent=address();
- el('channel').replaceChildren('Escribe a ',email,' o completa los campos para preparar el correo. Pulsa Enviar en tu aplicación para que recibamos la propuesta.');
+ el('channel').replaceChildren('Escribe a ',email,' o envía tu propuesta desde aquí.');
 }
 type.onchange=()=>{update();history.replaceState(null,'','?tipo='+type.value)};update();
 el('contact').onsubmit=async e=>{
- e.preventDefault();
+
  const subject='RelaxPerú · '+type.selectedOptions[0].text+' · '+el('title').value.trim();
  const body=['name',...(!el('activity').hidden?['date','place','price']:[]),'link','message'].filter(id=>el(id).value.trim()).map(id=>el(id).labels[0].innerText+'\n'+el(id).value.trim()).join('\n\n');
  const full=address()+'\n'+subject+'\n\n'+body;
- if(e.submitter?.value==='copy'){try{await navigator.clipboard.writeText(full);el('feedback').textContent='Propuesta copiada. Todavía no se ha enviado.'}catch{el('feedback').textContent=full}return}
- el('feedback').textContent='Si tu correo no se abre, pulsa Copiar propuesta para conservar los datos.';
- location.href='mailto:'+address()+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ if(e.submitter?.value==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(full);el('feedback').textContent='Propuesta copiada. Todavía no se ha enviado.'}catch{el('feedback').textContent=full}return}
+ const target=address();
+ if(!/^(contacto|turismo|publicidad|eventos|alianzas)@relaxperu\.com$/.test(target)){e.preventDefault();return}
+ el('contact').action='https://formsubmit.co/'+target;
+ el('asunto').value=subject;
+ el('detalle').value=body;
 }
 </script><script defer src="/_vercel/insights/script.js"></script></body></html>
