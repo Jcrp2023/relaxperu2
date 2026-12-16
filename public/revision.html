@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=robots content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><title>Revisión editorial · RelaxPerú</title><link rel=stylesheet href="/legal.css"><style>article{margin:16px 0;overflow-wrap:anywhere}button{margin:5px}pre{font:inherit;white-space:pre-wrap}header{background:#251949}</style>
+<header>RelaxPerú · Bandeja privada</header><main><h1>Solicitudes y oportunidades</h1><p>Revisa esta bandeja aunque no recibas avisos. Los registros caducan a los 30 días.</p><p>Verifica la fuente, la identidad del organizador y posibles duplicados. Aprobar registra la decisión. La publicación es manual.</p>
+<form><label>Clave de administración<input required type=password id=key autocomplete=off></label><button>Consultar</button><button type=button id=exit>Salir</button></form>
+<p role=status id=msg></p><section></section><button hidden id=prev>Anterior</button><button hidden id=next>Siguiente</button></main>
+<script>
+const $=s=>document.querySelector(s),out=$('section'),msg=$('#msg');let offset=0,rev=0;
+function clearList(){rev++;out.replaceChildren();$('#prev').hidden=$('#next').hidden=true;msg.textContent=''}
+async function load(change){
+ clearList();const ticket=rev;
+ msg.textContent='Consultando…';
+ const headers={Authorization:'Bearer '+$('#key').value,'Content-Type':'application/json'};
+ try{
+ if(change&&!(await fetch('/api/solicitudes',{method:'PATCH',headers,body:JSON.stringify(change)})).ok)throw Error();
+ const r=await fetch('/api/solicitudes?offset='+offset,{headers,cache:'no-store'});
+ if(!r.ok)throw Error();const {rows,more}=await r.json();if(rev!==ticket)return;
+ msg.textContent=rows.length+' solicitudes en esta página';$('#prev').hidden=!offset;$('#next').hidden=!more;
+ const labels={type:'Canal',created:'Registro UTC',name:'Organización',email:'Correo',phone:'WhatsApp',category:'Categoría',date:'Fecha',place:'Ubicación',price:'Precio',audience:'Público',map:'Mapa',media:'Material',social:'Red social',link:'Fuente',message:'Mensaje',id:'Código'};
+ for(const row of rows){
+ const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('pre');h.textContent=row.status+' · '+row.title;
+ p.textContent=Object.entries(labels).filter(([k])=>row[k]).map(([k,l])=>l+' · '+row[k]).join('\n');a.append(h,p);
+ for(const [label,status] of [['Marcar contacto realizado','contactada'],['Cerrar','cerrada'],['Aprobar','aprobada'],['Rechazar','rechazada'],['Reabrir','pendiente']])if(status!==row.status){const b=document.createElement('button');b.textContent=label;b.onclick=()=>load({id:row.id,status});a.append(b)}
+ out.append(a)}
+ }catch{if(rev===ticket)msg.textContent='No se pudo completar la operación. Comprueba tu clave y la configuración del servicio.'}
+}
+$('form').onsubmit=e=>{e.preventDefault();offset=0;load()};$('#prev').onclick=()=>{offset-=50;load()};$('#next').onclick=()=>{offset+=50;load()};$('#exit').onclick=()=>{$('#key').value='';offset=0;clearList()};window.onpagehide=()=>$('#exit').click();
+</script></html>
