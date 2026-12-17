@@ -1938,34 +1938,34 @@
     "title": "Playground · Territorio del juego",
     "date": "2026-12-17",
     "time": "14:00",
-    "venue": "Basement Art Lab",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
     "district": "Cercado de Lima",
     "category": "Exposición",
     "price": "Gratis",
-    "url": "https://www.infobae.com/peru/2026/12/11/agenda-cultural-en-lima-del-11-al-18-de-diciembre-conciertos-teatro-y-ferias-navidenas/",
-    "reviewedAt": "2026-12-13"
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
   },
   {
     "title": "Playground · Territorio del juego",
     "date": "2026-12-18",
     "time": "10:00",
-    "venue": "Basement Art Lab",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
     "district": "Cercado de Lima",
     "category": "Exposición",
     "price": "Gratis",
-    "url": "https://www.infobae.com/peru/2026/12/11/agenda-cultural-en-lima-del-11-al-18-de-diciembre-conciertos-teatro-y-ferias-navidenas/",
-    "reviewedAt": "2026-12-13"
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
   },
   {
     "title": "Playground · Territorio del juego",
     "date": "2026-12-19",
     "time": "10:00",
-    "venue": "Basement Art Lab",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
     "district": "Cercado de Lima",
     "category": "Exposición",
     "price": "Gratis",
-    "url": "https://www.infobae.com/peru/2026/12/11/agenda-cultural-en-lima-del-11-al-18-de-diciembre-conciertos-teatro-y-ferias-navidenas/",
-    "reviewedAt": "2026-12-13"
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
   },
   {
     "title": "Weihnachtsmarkt",
@@ -18781,7 +18781,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -18800,7 +18800,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://centrocultural.pucp.edu.pe/galeria/museo-rijkrallpa",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "organizer": "Centro Cultural PUCP",
     "department": "Lima",
     "city": "Lima",
@@ -18820,7 +18820,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -18839,7 +18839,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/herencias-invertidas-exposicion-colectiva",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -18858,7 +18858,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/habitar-el-espacio-de-rocio-pozo",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -19035,5 +19035,1247 @@
     "sale": "https://vaope.com/eventos/salsa/primer-piscinazo-2027-con-wilmer-cartagena-maryto-y-su-salson-kevin-garcia-y-mas-en-lurin",
     "ticketUrl": "https://vaope.com/eventos/salsa/primer-piscinazo-2027-con-wilmer-cartagena-maryto-y-su-salson-kevin-garcia-y-mas-en-lurin",
     "reviewedAt": "2026-12-16"
+  },
+  {
+    "title": "XVII Concurso Nacional de Pintura del BCRP",
+    "date": "2027-01-15",
+    "time": "09:00",
+    "venue": "MUCEN · Museo Central",
+    "district": "Cercado de Lima",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
+    "reviewedAt": "2026-12-17",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Museo Rijkrallpa · Bili Sánchez Montenegro",
+    "date": "2027-01-15",
+    "time": "10:00",
+    "venue": "Galería CCPUCP",
+    "district": "San Isidro",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://centrocultural.pucp.edu.pe/galeria/museo-rijkrallpa",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Centro Cultural PUCP",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Cada color será sentido-tocado · Manongo Mujica",
+    "date": "2027-01-15",
+    "time": "11:00",
+    "venue": "Palacio de las Artes de Miraflores",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
+    "reviewedAt": "2026-12-17",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Herencias invertidas",
+    "date": "2027-01-15",
+    "time": "11:00",
+    "venue": "Crisis Galería",
+    "district": "Barranco",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/herencias-invertidas-exposicion-colectiva",
+    "reviewedAt": "2026-12-17",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Habitar el espacio · Rocío Pozo",
+    "date": "2027-01-15",
+    "time": "18:00",
+    "venue": "Casa Garbo",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/habitar-el-espacio-de-rocio-pozo",
+    "reviewedAt": "2026-12-17",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "UNISPA vs. Atlético Huracán",
+    "date": "2026-12-19",
+    "time": "14:00",
+    "venue": "Estadio Municipal de Espinar",
+    "district": "Espinar",
+    "department": "Cusco",
+    "province": "Espinar",
+    "city": "Yauri",
+    "price": "Desde S/ 32.90",
+    "category": "Deporte",
+    "tags": [
+      "Fútbol",
+      "Tradición Copera"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/unispa-vs-atletico-huracan-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/unispa-vs-atletico-huracan-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/unispa-vs-atletico-huracan-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "C. D. Alfredo Salinas vs. Miguel Grau de Deportes",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "venue": "Estadio Municipal de Espinar",
+    "district": "Espinar",
+    "department": "Cusco",
+    "province": "Espinar",
+    "city": "Yauri",
+    "price": "Desde S/ 21.90",
+    "category": "Deporte",
+    "tags": [
+      "Fútbol",
+      "Tradición Copera"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/cd-alfredo-salinas-vs-miguel-grau-de-deportes-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/cd-alfredo-salinas-vs-miguel-grau-de-deportes-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/cd-alfredo-salinas-vs-miguel-grau-de-deportes-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Inmaculada Huarcos FC vs. San Martín Occidente",
+    "date": "2026-12-20",
+    "time": "15:30",
+    "venue": "Estadio Roberto Yáñez",
+    "district": "San Vicente de Cañete",
+    "department": "Lima",
+    "province": "Cañete",
+    "city": "Cañete",
+    "price": "Desde S/ 11.00",
+    "category": "Deporte",
+    "tags": [
+      "Fútbol",
+      "Tradición Copera"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/inmaculada-huarcos-fc-vs-san-martin-occidente-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/inmaculada-huarcos-fc-vs-san-martin-occidente-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/inmaculada-huarcos-fc-vs-san-martin-occidente-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "José Gálvez FBC vs. Municipal de Chacos",
+    "date": "2026-12-20",
+    "time": "15:30",
+    "venue": "Estadio Centenario Manuel Rivera Sánchez",
+    "district": "Chimbote",
+    "department": "Áncash",
+    "province": "Santa",
+    "city": "Chimbote",
+    "price": "Desde S/ 5.60",
+    "category": "Deporte",
+    "tags": [
+      "Fútbol",
+      "Tradición Copera"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/jose-galvez-fbc-vs-municipal-de-chacos-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/jose-galvez-fbc-vs-municipal-de-chacos-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/jose-galvez-fbc-vs-municipal-de-chacos-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "U.N.M. San Marcos vs. Deportivo Maristas",
+    "date": "2026-12-21",
+    "time": "14:20",
+    "venue": "Estadio Municipal Campolo Alcalde",
+    "district": "La Perla",
+    "department": "Callao",
+    "province": "Callao",
+    "city": "Callao",
+    "price": "Desde S/ 10.00",
+    "category": "Deporte",
+    "tags": [
+      "Fútbol",
+      "Tradición Copera"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-deportivo-maristas-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-deportivo-maristas-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-deportivo-maristas-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Gran Zumbanacuy en Huachipa",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "venue": "Local Río Hablador",
+    "district": "Lurigancho",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 22.90",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/folklore/1er-mega-evento-del-ano-2027-gran-zumbanacuy-en-huachipa",
+    "sale": "https://vaope.com/eventos/folklore/1er-mega-evento-del-ano-2027-gran-zumbanacuy-en-huachipa",
+    "ticketUrl": "https://vaope.com/eventos/folklore/1er-mega-evento-del-ano-2027-gran-zumbanacuy-en-huachipa",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Son del Duke y Nataly Ramírez y Orquesta",
+    "date": "2026-12-19",
+    "time": "21:00",
+    "venue": "Blue Fiesta Total",
+    "district": "Independencia",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 30.00",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/cumbia/son-del-duke-y-nataly-ramirez-y-orquesta-show-exclusivo-en-blue-fiesta-total-independencia",
+    "sale": "https://vaope.com/eventos/cumbia/son-del-duke-y-nataly-ramirez-y-orquesta-show-exclusivo-en-blue-fiesta-total-independencia",
+    "ticketUrl": "https://vaope.com/eventos/cumbia/son-del-duke-y-nataly-ramirez-y-orquesta-show-exclusivo-en-blue-fiesta-total-independencia",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Año Nuevo con Marisol y Dulce Cumbia",
+    "date": "2026-12-31",
+    "time": "20:00",
+    "venue": "Rústica Cenco Lima Sur",
+    "district": "Chorrillos",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 100.00",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/cumbia/feliz-ano-nuevo-2027-con-marisol-y-dulce-cumbia-en-rustica-cenco-lima-sur",
+    "sale": "https://vaope.com/eventos/cumbia/feliz-ano-nuevo-2027-con-marisol-y-dulce-cumbia-en-rustica-cenco-lima-sur",
+    "ticketUrl": "https://vaope.com/eventos/cumbia/feliz-ano-nuevo-2027-con-marisol-y-dulce-cumbia-en-rustica-cenco-lima-sur",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Fiesta de Año Nuevo 2027 en Rústica Vichayito",
+    "date": "2026-12-31",
+    "time": "21:00",
+    "venue": "Rústica Vichayito",
+    "district": "Los Órganos",
+    "department": "Piura",
+    "province": "Talara",
+    "city": "Vichayito",
+    "price": "Desde S/ 100.00",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/conciertos/fiesta-de-ano-nuevo-2027-en-rustica-vichayito",
+    "sale": "https://vaope.com/eventos/conciertos/fiesta-de-ano-nuevo-2027-en-rustica-vichayito",
+    "ticketUrl": "https://vaope.com/eventos/conciertos/fiesta-de-ano-nuevo-2027-en-rustica-vichayito",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Tributo internacional a Fuerza Regida en Huancayo",
+    "date": "2027-01-09",
+    "time": "20:00",
+    "venue": "Discoteca Lauz",
+    "district": "Huancayo",
+    "department": "Junín",
+    "province": "Huancayo",
+    "city": "Huancayo",
+    "price": "Desde S/ 20.00",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/conciertos/tributo-internacional-a-fuerza-regida-en-huancayo",
+    "sale": "https://vaope.com/eventos/conciertos/tributo-internacional-a-fuerza-regida-en-huancayo",
+    "ticketUrl": "https://vaope.com/eventos/conciertos/tributo-internacional-a-fuerza-regida-en-huancayo",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Sabor a Cumbia · Tardeo Tropical",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "venue": "Terraza Estación Santa Catalina",
+    "district": "Arequipa",
+    "department": "Arequipa",
+    "province": "Arequipa",
+    "city": "Arequipa",
+    "price": "Desde S/ 22.90",
+    "category": "Concierto",
+    "tags": [
+      "Música en vivo",
+      "Concierto"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/arequipa/entretenimiento/sabor-a-cumbia-tardeo-tropical-y-gran-apertura-en-arequipa",
+    "sale": "https://vaope.com/arequipa/entretenimiento/sabor-a-cumbia-tardeo-tropical-y-gran-apertura-en-arequipa",
+    "ticketUrl": "https://vaope.com/arequipa/entretenimiento/sabor-a-cumbia-tardeo-tropical-y-gran-apertura-en-arequipa",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-17",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-17",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-18",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-18",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-19",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-19",
+    "time": "11:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-20",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-21",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-22",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-22",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Playground · Territorio del juego",
+    "date": "2026-12-22",
+    "time": "14:00",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-23",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-23",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Playground · Territorio del juego",
+    "date": "2026-12-23",
+    "time": "14:00",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-26",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-26",
+    "time": "11:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Playground · Territorio del juego",
+    "date": "2026-12-26",
+    "time": "10:00",
+    "venue": "Galería Martín Yépez · Av. Nicolás de Piérola 934",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/playground-territorio-del-juego-exposicion-colectiva",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-27",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-28",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-29",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-29",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2026-12-30",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2026-12-30",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-02",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-02",
+    "time": "11:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-03",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-04",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-05",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-05",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-06",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-06",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-07",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-07",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-08",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-08",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-09",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-09",
+    "time": "11:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-10",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-11",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-12",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-12",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-13",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-13",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-14",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-14",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-15",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-17",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-15",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Arte",
+      "Exposición temporal"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-17"
   }
 ]
