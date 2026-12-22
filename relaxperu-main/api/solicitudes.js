@@ -29,6 +29,22 @@ export default async function handler(req,res){
  try{
   if(req.method!=='GET'&&!/^application\/json\b/.test(req.headers['content-type']||''))return fail(415);
   const day=(n=0)=>new Date(Date.now()-18000000-86400000*n).toISOString().slice(0,10);
+ if(req.method==='GET' && req.query?.popular==='1'){
+   const days=Array.from({length:7},(_,i)=>'rp:views:'+day(i));
+   const rows=await db('EVAL',"local r={};for i,k in ipairs(KEYS) do r[i]=redis.call('ZRANGE',k,0,-1,'WITHSCORES') end;return r",7,...days);
+   const totals=new Map();
+   for(const row of rows)for(let i=0;i<row.length;i+=2)totals.set(row[i],(totals.get(row[i])||0)+Number(row[i+1]));
+   const ids=[...totals.keys()].sort((a,b)=>totals.get(b)-totals.get(a)).slice(0,30);
+   res.setHeader('Cache-Control','public, max-age=60, s-maxage=300');
+   return res.json({ids:Array.isArray(ids)?ids:[]});
+ }
+ if(req.method==='POST' && req.query?.view==='1'){
+   const id=req.body?.id;
+   if(typeof id!=='string'||!/^[a-z0-9-]{1,220}$/.test(id))return fail(400);
+   const bucket=createHmac('sha256',key).update(req.headers['x-real-ip']||'unknown').digest('hex');
+   await db('EVAL',"local n=redis.call('SADD',KEYS[1],ARGV[1]); if n==1 then if redis.call('SCARD',KEYS[1])==1 then redis.call('EXPIRE',KEYS[1],60) end;if redis.call('SCARD',KEYS[1])<=30 and redis.call('ZCARD',KEYS[2])<5000 then redis.call('ZINCRBY',KEYS[2],1,ARGV[1]);redis.call('EXPIRE',KEYS[2],604800) end end;return n",2,'rp:seen:'+bucket,'rp:views:'+day(),id);
+   return res.status(204).end();
+ }
  const actions=['ficha','entradas','fuente','publicidad','solicitudes','comerciales','turismo'];
  if(req.method==='POST'&&req.query?.metric==='1'){
   const action=req.body?.action;

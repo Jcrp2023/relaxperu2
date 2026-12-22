@@ -1,3 +1,5 @@
+import {plans,similar,seasonal} from './picks';
+import './picks.css';
 import {outings} from './outings';
 import {sections,fromLocation,eventHref} from './discovery';
 import Visitors, {VisitorArt} from './Visitors';
@@ -159,12 +161,12 @@ function Card({ item, clock, now, route, date, saved, lang, t, onSave, onRoute }
     </div>
     <div className="card-content">
       <p className="card-kicker">{item.city} <span>·</span> {item.district}</p>
-      <h3><a href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{itemText(item, 'title', lang)}</a></h3>
+      <h3><a href={eventHref(item)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{itemText(item, 'title', lang)}</a></h3>
       <div className="card-badges">{date && item.slots?.[date]?.length>0 && item.slots[date].every(h=>Date.parse(date+'T'+h+':00-05:00')<=now.getTime())?<span className="elapsed">{lang==='es'?'Hora de inicio pasada':'Start time passed'}</span>:!item.slots&&<Status item={item} t={t}/>}{item.kids === true && <span className="age-pill">{t.kids}</span>}</div>
       <p className="card-description">{itemText(item, 'description', lang)}</p>
       <div className="card-meta">{!date && (item.topic||route.view==="turistas") && item.scheduleNote && <span>{itemText(item,'scheduleNote',lang)}</span>}{date && <span>{formatDay(date, lang)} {item.slots?.[date]?.filter(time=>!item.sessions||Date.parse(date+'T'+time+':00-05:00')>clock.getTime()).join(' / ')}</span>}<span>{priceOf(item,lang)||ageLabel(item,t)}</span></div>
       <div className="card-bottom"><span className="source-name">{item.source}</span>
-        <a className="card-link" href={item.slots?eventHref(item):routeHref(detailRoute)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{t.details} ↗</a>
+        <a className="card-link" href={eventHref(item)} onClick={event => {countAction('ficha');onRoute(event, detailRoute)}}>{t.details} ↗</a>
       </div>
     </div>
   </article>;
@@ -179,7 +181,7 @@ function Notes({item,lang}){
     <textarea placeholder={lang==='es'?'Escribe una nota privada':'Write a private note'} maxLength={1000} value={data.note} onChange={e=>edit('note',e.target.value)}/>
   </details>
 }
-function Detail({ selectedDay, item, saved, lang, t, today, now, onClose, onSave, onShare }) {
+function Detail({ related, selectedDay, item, saved, lang, t, today, now, onClose, onSave, onShare }) {
   const [picked,pick]=useState('');
   const dialog = useRef(null);
   useEffect(() => {
@@ -240,6 +242,7 @@ function Detail({ selectedDay, item, saved, lang, t, today, now, onClose, onSave
             <a className="outline-button" href={'https://wa.me/?text='+encodeURIComponent(item.title+' '+new URL(eventHref(item),location.origin).href)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
             <button className="outline-button" type="button" onClick={onShare}>{t.share}</button>
           </div>
+          {related.length>0 && <div className="rp-next"><h3>{lang==='es'?'También te puede interesar':'You may also like'}</h3>{related.map(i=><a key={i.id} href={eventHref(i)}>{i.title} · {i.district} ↗</a>)}</div>}
         </div>
       </>}
     </div>
@@ -300,6 +303,26 @@ export default function App() {
   const currentMonth = today.slice(0, 7);
   const month = [currentMonth, route.month || route.exactDate.slice(0, 7)].sort().at(-1);
   const detail = route.plan ? pool.find(item=>item.id===route.plan) || catalogActivities.find(item => item.id === route.plan) : null;
+  const live=useMemo(()=>plans(catalogActivities,today),[today]);
+  const guides=useMemo(()=>seasonal(live,today),[live,today]);
+  const related=useMemo(()=>detail?similar(live,detail):[],[live,detail]);
+  const [popular,setPopular]=useState([]);
+  useEffect(()=>{
+    fetch('/api/solicitudes?popular=1').then(r=>r.ok?r.json():null).then(data=>{
+      if(Array.isArray(data?.ids))setPopular(data.ids);
+    }).catch(()=>{});
+  },[]);
+  const top=popular.map(id=>live.find(i=>i.id===id)).filter(Boolean).slice(0,3);
+  useEffect(()=>{
+    let canonical=document.head.querySelector('link[rel="canonical"]');
+    if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical)}
+    const section=location.pathname.slice(1).replace(/\.html$/,'');
+    canonical.href='https://www.relaxperu.com'+(detail?eventHref(detail):Object.hasOwn(sections,section)?location.pathname:'/');
+  },[detail,route]);
+  useEffect(()=>{
+    if(!detail?.slots||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+    fetch('/api/solicitudes?view=1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:detail.id})}).catch(()=>{});
+  },[detail?.id]);
 
   useEffect(() => {
     const sync = () => setRoute(fromLocation(location));
@@ -412,6 +435,12 @@ export default function App() {
             <div className="hero-visual" aria-hidden="true">{['sports','familyPlans'].includes(route.agenda)?<span className="scene play-art"><span style={{backgroundPosition:route.agenda==='sports'?'99% 99%':'1% 1%'}}/></span>:<img src="/illustrations/hero.webp" alt="" fetchPriority="high"/>}<span className="hero-illustration-caption">{t.illustrative}</span></div>
           </div>
         </section>}
+        {route.view==='agenda' && route.agenda==='all' && !route.search && !route.exactDate && route.city==='all' &&
+          <div className="container rp-season">
+            {guides.length>0 && <nav aria-label="Temporada">{guides.map(g=><a key={g.slug} href={'/'+g.slug+'.html'}>{g.title} ↗</a>)}</nav>}
+            {top.length>0 && <section><h2>{es?'Los más vistos':'Most viewed'} <small>{es?'Últimos 7 días':'Last 7 days'}</small></h2>
+              <div>{top.map((i,n)=><a key={i.id} href={eventHref(i)}><b>0{n+1}</b><span>{i.title}<small>{i.district} · {formatDay(i.nextDay,lang)}</small></span></a>)}</div></section>}
+          </div>}
         <section id="planes" className="catalog container">
           {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
@@ -491,7 +520,7 @@ export default function App() {
               <button className="text-button" onClick={()=>{setAllDay(true);update({...routeDefaults,view:route.view})}}>{t.clear}</button><p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
           {extras.length>0 && <section id="visitas" className="visits"><h2>{es?'Visitas con horario habitual':'Regular visiting hours'} · {extras.length}</h2>
             <p>{es?'Confirma horarios y cierres especiales antes de salir. Estas visitas se cuentan aparte.':'Check hours and closures before visiting. These are counted separately.'}</p>
-            {extras.map(({id,title,price,scheduleNote,district})=><a key={id} href={routeHref({...route,plan:id})} onClick={e=>link(e,{...route,plan:id})}><strong>{title} ↗</strong><span>{district} · {scheduleNote}</span><b>{priceOf({price},lang)}</b></a>)}
+            {extras.map(({id,title,price,scheduleNote,district})=><a key={id} href={routeHref({plan:id})} onClick={e=>link(e,{...route,plan:id})}><strong>{title} ↗</strong><span>{district} · {scheduleNote}</span><b>{priceOf({price},lang)}</b></a>)}
           </section>}
         </section>
       </>}
@@ -510,7 +539,7 @@ export default function App() {
       <div><span className="footer-brand">relaxperú<span>.</span></span><p className="footer-links"><a href="/contacto.html">{t.contact}</a><a href="/terminos.html">{t.terms}</a><a href="/privacidad.html">{t.privacy}</a></p></div>
       <p>{t.legal}</p><span>© {Number(today.slice(0, 4))} RelaxPerú</span>
     </div></footer>
-    {route.plan && <Detail selectedDay={selected} item={detail} saved={favorites.includes(route.plan)} lang={lang} t={t} today={today} now={now}
+    {route.plan && <Detail related={related} selectedDay={selected} item={detail} saved={favorites.includes(route.plan)} lang={lang} t={t} today={today} now={now}
       onClose={closeDetail} onSave={save} onShare={share}/>}
     {toast && <div role="status" className="toast">{toast}</div>}
   </>;
