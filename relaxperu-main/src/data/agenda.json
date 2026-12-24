@@ -21460,7 +21460,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
-    "reviewedAt": "2026-12-23",
+    "reviewedAt": "2026-12-24",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -21479,7 +21479,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
-    "reviewedAt": "2026-12-23",
+    "reviewedAt": "2026-12-24",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -21498,7 +21498,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/habitar-el-espacio-de-rocio-pozo",
-    "reviewedAt": "2026-12-23",
+    "reviewedAt": "2026-12-24",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -21525,7 +21525,7 @@
     ],
     "interest": "culture",
     "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
-    "reviewedAt": "2026-12-23",
+    "reviewedAt": "2026-12-24",
     "organizer": "Museo de Arte de Lima"
   },
   {
@@ -21545,7 +21545,7 @@
     ],
     "interest": "culture",
     "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
-    "reviewedAt": "2026-12-23"
+    "reviewedAt": "2026-12-24"
   },
   {
     "title": "Reventonazo de Año Nuevo 2027 en Plaza Norte",
@@ -22154,7 +22154,7 @@
     "url": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
     "sale": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
     "ticketUrl": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
-    "reviewedAt": "2026-12-23"
+    "reviewedAt": "2026-12-24"
   },
   {
     "title": "Año Nuevo en qema · Cena, fogata y DJ",
@@ -22179,5 +22179,611 @@
     "reviewedAt": "2026-12-23",
     "organizer": "qema Arequipa",
     "ageNote": "Solo para mayores de 18 años"
+  },
+  {
+    "title": "XVII Concurso Nacional de Pintura del BCRP",
+    "date": "2027-01-22",
+    "time": "09:00",
+    "venue": "MUCEN · Museo Central",
+    "district": "Cercado de Lima",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
+    "reviewedAt": "2026-12-24",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Cada color será sentido-tocado · Manongo Mujica",
+    "date": "2027-01-22",
+    "time": "11:00",
+    "venue": "Palacio de las Artes de Miraflores",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
+    "reviewedAt": "2026-12-24",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Habitar el espacio · Rocío Pozo",
+    "date": "2027-01-22",
+    "time": "18:00",
+    "venue": "Casa Garbo",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/habitar-el-espacio-de-rocio-pozo",
+    "reviewedAt": "2026-12-24",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Réplica · Sandra Gamarra Heshiki",
+    "date": "2027-01-22",
+    "time": "10:00",
+    "venue": "MALI · Sala 1",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 7.50–40",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture",
+    "url": "https://mali.pe/es/exhibition/sandra-gamarra-heshiki-replica/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Museo de Arte de Lima"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-22",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "Malambo · La gran fiesta afroperuana",
+    "date": "2027-01-22",
+    "time": "21:00",
+    "venue": "Jazz Zone",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 50.00",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
+    "sale": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
+    "ticketUrl": "https://vaope.com/eventos/folklore/malambo-la-gran-fiesta-afroperuana-en-jazz-zone-de-miraflores",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "UNISPA vs. Coronel Bolognesi",
+    "date": "2026-12-27",
+    "time": "14:00",
+    "venue": "Estadio Municipal de Espinar",
+    "district": "Espinar",
+    "department": "Cusco",
+    "province": "Espinar",
+    "city": "Yauri",
+    "price": "Desde S/ 32.90",
+    "category": "Deporte",
+    "tags": [
+      "Deporte",
+      "Navidad"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/unispa-vs-coronel-bolognesi-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/unispa-vs-coronel-bolognesi-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/unispa-vs-coronel-bolognesi-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "U.N.M. San Marcos vs. Venus de Huacho",
+    "date": "2026-12-28",
+    "time": "14:20",
+    "venue": "Estadio Municipal Campolo Alcalde",
+    "district": "La Perla",
+    "department": "Callao",
+    "province": "Callao",
+    "city": "Callao",
+    "price": "Desde S/ 10.00",
+    "category": "Deporte",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "interest": "sports",
+    "url": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-venus-de-huacho-tradicion-copera-vaope-2026",
+    "sale": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-venus-de-huacho-tradicion-copera-vaope-2026",
+    "ticketUrl": "https://vaope.com/eventos/futbol/unm-san-marcos-vs-venus-de-huacho-tradicion-copera-vaope-2026",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "Primer Peña Piscinazo con Charanga Habanera y Evelyn Palomino",
+    "date": "2027-01-01",
+    "time": "10:00",
+    "venue": "Piscina Villa Paraíso",
+    "district": "Puente Piedra",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 17.70",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Año Nuevo"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/cumbia/primer-pena-piscinazo-2027-con-charanga-habanera-evelyn-palomino-los-rebeldes-de-la-cumbia-y-mas-en-puente-piedra",
+    "sale": "https://vaope.com/eventos/cumbia/primer-pena-piscinazo-2027-con-charanga-habanera-evelyn-palomino-los-rebeldes-de-la-cumbia-y-mas-en-puente-piedra",
+    "ticketUrl": "https://vaope.com/eventos/cumbia/primer-pena-piscinazo-2027-con-charanga-habanera-evelyn-palomino-los-rebeldes-de-la-cumbia-y-mas-en-puente-piedra",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "Cumbia de verano con La Bella Luz",
+    "date": "2027-01-03",
+    "time": "12:00",
+    "venue": "El Padrino Club",
+    "district": "San Juan de Lurigancho",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 22.90",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/cumbia/cumbia-de-verano-con-la-bella-luz-en-el-padrino-club-jicamarca-sjl",
+    "sale": "https://vaope.com/eventos/cumbia/cumbia-de-verano-con-la-bella-luz-en-el-padrino-club-jicamarca-sjl",
+    "ticketUrl": "https://vaope.com/eventos/cumbia/cumbia-de-verano-con-la-bella-luz-en-el-padrino-club-jicamarca-sjl",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "Armonía 10 de Walther Lozada en Yacumama",
+    "date": "2027-01-08",
+    "time": "19:00",
+    "venue": "Centro Turístico Yacumama",
+    "district": "San Martín de Porres",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Desde S/ 33.70",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://vaope.com/eventos/cumbia/armonia-10-de-walther-lozada-en-centro-turistico-yacumama",
+    "sale": "https://vaope.com/eventos/cumbia/armonia-10-de-walther-lozada-en-centro-turistico-yacumama",
+    "ticketUrl": "https://vaope.com/eventos/cumbia/armonia-10-de-walther-lozada-en-centro-turistico-yacumama",
+    "reviewedAt": "2026-12-24"
+  },
+  {
+    "title": "Desayuno navideño con visita de Papá Noel",
+    "date": "2026-12-25",
+    "time": "06:30",
+    "venue": "Market 770 · The Westin Lima",
+    "district": "San Isidro",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 115 adultos · S/ 59 niños",
+    "category": "Gastronomía",
+    "tags": [
+      "Gastronomía",
+      "Navidad"
+    ],
+    "interest": "family",
+    "url": "https://event.marriott.com/limwi-the-westin-lima-hotel-and-convention-center/events/san-isidro/desayuno-navideo-christmas-breakfast-13570542",
+    "reviewedAt": "2026-12-24",
+    "organizer": "The Westin Lima",
+    "kids": true
+  },
+  {
+    "title": "Cine al aire libre · Magallanes",
+    "date": "2027-01-07",
+    "time": "19:30",
+    "venue": "Cultural Station",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Cine",
+    "tags": [
+      "Cine",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/cine-peru-en-pantalla/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural"
+  },
+  {
+    "title": "Cine al aire libre · La fuga del chacal",
+    "date": "2027-01-14",
+    "time": "19:30",
+    "venue": "Cultural Station",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Cine",
+    "tags": [
+      "Cine",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/cine-peru-en-pantalla/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural"
+  },
+  {
+    "title": "Cine al aire libre · Islandia",
+    "date": "2027-01-21",
+    "time": "19:30",
+    "venue": "Cultural Station",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Cine",
+    "tags": [
+      "Cine",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/cine-peru-en-pantalla/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural"
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-14",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-15",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-16",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-18",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-19",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-20",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-21",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-22",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "¡Todo es un drama! · Inicio del taller",
+    "date": "2027-01-07",
+    "time": "15:00",
+    "venue": "Británico San Borja",
+    "district": "San Borja",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 460 por el taller",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/todo-es-un-drama-taller-de-actuacion-para-jovenes/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "minAge": 13,
+    "maxAge": 17,
+    "ageNote": "De 13 a 17 años"
+  },
+  {
+    "title": "Arte para adultos · Explora, crea y transforma · Inicio del taller",
+    "date": "2027-01-08",
+    "time": "19:00",
+    "venue": "Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 300 por el taller",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/taller-de-arte-para-adultos-explora-crea-y-transforma/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "ageNote": "Mayores de 18 años"
+  },
+  {
+    "title": "Introducción al rock británico · Inicio del taller",
+    "date": "2027-01-14",
+    "time": "16:00",
+    "venue": "Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 240 por el taller",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/introduccion-al-rock-britanico-taller-teorico/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "minAge": 16,
+    "maxAge": 20,
+    "ageNote": "De 16 a 20 años"
+  },
+  {
+    "title": "Dirección de arte para las artes escénicas · Inicio del taller",
+    "date": "2027-01-19",
+    "time": "19:00",
+    "venue": "Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 300 por el taller",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://britanico.edu.pe/cultural/eventos/direccion-de-arte-para-las-artes-escenicas-2027/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural"
+  },
+  {
+    "title": "Teatro en inglés · Creative Lab · Inicio del taller",
+    "date": "2027-01-11",
+    "time": "15:00",
+    "venue": "Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 380 por el taller · materiales aparte",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/teatro-en-ingles-creative-lab/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "minAge": 9,
+    "maxAge": 12,
+    "ageNote": "De 9 a 12 años",
+    "kids": true
+  },
+  {
+    "title": "Arte en plastilina · Inicio del taller",
+    "date": "2027-01-15",
+    "time": "11:00",
+    "venue": "Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "S/ 300 por el taller · materiales aparte",
+    "category": "Arte",
+    "tags": [
+      "Arte",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/arte-en-plastilina-2027/",
+    "reviewedAt": "2026-12-24",
+    "organizer": "Británico Cultural",
+    "minAge": 8,
+    "maxAge": 12,
+    "ageNote": "De 8 a 12 años",
+    "kids": true
   }
 ]
