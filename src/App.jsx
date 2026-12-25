@@ -1,3 +1,4 @@
+import {collections} from './encounters.js';
 import {plans,similar,seasonal} from './picks';
 import './picks.css';
 import {outings} from './outings';
@@ -35,7 +36,7 @@ const copy = {
   es: {
     art:'Arte y museos', outdoors:'Aire libre', familyPlans:'Familia', sports:'Deportes', tourists:'Turismo', explore: 'Agenda', calendar: 'Calendario', saved: 'Guardados', sources: 'Fuentes', language: 'Cambiar a inglés',
     location: 'PERÚ · AGENDA DE EVENTOS', heading: 'Sal de la rutina.', highlight: 'Encuentra tu plan.',
-    intro: 'Explora obras de teatro, conciertos, ferias y escapadas en Lima y Callao.',
+    intro: 'Encuentra eventos, viajes y planes para conocer gente en Perú.',
     cta: 'Explorar agenda', featured: 'Explora la agenda', plan: 'plan', plans: 'planes',
     all: 'Todos', theater: 'Teatro', concerts: 'Conciertos', fairs: 'Ferias', trips: 'Viajes y tours', other: 'Otros planes',
     category: 'Categoría', search: 'Buscar plan, lugar u organizador', city: 'Zona', both: 'Todo el Perú',
@@ -66,7 +67,7 @@ const copy = {
   en: {
     art:'Art & museums', outdoors:'Outdoors', familyPlans:'Family', sports:'Sports', tourists:'Travel', explore: 'Listings', calendar: 'Calendar', saved: 'Saved', sources: 'Sources', language: 'Switch to Spanish',
     location: 'PERU · EVENTS', heading: 'Break the routine.', highlight: 'Find your next plan.',
-    intro: 'Explore theater, concerts, fairs and getaways in Lima and Callao.',
+    intro: 'Find events, trips and ways to meet people across Peru.',
     cta: 'Explore listings', featured: 'Explore events', plan: 'plan', plans: 'plans',
     all: 'All', theater: 'Theater', concerts: 'Concerts', fairs: 'Fairs', trips: 'Trips and tours', other: 'Other plans',
     category: 'Category', search: 'Search plans, places or organizers', city: 'Area', both: 'All Peru',
@@ -277,6 +278,37 @@ function countAction(action){
     fetch('/api/solicitudes?metric=1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action})}).catch(()=>{});
   }catch{}
 }
+function Explore({live,es,lang,today,now}){
+  const [mode,change]=useState('travel');
+  const groups=collections(live,today,now);
+  const modes=es?{travel:'Viajar por Perú',social:'Conocer gente',singles:'Solteros 18+'}:{travel:'Travel Peru',social:'Meet people',singles:'Singles 18+'};
+  const pick=groups[mode], seen=new Set();
+  const choices=pick.filter(x=>{
+    const key=mode==='travel'?x.district:x.title;
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  }).slice(0,3);
+  return <section className="container discover-rp" aria-label={es?'Descubre planes':'Find plans'}>
+    <div className="rp-switch">{Object.entries(modes).map(([key,label])=>
+      <button type="button" key={key} aria-pressed={mode===key} onClick={()=>change(key)}>{label}</button>)}</div>
+    <div className="rp-feature" aria-live="polite">
+      <div className={'rp-cover rp-'+mode}>
+        <h2>{mode==='travel'?(es?'Tu próxima escapada':'Your next getaway'):mode==='social'?(es?'Ve por tu cuenta':'Go solo'):(es?'Encuentros para solteros':'Singles events')}</h2>
+        <a href={mode==='travel'?'/turismo-peru.html':'/conocer-gente.html'} onClick={()=>mode==='travel'&&countAction('turismo')}>{mode==='travel'?(es?'Explorar destinos':'Explore destinations'):(es?'Ver guía social':'Social guide')} →</a>
+      </div>
+      <div className="rp-options">
+        {mode==='social'&&<p>{es?'Ideas para compartir una afición. Son actividades abiertas, sin formato de citas.':'Explore a shared interest. These are not dating events.'}</p>}
+        {choices.map(x=><a key={x.id} href={eventHref(x)} onClick={()=>countAction('ficha')}>
+          <time dateTime={x.nextDay}>{formatDay(x.nextDay,lang)}</time><span>{x.title}<small>{[x.district,x.department,x.price].filter(Boolean).join(' · ')}</small></span><b>↗</b></a>)}
+        {!choices.length&&<><p>{es?'Aún no hay fechas confirmadas en esta selección.':'No confirmed dates in this selection yet.'}</p>
+          {mode==='singles'&&<button type="button" onClick={()=>change('social')}>{es?'Ver actividades para conocer gente':'See ways to meet people'} →</button>}
+          <a href="/contacto.html?tipo=eventos">{es?'Proponer un evento':'Submit an event'} ↗</a></>}
+      </div>
+    </div>
+    <a className="rp-partners" href={'/operadores-turisticos.html'+(es?'':'#english')}>{es?'¿Organizas viajes en Perú? Presenta tu ruta':'Bring your tours to RelaxPerú'} · Tour operators ↗</a>
+  </section>
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => readStorage('lang') === 'en' ? 'en' : 'es');
   const [route, setRoute] = useState(() => fromLocation(location));
@@ -427,7 +459,7 @@ export default function App() {
           <div className="container hero-grid">
             <div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/>{t.location}</p>
               {['sports','familyPlans'].includes(route.agenda)?<h1>{t[route.agenda]} <em>{es?'en Lima':'in Lima'}</em></h1>:<h1>{es?'¿Qué hacemos':'What’s on'} <em>{es?'hoy?':'today?'}</em></h1>}
-              <p className="hero-intro">{route.agenda==='sports'?(es?'Partidos, carreras, escuelas deportivas y canchas para reservar.':'Games, races, sports schools and court rentals.'):route.agenda==='familyPlans'?(es?'Dinosaurios, animales, ciencia y parques infantiles.':'Dinosaurs, animals, science and playgrounds.'):es?'Conciertos, teatro, ferias y escapadas por el Perú.':'Concerts, theatre, fairs and day trips across Peru.'}</p>
+              <p className="hero-intro">{route.agenda==='sports'?(es?'Partidos, carreras, escuelas deportivas y canchas para reservar.':'Games, races, sports schools and court rentals.'):route.agenda==='familyPlans'?(es?'Dinosaurios, animales, ciencia y parques infantiles.':'Dinosaurs, animals, science and playgrounds.'):es?'Viaja por Perú, descubre eventos y conoce gente con tus mismos intereses.':'Travel Peru, discover events and meet people who share your interests.'}</p>
               {['sports','familyPlans'].includes(route.agenda)?<div className="hero-links shortcuts">{(route.agenda==='sports'?[['Canchas','Courts'],['Escuelas','Schools'],['Vóley','Volleyball'],['Fútbol','Football']]:[['Dinosaurios','Dinosaurs'],['Leyendas','Zoo'],['Imaginación','Science'],['Juegos infantiles','Playgrounds']]).map(([q,en])=><a key={q} href={routeHref({...routeDefaults,agenda:route.agenda,search:q},'#planes')} onClick={event=>link(event,{...routeDefaults,agenda:route.agenda,search:q},true)}>{es?q:en}</a>)}</div>:<div className="hero-links"><a className="primary-button" href="#planes" onClick={event=>link(event,{...routeDefaults,when:'today'},true)}>{es?'Ver agenda de hoy':'Today’s events'} ↓</a>
               <a onClick={()=>countAction('turismo')} className="hero-travel" href="/turismo-peru.html">{es?'Explora el Perú':'Explore Peru'} ↗</a>
               <a href="#planes" onClick={event=>link(event,{...routeDefaults,free:'1'},true)}>{es?'Planes gratis':'Free events'} ↗</a></div>}
@@ -435,6 +467,7 @@ export default function App() {
             <div className="hero-visual" aria-hidden="true">{['sports','familyPlans'].includes(route.agenda)?<span className="scene play-art"><span style={{backgroundPosition:route.agenda==='sports'?'99% 99%':'1% 1%'}}/></span>:<img src="/illustrations/hero.webp" alt="" fetchPriority="high"/>}<span className="hero-illustration-caption">{t.illustrative}</span></div>
           </div>
         </section>}
+        {route.view==='agenda' && !route.plan && Object.keys(routeDefaults).every(k=>route[k]===routeDefaults[k]) && <Explore today={today} now={now} live={live} es={es} lang={lang}/>}
         {route.view==='agenda' && route.agenda==='all' && !route.search && !route.exactDate && route.city==='all' &&
           <div className="container rp-season">
             {guides.length>0 && <nav aria-label="Temporada">{guides.map(g=><a key={g.slug} href={'/'+g.slug+'.html'}>{g.title} ↗</a>)}</nav>}
@@ -530,7 +563,7 @@ export default function App() {
       {Object.entries(sections).map(([key,[title]],i)=><a key={key} href={'/'+key+'.html'}>{es?title:['Peru travel guide','Lima today','Free events','Lima concerts','Weekend plans','For kids','Sports','Visit Lima'][i]}</a>)}</div>
       <div><strong>{es?'Organizadores y marcas':'Organizers & brands'}</strong>
       <a href="/contacto.html?tipo=eventos">{es?'Publica tu evento':'Submit an event'}</a>
-      <a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>
+      <a href="/conocer-gente.html">{es?"Conocer gente y solteros":"Meet people and singles"}</a><a href="/operadores-turisticos.html">Tour operators</a><a href="/contacto.html?tipo=turismo">{es?'Propón una experiencia turística':'List a tour'}</a>
       <a href="/contacto.html?tipo=alianzas">{es?'Colabora con nosotros':'Partner with us'}</a>
       <a onClick={()=>countAction('publicidad')} href="/publicidad.html">{es?'Anúnciate con nosotros':'Advertise with us'}</a></div>
     </aside>

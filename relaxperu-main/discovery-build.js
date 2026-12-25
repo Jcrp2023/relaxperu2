@@ -1,3 +1,4 @@
+import {collections} from './src/encounters.js';
 import {outings} from './src/outings.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -42,7 +43,7 @@ export function discoveryPages(dir){
    const days=Object.keys(item.slots).sort(), active=days.some(d=>d>=today);
    const desc=[item.venue,item.district,item.city,item.price].filter(Boolean).join(' · ');
    const lines=days.filter(d=>!active||d>=today).map(d=>'<li>'+d.split('-').reverse().join('/')+' · '+esc(item.slots[d].join(' / ')||'Hora por confirmar')+'</li>').join('');
-   const schema=days.filter(d=>d>=today).flatMap(d=>(item.slots[d].length?item.slots[d]:['']).map(h=>({'@context':'https://schema.org','@type':'Event',name:item.title,url:site+path,startDate:h?d+'T'+h+':00-05:00':d,location:{'@type':'Place',name:item.venue,address:{'@type':'PostalAddress',addressLocality:item.district,addressRegion:item.city,addressCountry:'PE'}}})));
+   const schema=days.filter(d=>d>=today).flatMap(d=>(item.slots[d].length?item.slots[d]:['']).map(h=>({'@context':'https://schema.org','@type':'Event',name:item.title,url:site+path,startDate:h?d+'T'+h+':00-05:00':d,location:{'@type':'Place',name:item.venue,address:{'@type':'PostalAddress',addressLocality:item.district,addressRegion:item.department||undefined,addressCountry:'PE'}}})));
    const back='/?plan='+encodeURIComponent(item.id);
    const html='<p>'+esc(desc)+'</p><h2>Fechas y horarios de Perú</h2><ul>'+lines+'</ul><p>Confirma la disponibilidad antes de salir.</p><p><a href="'+back+'">Ver ficha, guardar o consultar entradas →</a></p>'+(safeSourceUrl(item.url)?'<p><a href="'+esc(item.url)+'">Consultar fuente original</a></p>':'')+'<p><a href="https://wa.me/?text='+encodeURIComponent(item.title+' '+site+path)+'">Compartir por WhatsApp</a></p><p><a href="/contacto.html?tipo=eventos">Publica tu evento</a></p>';
    const more=similar(live,item);
@@ -58,5 +59,20 @@ export function discoveryPages(dir){
    const page=template(title,description,path,html,null,true).replace('<link rel="stylesheet" href="/legal.css" id="rp-intro">','');
    publish(path,page,list.length>0);
  }
+ const {travel,social,singles}=collections(live,today,new Date());
+ const socialGuide='<p>¿Vas por tu cuenta? Elige una actividad que te interese y consulta si puedes inscribirte individualmente. Para una primera salida elige un lugar público y coordina con el organizador.</p>'+
+ '<h2>Encuentros para solteros de 18 años o más</h2>'+(singles.length?cards(singles):'<p>Por ahora no hay encuentros confirmados. Solo incluimos aquí convocatorias explícitas para solteros adultos.</p>')+
+ '<h2>Para conocer gente a través de una afición</h2><p>Prueba una caminata o un taller. Estas propuestas no son citas. Revisa edades, nivel y condiciones de participación en la fuente.</p>'+cards(social)+
+ '<p><a href="/contacto.html?tipo=eventos">Proponer un encuentro organizado</a> · <a href="/">Volver a la agenda</a></p>';
+ publish('/conocer-gente.html',template('Planes para conocer gente en Perú y encuentros para solteros','Ideas para salir por tu cuenta, compartir aficiones y encontrar eventos para solteros adultos.','/conocer-gente.html',socialGuide,null));
+ const partners=`<p><a href="#english" lang="en">English · International tour operators ↓</a></p>
+ <h2>Presenta tu experiencia en Perú</h2><p>¿Ofreces una ruta para viajeros locales o internacionales? Recibimos propuestas de operadores y agencias de cualquier país con actividades en Perú.</p>
+ <ol><li>Indica la empresa, web oficial, destino, punto de encuentro y duración.</li><li>Detalla fechas, idiomas del guía, precio y moneda, inclusiones, accesibilidad y condiciones de cancelación.</li><li>Adjunta el enlace público de reserva. Revisamos cada propuesta antes de incluirla en la agenda.</li></ol>
+ <p><a href="/contacto.html?tipo=turismo">Enviar propuesta turística →</a></p>
+ <section id="english" lang="en"><h2>List your Peru tours on RelaxPerú</h2><p>We welcome operators and agencies worldwide offering experiences in Peru. Send your company website, route, meeting point, dates, duration, guide languages, rates and currency, inclusions, accessibility, cancellation terms and public booking link.</p><p>We review submissions before publication. Travelers book directly with the provider.</p><p><a href="mailto:turismo@relaxperu.com?subject=Peru%20tour%20submission">Submit your tour by email →</a></p></section>
+ <h2>Salidas en la agenda</h2>`+cards(travel.slice(0,5))+'<p><a href="/turismo-peru.html">Explorar turismo en Perú →</a></p>';
+ publish('/operadores-turisticos.html',template('Operadores turísticos en Perú · Peru tour operators','Presenta tus rutas en Perú. Submit Peru tours and experiences for editorial review.','/operadores-turisticos.html',partners,null));
+ const welcome='<p>Descubre actividades por fecha, lugar y precio.</p><nav>'+Object.entries(sections).map(([k,[t]])=>'<a href="/'+k+'.html">'+esc(t)+'</a> · ').join('')+'<a href="/conocer-gente.html">Conocer gente</a> · <a href="/operadores-turisticos.html">Operadores turísticos</a></nav><h2>Próximos eventos</h2>'+cards(live.slice(0,8))+'<h2>Viajes y escapadas</h2>'+cards(travel.slice(0,4));
+ writeFileSync(join(dir,'index.html'),template('Eventos, turismo y planes en Perú','Qué hacer en Lima, Callao y regiones. Explora conciertos, planes gratis, viajes y actividades para conocer gente.','/',welcome,{'@context':'https://schema.org','@type':'WebSite',name:'RelaxPerú',url:site+'/'},true).replace('<link rel="stylesheet" href="/legal.css" id="rp-intro">',''));
  writeFileSync(join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(path=>'<url><loc>'+site+esc(path)+'</loc></url>').join('')+'</urlset>');
 }
