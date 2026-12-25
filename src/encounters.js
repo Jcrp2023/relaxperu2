@@ -3,7 +3,7 @@ import {upcomingDays} from "./catalog.js";
 export function collections(live,today,now) {
   const travel=[], social=[], singles=[];
   for(const source of live){
-    const item=today?{...source,nextDay:upcomingDays(source,today,now).sort()[0]}:source;
+    const item=today?{...source,nextDay:upcomingDays(source,today,now).sort().find(day=>day!==today || !source.slots[day]?.length || source.slots[day].some(time=>Date.parse(day+"T"+time+":00-05:00")>now.getTime()))}:source;
     if(today&&!item.nextDay) continue;
     const t=item.title;
     if(item.title==="Tour Monumental 2026") continue;
