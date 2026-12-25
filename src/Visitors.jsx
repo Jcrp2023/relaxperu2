@@ -21,7 +21,7 @@ export function VisitorArt({item}){
 export default function Visitors({route,patch,link,items,es,t}){
   const base={...routeDefaults,view:'turistas'};
   const options=field=>[...new Set(items.map(item=>item[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
-  const districts=items.filter(item=>route.city==='all'||item.city===route.city);
+
   const reset=event=>link(event,base);
   return <>
     <div className="voyage">
@@ -34,10 +34,8 @@ export default function Visitors({route,patch,link,items,es,t}){
     </div>
     <div className="trip-search" role="search">
       <label>{t.search}<input type="search" placeholder={es?'Ceviche, museo, Barranco…':'Ceviche, museum, Barranco…'} value={route.search} maxLength={160} onChange={e=>patch({search:e.target.value},true)}/></label>
-      <label>{es?'Destino':'Destination'}<select value={route.city} onChange={e=>patch({city:e.target.value,district:''})}>
+      <label hidden={!!route.region||!!route.province}>{es?'Destino':'Destination'}<select value={route.city} onChange={e=>patch({city:e.target.value,district:'',region:'',province:''})}>
         <option value="all">{es?'Todo el Perú':'All Peru'}</option>{options('city').map(x=><option key={x}>{x}</option>)}</select></label>
-      <label>{es?'Distrito':'District'}<select value={route.district} onChange={e=>patch({district:e.target.value})}><option value="">{t.all}</option>
-        {[...new Set(districts.map(item=>item.district).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select></label>
       <label>{es?'Precio':'Price'}<select value={route.free} onChange={e=>patch({free:e.target.value})}><option value="">{t.all}</option><option value="1">{es?'Gratis':'Free'}</option></select></label>
       <a href={routeHref(base)} onClick={reset}>{es?'Limpiar':'Reset'} ×</a>
     </div>

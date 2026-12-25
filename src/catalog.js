@@ -1,3 +1,4 @@
+import {provinceOf,departmentOf,sameDistrict} from './places.js';
 export const categories = ['all', 'shows', 'travel', 'food', 'culture', 'family', 'wellness', 'sports'];
 export const MACRO_NODE_BY_CATEGORY = {
   "shows": "Música, Conciertos & Salsódromos",
@@ -128,7 +129,7 @@ export function startingPrice(item) {
 }
 
 export function regionOf(item) {
-  return item.department || ({Iquitos:'Loreto',Trujillo:'La Libertad',Lima:'Lima',Callao:'Callao',Cusco:'Cusco',Piura:'Piura',Ica:'Ica',Arequipa:'Arequipa'})[item.city] || '';
+  return departmentOf(item);
 }
 
 // Narrow dates and slots together so the calendar, cards and ticket picker agree.
@@ -145,16 +146,17 @@ export function byPeriod(items,period,clock) {
 }
 
 export function filterActivities(items, {
-  region = '', limit = '', district = '', free = '', interest = '', search = '', city = 'all', category = 'all', agenda = 'all', when = 'all', exactDate = '',
+  province = '', region = '', limit = '', district = '', free = '', interest = '', search = '', city = 'all', category = 'all', agenda = 'all', when = 'all', exactDate = '',
   audience = 'all', age = '', status = 'all', favoritesOnly = false, favorites = []
 }, today, now) {
   const needle = normalized(search.trim().replace(/^#/,''));
   const [start, end] = dateWindow(when, today);
   return items.filter(item => {
-    if (region && regionOf(item)!==region) return false;
+    if (region && normalized(regionOf(item))!==normalized(region)) return false;
+    if (province && normalized(provinceOf(item))!==normalized(province)) return false;
     if (limit && startingPrice(item)>Number(limit)) return false;
     if (free && item.price !== 'Gratis') return false;
-    if (district && item.district !== district) return false;
+    if (district && !sameDistrict(item.district,district)) return false;
     if (interest && item.category !== interest && item.macroNode !== MACRO_NODE_BY_CATEGORY[interest]) return false;
     if (city !== 'all' && item.city !== city) return false;
     if (agenda !== 'all' && agendaCategory(item) !== agenda && !(agenda==='familyPlans' && (item.kids===true||item.title.startsWith('Día de parque en')))) return false;
@@ -174,7 +176,7 @@ export function filterActivities(items, {
     if (exactDate && (exactDate < today || !dates.includes(exactDate))) return false;
     if (['today', 'week', 'weekend', 'month'].includes(when) && !dates.some(date => date >= start && date <= end && (!exactDate || date === exactDate))) return false;
     if (when === 'explore' && (item.kind === 'event' || dates.length)) return false;
-    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, regionOf(item), item.province, item.organizer, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
+    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, regionOf(item), provinceOf(item), item.organizer, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
     return true;
   }).sort((a, b) => {
     const ad = upcomingDate(a, today, now) || '9999';

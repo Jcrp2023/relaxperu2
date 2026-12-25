@@ -1,3 +1,4 @@
+import PlaceSearch from './PlaceSearch';
 import {collections} from './encounters.js';
 import {plans,similar,seasonal} from './picks';
 import './picks.css';
@@ -19,14 +20,13 @@ import { sources } from './data/sources';
 import autoActivities from './data/auto-activities.json';
 import vaopeActivities from './data/vaope-activities.json';
 import {
-  byPeriod, regionOf, startingPrice, agendaCategories, agendaCategory, dedupeActivities, editorialStatus, filterActivities, limaDate,
+  byPeriod, startingPrice, agendaCategories, agendaCategory, dedupeActivities, editorialStatus, filterActivities, limaDate,
   safePosterUrl, safeSourceUrl, upcomingSessions
 } from './catalog';
 import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
 const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
-const regions=[...new Set(localActivities.map(regionOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
 const statusKeys = ['all', 'announced', 'pending', 'sold-out', 'undated'];
@@ -317,7 +317,7 @@ export default function App() {
     return Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : [];
   });
   const [compact,setCompact]=useState(()=>readStorage('compact')===true);
-  const [advanced,expand]=useState(()=>Boolean(route.period||route.region||route.city!=='all'||route.status!=='all'||route.age||route.interest||route.audience!=='all'));
+  const [advanced,expand]=useState(()=>Boolean(route.period||route.city!=='all'||route.status!=='all'||route.age||route.interest||route.audience!=='all'));
   const [allDay,setAllDay]=useState(true);
   const [toast, setToast] = useState('');
   const [now, setNow] = useState(() => new Date());
@@ -329,7 +329,7 @@ export default function App() {
   const visitorItems=useMemo(()=>touring ? filterActivities(localActivities,{},today,clock).filter(x=>tourismTopic(x)&&editorialStatus(x)!=='cancelled') : [],[touring,today,clock]);
   const basePool = useMemo(()=>touring ? localActivities.filter(x=>tourismTopic(x) && (!route.topic||tourismTopic(x)===route.topic)) : localActivities,[touring,route.topic]);
   const pool=useMemo(()=>byPeriod(basePool,route.period,clock),[basePool,route.period,clock]);
-  const districts=useMemo(()=>[...new Set(filterActivities(pool,{city:route.city,region:route.region},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city,route.region,pool]);
+  const districts=useMemo(()=>[...new Set(filterActivities(pool,{city:route.city,region:route.region,province:route.province},today,clock).map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')),[today,clock,route.city,route.region,route.province,pool]);
   const favoritesOnly = route.view === 'guardados';
   const inCalendar = route.view === 'calendario';
   const currentMonth = today.slice(0, 7);
@@ -402,7 +402,7 @@ export default function App() {
   const selected=route.exactDate || (route.when==='today'?today:'');
   const extras=selected && selected>=today ? filterActivities(pool.filter(x=>openUsually(x,selected)),{...route,exactDate:'',when:'all',favorites,favoritesOnly},today,clock):[];
   const es=lang==='es';
-  const extraFilters=['period','region','city','age','interest','status','audience','when','exactDate'].filter(k=>route[k]!==routeDefaults[k]).length;
+  const extraFilters=['period','city','age','interest','status','audience','when','exactDate'].filter(k=>route[k]!==routeDefaults[k]).length;
   function update(next, { replace = false, scroll = false } = {}) {
     const href = routeHref(next);
     if (href !== `${location.pathname}${location.search}${location.hash}`) {
@@ -468,13 +468,14 @@ export default function App() {
           </div>
         </section>}
         {route.view==='agenda' && !route.plan && Object.keys(routeDefaults).every(k=>route[k]===routeDefaults[k]) && <Explore today={today} now={now} live={live} es={es} lang={lang}/>}
-        {route.view==='agenda' && route.agenda==='all' && !route.search && !route.exactDate && route.city==='all' &&
+        {route.view==='agenda' && route.agenda==='all' && !route.search && !route.exactDate && route.city==='all' && !route.province && !route.region && !route.district &&
           <div className="container rp-season">
             {guides.length>0 && <nav aria-label="Temporada">{guides.map(g=><a key={g.slug} href={'/'+g.slug+'.html'}>{g.title} ↗</a>)}</nav>}
             {top.length>0 && <section><h2>{es?'Los más vistos':'Most viewed'} <small>{es?'Últimos 7 días':'Last 7 days'}</small></h2>
               <div>{top.map((i,n)=><a key={i.id} href={eventHref(i)}><b>0{n+1}</b><span>{i.title}<small>{i.district} · {formatDay(i.nextDay,lang)}</small></span></a>)}</div></section>}
           </div>}
         <section id="planes" className="catalog container">
+          <PlaceSearch {...{route,patch,es,districts}}/>
           {touring ? <Visitors {...{route,patch,link,es,t}} items={visitorItems}/> : <>
           <div className="catalog-top">
             <h2>{favoritesOnly ? t.saved : inCalendar ? t.calendar : ['sports','familyPlans'].includes(route.agenda)?t[route.agenda]:t.featured}<span className="heading-dot">.</span></h2>
@@ -501,8 +502,8 @@ export default function App() {
             <button className="filter-trigger" aria-expanded={advanced} onClick={()=>expand(!advanced)}>{es?'Más filtros':'More filters'} {extraFilters>0?'('+extraFilters+')':''} {advanced?'−':'+'}</button>
             <label className="agenda-field search-control"><span>{t.search}</span>
               <input type="search" placeholder={es?"Evento, lugar u organizador":"Event, venue or organizer"} value={route.search} maxLength={160} onChange={event => patch({ search: event.target.value }, true)}/></label>
-            <label className="agenda-field"><span>{t.city}</span><select value={route.city} onChange={event => patch({ city: event.target.value,district:'',region:'' })}>
-              <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Abancay</option><option>Cabana</option><option>Carhuaz</option><option>Cañete</option><option>Chavín de Huántar</option><option>Chiclayo</option><option>Huancavelica</option><option>Huaral</option><option>Huaraz</option><option>Huarochirí</option><option>Lambayeque</option><option>Oyón</option><option>Recuay</option><option>Tarma</option><option>Tumbes</option><option>Trujillo</option><option>Tarapoto</option><option>Tacna</option><option>Puno</option><option>Otuzco</option><option>Mollendo</option><option>Juliaca</option><option>Huancayo</option><option>Concepción</option><option>Chimbote</option><option>Ayacucho</option><option>Arequipa</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Iquitos</option></select></label>
+            <label className="agenda-field" hidden={!!route.region||!!route.province}><span>{t.city}</span><select value={route.city} onChange={event => patch({ city: event.target.value,district:'',region:'',province:'' })}>
+              <option value="all">{t.both}</option><option>Lima</option><option>Callao</option><option>Abancay</option><option>Cabana</option><option>Carhuaz</option><option>Cañete</option><option>Chavín de Huántar</option><option>Chiclayo</option><option>Huancavelica</option><option>Huaral</option><option>Huaraz</option><option>Huarochirí</option><option>Lambayeque</option><option>Oyón</option><option>Recuay</option><option>Tarma</option><option>Tumbes</option><option>Trujillo</option><option>Tarapoto</option><option>Tacna</option><option>Puno</option><option>Otuzco</option><option>Mollendo</option><option>Juliaca</option><option>Huancayo</option><option>Concepción</option><option>Chimbote</option><option>Ayacucho</option><option>Arequipa</option><option>Cusco</option><option value="Ica">Ica / Pisco</option><option>Piura</option><option>Pucallpa</option><option>Iquitos</option></select></label>
             <label className="agenda-field" hidden={touring}><span>{t.when}</span><select value={route.when} onChange={event => patch({ when: event.target.value, exactDate: '',month:'',period:event.target.value==='explore'?'':route.period })}>
               {['all', 'today', 'weekend', 'week', 'month', 'explore'].map(key => <option key={key} value={key}>{key === 'all' ? t.anytime : key === 'month' ? (es?'Este mes':'This month') : key === 'explore' ? t.undated : t[key]}</option>)}
             </select></label>
@@ -517,12 +518,10 @@ export default function App() {
             <label className="agenda-field"><span>{t.status}</span><select value={route.status} onChange={event => patch({ status: event.target.value })}>
               {statusKeys.map(key => <option key={key} value={key}>{key === 'all' ? t.anyStatus : t[key]}</option>)}
             </select></label>
-            <label className="agenda-field"><span>{es?'Distrito':'District'}</span><select value={route.district} onChange={e=>patch({district:e.target.value})}><option value="">{t.all}</option>{districts.map(d=><option key={d}>{d}</option>)}</select></label>
             <label className="agenda-field"><span>{es?'Interés':'Interest'}</span><select value={route.interest} onChange={e=>patch({interest:e.target.value})}><option value="">{t.all}</option>{Object.entries(MACRO_NODE_BY_CATEGORY).map(([k,v],i)=><option key={k} value={k}>{es?v:['Music','Food','Culture','Lifestyle','Pets','Sports','Tourism'][i]}</option>)}</select></label>
             <label className="agenda-field"><span>{es?'Precio de entrada':'Starting price'}</span><select value={route.free?'1':route.limit} onChange={e=>patch({free:e.target.value==='1'?'1':'',limit:e.target.value==='1'?'':e.target.value})}><option value="">{t.all}</option><option value="1">{es?'Solo gratis':'Free only'}</option>
               {[20,30,50,100,150,200].map(n=><option key={n} value={n}>{es?'Hasta':'Up to'} S/ {n}</option>)}
             </select></label>
-            <label className="agenda-field"><span>{es?'Departamento':'Region'}</span><select value={route.region} onChange={e=>patch({region:e.target.value,city:'all',district:''})}><option value="">{t.both}</option>{regions.map(r=><option key={r}>{r}</option>)}</select></label>
             <label className="agenda-field" hidden={touring}><span>{es?'Hora de inicio':'Start time'}</span><select value={route.period} onChange={e=>patch({period:e.target.value,when:route.when==='explore'?'all':route.when})}>
               <option value="">{t.all}</option><option value="morning">{es?'Antes de las 12':'Before noon'}</option><option value="afternoon">12:00 – 17:59</option><option value="night">{es?'Desde las 18':'From 18:00'}</option>
             </select></label>
@@ -542,7 +541,7 @@ export default function App() {
               <button aria-pressed={compact} onClick={()=>{setCompact(true);saveStorage('compact',true)}}>{es?'Lista':'List'}</button>
             </div>
             {!touring&&(!selected||selected===today)&&<label className="clock"><input type="checkbox" checked={!allDay} onChange={()=>setAllDay(!allDay)}/>{es?'Ocultar funciones ya iniciadas':'Hide past showtimes'}</label>}
-            <p aria-live="polite"><strong>{shown.length}</strong> {shown.length === 1 ? t.plan : t.plans}
+            <p aria-live="polite"><strong>{shown.length}</strong> {shown.length === 1 ? t.plan : t.plans}{route.province && <span> · {route.province}{route.district && ' · '+route.district}</span>}
               {route.exactDate && <span> · {formatDay(route.exactDate, lang, { dateStyle: 'long' })}</span>}</p>
             {extras.length>0&&<a href="#visitas" className="text-button">{extras.length} {es?"visitas habituales":"regular visits"} ↓</a>}
             {route.exactDate && <button className="text-button" type="button" onClick={() => patch({ exactDate: '' })}>{t.clearDay} ×</button>}

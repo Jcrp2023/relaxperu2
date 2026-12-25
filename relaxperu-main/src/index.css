@@ -152,7 +152,7 @@ dialog.modal::backdrop { background: #152c35b0; }
 .category-list{padding:5px 0 15px;gap:7px}.category{padding:9px 14px;border:1px solid #e7e2f3;color:var(--ink);background:white}
 .filter-panel{background:#faf9ff;border:1px solid #eae6f7;box-shadow:none;align-items:end;border-radius:16px;padding:12px}
 .filter-panel:not(.expanded){grid-template-columns:1.65fr 1fr 1fr auto auto}
-.filter-panel:not(.expanded) label:not(:is(.search-control,:nth-of-type(8),:nth-of-type(10))),.filter-panel:not(.expanded) small{display:none}
+.filter-panel:not(.expanded) label:not(:is(.search-control,:nth-of-type(3),:nth-of-type(9))),.filter-panel:not(.expanded) small{display:none}
 .agenda-field input,.agenda-field select{background:white;border-color:#e1dcef;color:var(--ink);min-height:42px}
 .filter-trigger{order:1;border:none;border-radius:10px;background:var(--ink);color:white;padding:11px 20px;font-weight:600;min-height:42px;font-size:14px}
 .clear-filters{order:2;min-height:42px}.results-header{gap:12px;flex-wrap:wrap;color:#51496b;font-size:15px;margin:15px 0}
@@ -216,3 +216,12 @@ dialog.modal::backdrop { background: #152c35b0; }
 .rp-partners{display:inline-block;font-weight:700;color:#513693;padding:14px 0;font-size:14px}
 .discover-rp a:hover{text-decoration:underline}
 @media(max-width:700px){.rp-feature{grid-template-columns:1fr}.rp-cover{min-height:125px;padding:18px}.rp-switch button{padding:10px 8px;font-size:13px;flex:1}.rp-options{padding:8px 14px;font-size:14px}.rp-options a{gap:8px}.rp-options time{min-width:50px}}
+
+.place-search{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;background:#f5f2ff;border:1px solid #e7e0fc;border-radius:20px;padding:18px;margin:18px 0;color:#28203e}
+.place-search>div{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.place-search strong{margin-right:auto;font-size:18px}
+.place-search button{border:1px solid #ddd3f4;border-radius:24px;background:white;font:inherit;font-size:14px;font-weight:700;color:#52318e;padding:9px 13px;cursor:pointer}
+.place-search button[aria-pressed=true]{background:#412779;color:white}
+.place-search label{min-width:0;font-size:13px;font-weight:700}
+.place-search select{display:block;width:100%;margin-top:6px;border:1px solid #dcd4f0;border-radius:10px;padding:10px 8px;font:inherit;font-weight:500;font-size:16px;color:#2b2146;background:white}
+@media(max-width:720px){.place-search{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}.place-search strong{width:100%}.place-search button{font-size:13px;padding:9px}}

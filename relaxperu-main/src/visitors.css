@@ -6,7 +6,7 @@
 .voyage em{display:block;color:var(--lime);font:italic 1.1em/1 Georgia,serif}
 .voyage p{max-width:420px;font-size:17px;line-height:1.45;margin:0}
 .voyage .image-caption{bottom:53px;right:18px}
-.trip-search{display:grid;grid-template-columns:1.6fr 1fr 1fr .75fr auto;align-items:center;gap:15px;position:relative;background:white;margin:-43px 3% 32px;padding:18px 24px;border-radius:20px;box-shadow:0 10px 38px #1b12361c;border:1px solid #efeaf9}
+.trip-search{display:grid;grid-template-columns:1.6fr 1fr .75fr auto;align-items:center;gap:15px;position:relative;background:white;margin:-43px 3% 32px;padding:18px 24px;border-radius:20px;box-shadow:0 10px 38px #1b12361c;border:1px solid #efeaf9}
 .trip-search label{font-weight:700;font-size:13px;min-width:0}
 .trip-search :is(input,select){display:block;background:white;border:none;border-bottom:1px solid #ded9eb;color:#51496b;font:inherit;font-weight:500;font-size:15px;width:100%;padding:8px 0}
 .trip-search a,.trip-heading a{color:var(--violet);font-size:14px;font-weight:700}
