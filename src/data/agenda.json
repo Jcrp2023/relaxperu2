@@ -23654,5 +23654,30 @@
     "minAge": 8,
     "maxAge": 12,
     "ageNote": "De 8 a 12 años"
+  },
+  {
+    "title": "La Fiesta del Muelle con Joey Montana",
+    "date": "2026-12-31",
+    "time": "21:00",
+    "venue": "Ribera del Mar Pimentel",
+    "district": "Pimentel",
+    "department": "Lambayeque",
+    "province": "Chiclayo",
+    "city": "Pimentel",
+    "price": "Desde S/ 80",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Año Nuevo",
+      "Música latina"
+    ],
+    "interest": "shows",
+    "url": "https://www.teleticket.com.pe/event/joey-montana-la-fiesta-del-muelle-ribera-del-mar-pimentel-22542011/",
+    "sale": "https://www.teleticket.com.pe/event/joey-montana-la-fiesta-del-muelle-ribera-del-mar-pimentel-22542011/",
+    "ticketUrl": "https://www.teleticket.com.pe/event/joey-montana-la-fiesta-del-muelle-ribera-del-mar-pimentel-22542011/",
+    "reviewedAt": "2026-12-25",
+    "organizer": "Corporación Fabrizzio Delgado EIRL",
+    "minAge": 10,
+    "ageNote": "Desde 10 años. Menores acompañados por un adulto responsable. Ambos con entrada para el mismo sector y juntos. Pueden solicitar DNI."
   }
 ]
