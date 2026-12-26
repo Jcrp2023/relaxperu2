@@ -21037,10 +21037,10 @@
       "Verano 2027"
     ],
     "interest": "shows",
-    "url": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-a%C3%B1o-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra",
-    "reviewedAt": "2026-12-22",
-    "sale": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-a%C3%B1o-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra",
-    "ticketUrl": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-a%C3%B1o-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra"
+    "url": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-ano-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra",
+    "reviewedAt": "2026-12-26",
+    "sale": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-ano-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra",
+    "ticketUrl": "https://vaope.com/eventos/conciertos/el-chepitonazo-del-ano-2027-la-fiesta-mas-esperada-del-verano-en-villa-chepita-royal-de-puente-piedra"
   },
   {
     "title": "Tropi Veranos con Armonía 10 de Walther Lozada y Brunella Torpoco",
@@ -22795,7 +22795,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
-    "reviewedAt": "2026-12-25",
+    "reviewedAt": "2026-12-26",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -22814,7 +22814,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
-    "reviewedAt": "2026-12-25",
+    "reviewedAt": "2026-12-26",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -23679,5 +23679,91 @@
     "organizer": "Corporación Fabrizzio Delgado EIRL",
     "minAge": 10,
     "ageNote": "Desde 10 años. Menores acompañados por un adulto responsable. Ambos con entrada para el mismo sector y juntos. Pueden solicitar DNI."
+  },
+  {
+    "title": "XVII Concurso Nacional de Pintura del BCRP",
+    "date": "2027-01-24",
+    "time": "09:00",
+    "venue": "MUCEN · Museo Central",
+    "district": "Cercado de Lima",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
+    "reviewedAt": "2026-12-26",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Cada color será sentido-tocado · Manongo Mujica",
+    "date": "2027-01-24",
+    "time": "11:00",
+    "venue": "Palacio de las Artes de Miraflores",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
+    "reviewedAt": "2026-12-26",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Versus 2027",
+    "date": "2027-01-02",
+    "time": "21:00",
+    "district": "Lince",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Discoteca Cocos · Av. Arequipa 1530",
+    "price": "Preferencial S/ 30 · VIP S/ 40 · QR libre sujeto a disponibilidad",
+    "organizer": "Inversiones Andinas E&S SAC",
+    "category": "Fiesta",
+    "tags": [
+      "Año Nuevo",
+      "Música",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "ageNote": "Solo para mayores de 18 años",
+    "url": "https://www.passline.com/eventos/versus-2027",
+    "sale": "https://www.passline.com/eventos/versus-2027",
+    "ticketUrl": "https://www.passline.com/eventos/versus-2027",
+    "reviewedAt": "2026-12-26"
+  },
+  {
+    "title": "Año Nuevo Explosivo 2027 con Los Toches",
+    "date": "2026-12-31",
+    "time": "22:00",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Rock and Pez · Av. Alfredo Benavides 2826",
+    "price": "Consultar",
+    "organizer": "Musical Food Experience SAC",
+    "category": "Concierto",
+    "tags": [
+      "Año Nuevo",
+      "Música",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "ageNote": "Solo para mayores de 10 años",
+    "url": "https://www.passline.com/eventos/ano-nuevo-explosivo-2027",
+    "sale": "https://www.passline.com/eventos/ano-nuevo-explosivo-2027",
+    "ticketUrl": "https://www.passline.com/eventos/ano-nuevo-explosivo-2027",
+    "reviewedAt": "2026-12-26"
   }
 ]
