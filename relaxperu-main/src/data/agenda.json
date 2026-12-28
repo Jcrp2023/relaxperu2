@@ -20325,7 +20325,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
-    "reviewedAt": "2026-12-22",
+    "reviewedAt": "2026-12-28",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -20441,7 +20441,7 @@
     "category": "Exposición",
     "price": "Gratis",
     "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
-    "reviewedAt": "2026-12-22",
+    "reviewedAt": "2026-12-28",
     "department": "Lima",
     "city": "Lima",
     "province": "Lima",
@@ -20643,7 +20643,7 @@
     ],
     "interest": "culture",
     "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
-    "reviewedAt": "2026-12-22"
+    "reviewedAt": "2026-12-28"
   },
   {
     "title": "Dislocación: disposición · Cristóbal García Belmont",
@@ -22584,7 +22584,7 @@
     ],
     "interest": "family",
     "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
-    "reviewedAt": "2026-12-24",
+    "reviewedAt": "2026-12-28",
     "organizer": "Británico Cultural",
     "kids": true
   },
@@ -24200,5 +24200,221 @@
     "reviewedAt": "2026-12-27",
     "organizer": "Teatro La Plaza",
     "ageNote": "Edad recomendada a partir de 8 años"
+  },
+  {
+    "title": "XVII Concurso Nacional de Pintura del BCRP",
+    "date": "2027-01-26",
+    "time": "09:00",
+    "venue": "MUCEN · Museo Central",
+    "district": "Cercado de Lima",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/xvii-concurso-nacional-de-pintura-del-bcrp-2026",
+    "reviewedAt": "2026-12-28",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Cada color será sentido-tocado · Manongo Mujica",
+    "date": "2027-01-26",
+    "time": "11:00",
+    "venue": "Palacio de las Artes de Miraflores",
+    "district": "Miraflores",
+    "category": "Exposición",
+    "price": "Gratis",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/cada-color-sera-sentido-tocado-de-manongo-mujica",
+    "reviewedAt": "2026-12-28",
+    "department": "Lima",
+    "city": "Lima",
+    "province": "Lima",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture"
+  },
+  {
+    "title": "Dislocación: disposición · Cristóbal García Belmont",
+    "date": "2027-01-26",
+    "time": "09:00",
+    "venue": "Galería Livia Benavides",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Arte"
+    ],
+    "interest": "culture",
+    "url": "https://enlima.pe/agenda-cultural/exposicion/dislocacion-disposicion-de-cristobal-garcia-belmont-mac-digital",
+    "reviewedAt": "2026-12-28"
+  },
+  {
+    "title": "DADA-TATA · Arte, juego y vida digital",
+    "date": "2027-01-26",
+    "time": "10:00",
+    "venue": "Galería Earl of St. Andrews · Británico Miraflores",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "price": "Gratis",
+    "category": "Exposición",
+    "tags": [
+      "Exposición",
+      "Verano 2027"
+    ],
+    "interest": "family",
+    "url": "https://britanico.edu.pe/cultural/eventos/dada-tata-arte-juego-y-vida-digital/",
+    "reviewedAt": "2026-12-28",
+    "organizer": "Británico Cultural",
+    "kids": true
+  },
+  {
+    "title": "Primer concierto del año",
+    "date": "2027-01-16",
+    "time": "22:30",
+    "district": "Barranco",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "C.C. Bianca",
+    "price": "Desde S/ 47 · consumo mínimo S/ 40",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://compra.teleticket.com.pe/evento/primer-concierto-del-anio-cc-bianca",
+    "sale": "https://compra.teleticket.com.pe/evento/primer-concierto-del-anio-cc-bianca",
+    "ticketUrl": "https://compra.teleticket.com.pe/evento/primer-concierto-del-anio-cc-bianca",
+    "reviewedAt": "2026-12-28",
+    "minAge": 14,
+    "ageNote": "Desde 14 años con adulto responsable. Ambos con entrada para el mismo sector y juntos.",
+    "organizer": "Zona VIP Eventos S.A.C."
+  },
+  {
+    "title": "Tunantada Lima Fest",
+    "date": "2027-01-16",
+    "time": "13:00",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Anfiteatro del Parque de la Exposición",
+    "price": "Desde S/ 66",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://www.teleticket.com.pe/event/tunantada-lima-fest-anfiteatro-del-parque-de-la-exposicion-22115385/",
+    "sale": "https://www.teleticket.com.pe/event/tunantada-lima-fest-anfiteatro-del-parque-de-la-exposicion-22115385/",
+    "ticketUrl": "https://www.teleticket.com.pe/event/tunantada-lima-fest-anfiteatro-del-parque-de-la-exposicion-22115385/",
+    "reviewedAt": "2026-12-28",
+    "minAge": 5,
+    "ageNote": "Desde 5 años con adulto responsable. Ambos con entrada para el mismo sector y juntos."
+  },
+  {
+    "title": "Cómo enamorarse y no morir en el intento",
+    "date": "2027-01-16",
+    "time": "20:00",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Teatro Marsano",
+    "price": "Preventa S/ 70 · estudiantes S/ 45",
+    "category": "Teatro",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "interest": "culture",
+    "url": "https://www.teleticket.com.pe/event/teatro-marsano-como-enamorarse-y-no-morir-en-el-intento-teatro-marsano-22482496/",
+    "sale": "https://www.teleticket.com.pe/event/teatro-marsano-como-enamorarse-y-no-morir-en-el-intento-teatro-marsano-22482496/",
+    "ticketUrl": "https://www.teleticket.com.pe/event/teatro-marsano-como-enamorarse-y-no-morir-en-el-intento-teatro-marsano-22482496/",
+    "reviewedAt": "2026-12-28",
+    "minAge": 14,
+    "ageNote": "Desde 14 años con adulto responsable. Ambos con entrada para el mismo sector y juntos."
+  },
+  {
+    "title": "50 aniversario de José Alberto El Canario",
+    "date": "2027-01-16",
+    "time": "19:00",
+    "district": "Cercado de Lima",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Explanada del Parque de la Exposición",
+    "price": "General regular S/ 143",
+    "category": "Concierto",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://compra.teleticket.com.pe/jose-alberto-elcanario-50aniversario-2027",
+    "sale": "https://compra.teleticket.com.pe/jose-alberto-elcanario-50aniversario-2027",
+    "ticketUrl": "https://compra.teleticket.com.pe/jose-alberto-elcanario-50aniversario-2027",
+    "reviewedAt": "2026-12-28",
+    "ageNote": "Solo mayores de 18 años"
+  },
+  {
+    "title": "Changoland NYE",
+    "date": "2026-12-31",
+    "time": "21:00",
+    "district": "Cusco",
+    "department": "Cusco",
+    "province": "Cusco",
+    "city": "Cusco",
+    "venue": "Chango Club · Calle Tecsecocha 415-A",
+    "price": "S/ 80",
+    "category": "Fiesta",
+    "tags": [
+      "Fiesta",
+      "Año Nuevo"
+    ],
+    "interest": "shows",
+    "url": "https://www.passline.com/eventos/changoland-nye-chango-club-cusco",
+    "sale": "https://www.passline.com/eventos/changoland-nye-chango-club-cusco",
+    "ticketUrl": "https://www.passline.com/eventos/changoland-nye-chango-club-cusco",
+    "reviewedAt": "2026-12-28",
+    "ageNote": "Solo mayores de 23 años",
+    "organizer": "J Bunny"
+  },
+  {
+    "title": "Zona Cruising",
+    "date": "2027-01-03",
+    "time": "19:30",
+    "district": "Miraflores",
+    "department": "Lima",
+    "province": "Lima",
+    "city": "Lima",
+    "venue": "Valetodo Downtown · Calle Los Pinos 172",
+    "price": "Entrada libre hasta las 22:00",
+    "category": "Fiesta",
+    "tags": [
+      "Fiesta",
+      "Verano 2027"
+    ],
+    "interest": "shows",
+    "url": "https://www.passline.com/eventos/zona-cruising-0301-valetodo-downtown",
+    "sale": "https://www.passline.com/eventos/zona-cruising-0301-valetodo-downtown",
+    "ticketUrl": "https://www.passline.com/eventos/zona-cruising-0301-valetodo-downtown",
+    "reviewedAt": "2026-12-28",
+    "ageNote": "Solo mayores de 18 años",
+    "organizer": "Inversiones Caritol"
   }
 ]
