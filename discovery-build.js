@@ -1,4 +1,4 @@
-import {collections} from './src/encounters.js';
+import {collections,singlesRows,openPlans} from './src/encounters.js';
 import {outings} from './src/outings.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -23,7 +23,7 @@ export function discoveryPages(dir){
    return page.replace('</head>','<link rel="stylesheet" href="/legal.css" id="rp-intro"></head>').replace('<div id="root"></div>',()=>'<div id="root"><header><a href="/">✳ relaxperú.</a> · <a href="/turismo-peru.html">Turismo</a></header><main><article><h1>'+esc(title)+'</h1>'+html+'</article></main></div>');
  };
  const today=limaDate(), now=new Date(today+'T00:00:00-05:00');
- const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura')]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
+ const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura'),...singlesRows]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
  const live=plans(items,today);
  const cards=list=>'<ul class="picks">'+list.map(i=>'<li><a href="'+eventHref(i)+'"><strong>'+esc(i.title)+'</strong><br>'+esc([i.nextDay.split('-').reverse().join('/'),i.district,i.city,i.price].filter(Boolean).join(' · '))+'</a></li>').join('')+'</ul>';
  const urls=['/','/contacto.html','/publicidad.html'];
@@ -45,7 +45,7 @@ export function discoveryPages(dir){
    const lines=days.filter(d=>!active||d>=today).map(d=>'<li>'+d.split('-').reverse().join('/')+' · '+esc(item.slots[d].join(' / ')||'Hora por confirmar')+'</li>').join('');
    const schema=days.filter(d=>d>=today).flatMap(d=>(item.slots[d].length?item.slots[d]:['']).map(h=>({'@context':'https://schema.org','@type':'Event',name:item.title,url:site+path,startDate:h?d+'T'+h+':00-05:00':d,location:{'@type':'Place',name:item.venue,address:{'@type':'PostalAddress',addressLocality:item.district,addressRegion:item.department||undefined,addressCountry:'PE'}}})));
    const back='/?plan='+encodeURIComponent(item.id);
-   const html='<p>'+esc(desc)+'</p><h2>Fechas y horarios de Perú</h2><ul>'+lines+'</ul><p>Confirma la disponibilidad antes de salir.</p><p><a href="'+back+'">Ver ficha, guardar o consultar entradas →</a></p>'+(safeSourceUrl(item.url)?'<p><a href="'+esc(item.url)+'">Consultar fuente original</a></p>':'')+'<p><a href="https://wa.me/?text='+encodeURIComponent(item.title+' '+site+path)+'">Compartir por WhatsApp</a></p><p><a href="/contacto.html?tipo=eventos">Publica tu evento</a></p>';
+   const html='<p>'+esc(desc)+'</p>'+(item.ageNote?'<p>'+esc(item.ageNote)+'</p>':'')+'<h2>Fechas y horarios de Perú</h2><ul>'+lines+'</ul><p>Confirma la disponibilidad antes de salir.</p><p><a href="'+back+'">Ver ficha, guardar o consultar entradas →</a></p>'+(safeSourceUrl(item.url)?'<p><a href="'+esc(item.url)+'">Consultar fuente original</a></p>':'')+'<p><a href="https://wa.me/?text='+encodeURIComponent(item.title+' '+site+path)+'">Compartir por WhatsApp</a></p><p><a href="/contacto.html?tipo=eventos">Publica tu evento</a></p>';
    const more=similar(live,item);
    const extra=(more.length?'<h2>También te puede interesar</h2>'+cards(more):'')+'<p><a href="/">Explorar todos los planes →</a></p>';
    const tracking=active?'<script defer src="/views.js" data-event="'+item.id+'"></script>':'';
@@ -62,6 +62,8 @@ export function discoveryPages(dir){
  const {travel,social,singles}=collections(live,today,new Date());
  const socialGuide='<p>¿Vas por tu cuenta? Elige una actividad que te interese y consulta si puedes inscribirte individualmente. Para una primera salida elige un lugar público y coordina con el organizador.</p>'+
  '<h2>Encuentros para solteros de 18 años o más</h2>'+(singles.length?cards(singles):'<p>Por ahora no hay encuentros confirmados. Solo incluimos aquí convocatorias explícitas para solteros adultos.</p>')+
+ '<p><a href="https://www.citasrapidas.pe/calendario">Consultar el calendario de Citas Rápidas →</a></p>'+
+ '<h2>Planes abiertos en Lima</h2><p>Para socializar sin formato de citas. Consulta fechas, precios y cupos con cada organizador.</p><ul class="picks">'+openPlans.map(([title,,url])=>'<li><a href="'+esc(url)+'">'+esc(title)+' ↗</a></li>').join('')+'</ul>'+
  '<h2>Para conocer gente a través de una afición</h2><p>Prueba una caminata o un taller. Estas propuestas no son citas. Revisa edades, nivel y condiciones de participación en la fuente.</p>'+cards(social)+
  '<p><a href="/contacto.html?tipo=eventos">Proponer un encuentro organizado</a> · <a href="/">Volver a la agenda</a></p>';
  publish('/conocer-gente.html',template('Planes para conocer gente en Perú y encuentros para solteros','Ideas para salir por tu cuenta, compartir aficiones y encontrar eventos para solteros adultos.','/conocer-gente.html',socialGuide,null));
