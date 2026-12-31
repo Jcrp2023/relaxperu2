@@ -1,4 +1,4 @@
-import {collections,singlesRows,openPlans} from './src/encounters.js';
+import {collections,singlesRows,openPlans,singlesContacts,dinnerDates} from './src/encounters.js';
 import {outings} from './src/outings.js';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -60,10 +60,13 @@ export function discoveryPages(dir){
    publish(path,page,list.length>0);
  }
  const {travel,social,singles}=collections(live,today,new Date());
+ const dinners=dinnerDates(new Date());
+ const dinnerLinks=dinners.length?'<h3>Cenas de Timeleft · Miraflores o San Isidro</h3><p>Miércoles de enero de 2027 a las 20:00. Entrada S/ 22.99. Comida y bebidas aparte.</p><ul class="picks">'+dinners.map(({date,url})=>'<li><a href="'+esc(url)+'">'+Number(date.slice(-2))+' de enero ↗</a></li>').join('')+'</ul>':'';
  const socialGuide='<p>¿Vas por tu cuenta? Elige una actividad que te interese y consulta si puedes inscribirte individualmente. Para una primera salida elige un lugar público y coordina con el organizador.</p>'+
  '<h2>Encuentros para solteros de 18 años o más</h2>'+(singles.length?cards(singles):'<p>Por ahora no hay encuentros confirmados. Solo incluimos aquí convocatorias explícitas para solteros adultos.</p>')+
  '<p><a href="https://www.citasrapidas.pe/calendario">Consultar el calendario de Citas Rápidas →</a></p>'+
- '<h2>Planes abiertos en Lima</h2><p>Para socializar sin formato de citas. Consulta fechas, precios y cupos con cada organizador.</p><ul class="picks">'+openPlans.map(([title,,url])=>'<li><a href="'+esc(url)+'">'+esc(title)+' ↗</a></li>').join('')+'</ul>'+
+ '<h2>Más opciones para solteros</h2><p>Sin fecha confirmada. Consulta al organizador antes de planificar tu salida.</p><ul class="picks">'+singlesContacts.map(([title,,url])=>'<li><a href="'+esc(url)+'">'+esc(title)+' ↗</a></li>').join('')+'</ul>'+
+ '<h2>Planes abiertos en Lima</h2><p>Para socializar sin formato de citas. Consulta fechas, precios y cupos con cada organizador.</p>'+dinnerLinks+'<ul class="picks">'+openPlans.map(([title,,url])=>'<li><a href="'+esc(url)+'">'+esc(title)+' ↗</a></li>').join('')+'</ul>'+
  '<h2>Para conocer gente a través de una afición</h2><p>Prueba una caminata o un taller. Estas propuestas no son citas. Revisa edades, nivel y condiciones de participación en la fuente.</p>'+cards(social)+
  '<p><a href="/contacto.html?tipo=eventos">Proponer un encuentro organizado</a> · <a href="/">Volver a la agenda</a></p>';
  publish('/conocer-gente.html',template('Planes para conocer gente en Perú y encuentros para solteros','Ideas para salir por tu cuenta, compartir aficiones y encontrar eventos para solteros adultos.','/conocer-gente.html',socialGuide,null));

@@ -23,3 +23,10 @@ test('Adult age ranges and separate dated listings',()=>{
  assert.deepEqual(dates('2027-02-13','19:31'),['2027-04-03']);
  assert.deepEqual(dates('2027-04-04','10:00'),[]);
 });
+
+import {dinnerDates} from '../src/encounters.js';
+test('Social dinners expire independently in Peru',()=>{
+ assert.equal(dinnerDates(new Date('2026-12-31T14:00Z')).length,4);
+ assert.equal(dinnerDates(new Date('2027-01-07T01:00Z'))[0].date,'2027-01-13');
+ assert.deepEqual(dinnerDates(new Date('2027-01-28T01:00Z')),[]);
+});
