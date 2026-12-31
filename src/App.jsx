@@ -1,5 +1,5 @@
 import PlaceSearch from './PlaceSearch';
-import {collections} from './encounters.js';
+import {collections,singlesRows,openPlans} from './encounters.js';
 import {plans,similar,seasonal} from './picks';
 import './picks.css';
 import {outings} from './outings';
@@ -25,7 +25,7 @@ import {
 } from './catalog';
 import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura,...singlesRows]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
@@ -121,6 +121,7 @@ function formatSession(iso, lang) {
   }).format(new Date(iso));
 }
 function ageLabel(item, t) {
+  if (item.maxAge && item.minAge) return item.minAge+'–'+item.maxAge+' '+t.years;
   if (item.minAge === 0) return t.allAges;
   if (Number.isInteger(item.minAge)) return `${t.ageFrom} ${item.minAge} ${t.years}`;
   return t.unknown;
@@ -284,7 +285,7 @@ function Explore({live,es,lang,today,now}){
   const modes=es?{travel:'Viajar por Perú',social:'Conocer gente',singles:'Solteros 18+'}:{travel:'Travel Peru',social:'Meet people',singles:'Singles 18+'};
   const pick=groups[mode], seen=new Set();
   const choices=pick.filter(x=>{
-    const key=mode==='travel'?x.district:x.title;
+    const key=mode==='travel'?x.district:mode==='singles'?x.id:x.title;
     if(seen.has(key))return false;
     seen.add(key);return true;
   }).slice(0,3);
@@ -299,9 +300,16 @@ function Explore({live,es,lang,today,now}){
       <div className="rp-options">
         {mode==='social'&&<p>{es?'Ideas para compartir una afición. Son actividades abiertas, sin formato de citas.':'Explore a shared interest. These are not dating events.'}</p>}
         {choices.map(x=><a key={x.id} href={eventHref(x)} onClick={()=>countAction('ficha')}>
-          <time dateTime={x.nextDay}>{formatDay(x.nextDay,lang)}</time><span>{x.title}<small>{[x.district,x.department,x.price].filter(Boolean).join(' · ')}</small></span><b>↗</b></a>)}
-        {!choices.length&&<><p>{es?'Aún no hay fechas confirmadas en esta selección.':'No confirmed dates in this selection yet.'}</p>
-          {mode==='singles'&&<button type="button" onClick={()=>change('social')}>{es?'Ver actividades para conocer gente':'See ways to meet people'} →</button>}
+          <time dateTime={x.nextDay}>{formatDay(x.nextDay,lang)}</time><span>{x.title}<small>{[x.district,x.department,x.price,mode==='singles'&&x.slots?.[x.nextDay]?.[0]].filter(Boolean).join(' · ')}</small></span><b>↗</b></a>)}
+        {mode==='singles'&&<>
+          {!choices.length&&<p>{es?'Consulta las próximas convocatorias de citas rápidas.':'Check for upcoming speed dating dates.'}</p>}
+          <a href="https://www.citasrapidas.pe/calendario">{es?'Calendario de Citas Rápidas':'Speed dating calendar'} ↗</a>
+          <p>{es?'También en Lima · Planes abiertos para socializar, sin formato de citas. Consulta fechas y cupos.':'Also in Lima · Open social activities, not dating events. Check dates and availability.'}</p>
+          {openPlans.map(([title,en,url])=><a key={url} href={url}>{es?title:en} ↗</a>)}
+          <button type="button" onClick={()=>change('social')}>{es?'Más planes para conocer gente':'More social plans'} →</button>
+          <a href="/contacto.html?tipo=eventos">{es?'Proponer un encuentro para solteros':'Submit a singles event'} ↗</a>
+        </>}
+        {!choices.length&&mode!=='singles'&&<><p>{es?'Aún no hay fechas confirmadas en esta selección.':'No confirmed dates in this selection yet.'}</p>
           <a href="/contacto.html?tipo=eventos">{es?'Proponer un evento':'Submit an event'} ↗</a></>}
       </div>
     </div>
