@@ -35,3 +35,17 @@ export const openPlans = [
   ['Cena en grupo con Timeleft','Group dinner with Timeleft','https://timeleft.com/es/lima/'],
   ['Intercambio de idiomas y baile con Gringo Tuesdays','Language exchange and dancing with Gringo Tuesdays','https://www.gringotuesdays.co/lima']
 ];
+
+export const singlesContacts = [
+  ['Cupi2 · Citas en Miraflores','Cupi2 · Speed dating in Miraflores','https://www.cupi2.com/home.php'],
+  ['Paseos para solteros','Outings for singles','https://www.citasrapidas.pe/paseos'],
+  ['Citas virtuales','Online speed dating','https://www.citasrapidas.pe/citas-rapidas-virtuales'],
+  ['Citas rápidas en Arequipa','Speed dating in Arequipa','https://www.citasrapidas.pe/arequipa'],
+  ['Citas rápidas en Trujillo','Speed dating in Trujillo','https://www.citasrapidas.pe/trujillo']
+];
+
+export function dinnerDates(now) {
+  return ['06','13','20','27'].map(day=>'2027-01-'+day)
+    .filter(date=>Date.parse(date+'T20:00:00-05:00')>now.getTime())
+    .map(date=>({date,url:'https://timeleft.com/es/lima/events/'+date+'-2000-dinner/'}));
+}

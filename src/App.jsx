@@ -1,5 +1,5 @@
 import PlaceSearch from './PlaceSearch';
-import {collections,singlesRows,openPlans} from './encounters.js';
+import {collections,singlesRows,openPlans,singlesContacts,dinnerDates} from './encounters.js';
 import {plans,similar,seasonal} from './picks';
 import './picks.css';
 import {outings} from './outings';
@@ -281,6 +281,7 @@ function countAction(action){
 }
 function Explore({live,es,lang,today,now}){
   const [mode,change]=useState('travel');
+  const dinners=dinnerDates(now);
   const groups=collections(live,today,now);
   const modes=es?{travel:'Viajar por Perú',social:'Conocer gente',singles:'Solteros 18+'}:{travel:'Travel Peru',social:'Meet people',singles:'Singles 18+'};
   const pick=groups[mode], seen=new Set();
@@ -304,8 +305,20 @@ function Explore({live,es,lang,today,now}){
         {mode==='singles'&&<>
           {!choices.length&&<p>{es?'Consulta las próximas convocatorias de citas rápidas.':'Check for upcoming speed dating dates.'}</p>}
           <a href="https://www.citasrapidas.pe/calendario">{es?'Calendario de Citas Rápidas':'Speed dating calendar'} ↗</a>
+          <details>
+            <summary style={{cursor:'pointer',fontWeight:700,color:'#553797'}}>{es?'Más opciones para solteros · Lima, Arequipa, Trujillo y en línea':'More options · Lima, Arequipa, Trujillo and online'}</summary>
+            <small>{es?'Sin fecha confirmada. Consulta la próxima convocatoria con el organizador.':'No confirmed dates. Ask the organizer about future events.'}</small>
+            {singlesContacts.map(([title,en,url])=><a key={url} href={url}>{es?title:en} ↗</a>)}
+          </details>
           <p>{es?'También en Lima · Planes abiertos para socializar, sin formato de citas. Consulta fechas y cupos.':'Also in Lima · Open social activities, not dating events. Check dates and availability.'}</p>
-          {openPlans.map(([title,en,url])=><a key={url} href={url}>{es?title:en} ↗</a>)}
+          {dinners.length>0&&<div>
+            <strong>{es?'Cenas de Timeleft · Miraflores o San Isidro':'Timeleft dinners · Miraflores or San Isidro'}</strong>
+            <small>{es?'20:00 · Entrada S/ 22.99. Comida y bebidas aparte.':'8 pm · S/ 22.99 entry. Food and drinks extra.'}</small>
+            <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:8}}>
+              {dinners.map(({date,url})=><a key={date} href={url} style={{background:'#f1edff',color:'#482895',padding:'10px 12px',borderRadius:18}}>{formatDay(date,lang)} ↗</a>)}
+            </div>
+          </div>}
+          {openPlans.slice(dinners.length?1:0).map(([title,en,url])=><a key={url} href={url}>{es?title:en} ↗</a>)}
           <button type="button" onClick={()=>change('social')}>{es?'Más planes para conocer gente':'More social plans'} →</button>
           <a href="/contacto.html?tipo=eventos">{es?'Proponer un encuentro para solteros':'Submit a singles event'} ↗</a>
         </>}
