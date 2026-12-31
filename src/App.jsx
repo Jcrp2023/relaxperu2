@@ -1,4 +1,3 @@
-import concerts from './data/concerts.json';
 import PlaceSearch from './PlaceSearch';
 import {collections,singlesRows,openPlans,singlesContacts,dinnerDates} from './encounters.js';
 import {plans,similar,seasonal} from './picks';
@@ -26,7 +25,7 @@ import {
 } from './catalog';
 import { calendarCounts, routeDefaults, routeHref, visibleDays } from './agenda-view';
 
-const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura,...singlesRows,...concerts]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
+const catalogActivities = dedupeActivities([...compileAgenda([...agenda,...cultura,...singlesRows]), ...outings,...touristActivities, ...localAgenda, ...activities, ...autoActivities, ...vaopeActivities]).map(item=>classifications[item.id]?{...item,...classifications[item.id]}:item);
 const localActivities = catalogActivities;
 
 const categoryKeys = ['all', ...agendaCategories, 'other'];
