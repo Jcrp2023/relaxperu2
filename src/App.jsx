@@ -412,6 +412,9 @@ export default function App() {
     item,
     day: route.exactDate || visibleDays(item, today, clock, route.when).find(date => !inCalendar || date.startsWith(month))
   }));
+  const districtConcerts=useMemo(()=>route.district && route.view==='agenda' && ['all','concerts'].includes(route.agenda)
+    ? filterActivities(localActivities,{district:route.district,region:route.region,province:route.province,city:route.city,agenda:'concerts'},today,clock)
+        .filter(x=>x.kind==='event' && editorialStatus(x)!=='cancelled') : [],[pool,route,today,clock]);
   const shown = inCalendar ? results.filter(result => result.day) : results;
   const sortKey=({day,item})=>{
     const h=firstTime(item,day);
@@ -570,6 +573,7 @@ export default function App() {
           {shown.length ? <div className={compact?'cards-grid compact':'cards-grid'}>{shown.map(({ item, day }) => <Card clock={clock} now={now} key={item.id} item={item} route={route} saved={favorites.includes(item.id)}
             date={day} lang={lang} t={t} onSave={save} onRoute={link}/>)}</div>
             : extras.length ? null : <div className="empty-state"><h3>{favoritesOnly && !favorites.length ? t.noSaved : t.noResults}</h3>
+              {districtConcerts.length>0 && <a className="primary-button" href={routeHref({district:route.district,city:route.city,region:route.region,province:route.province,agenda:'concerts'})}>{es?'Ver conciertos en':'See concerts in'} {route.district} ({districtConcerts.length}) →</a>}
               <button className="text-button" onClick={()=>{setAllDay(true);update({...routeDefaults,view:route.view})}}>{t.clear}</button><p>{favoritesOnly && !favorites.length ? t.noSavedText : inCalendar ? t.noCalendar : t.noResultsText}</p></div>}
           {extras.length>0 && <section id="visitas" className="visits"><h2>{es?'Visitas con horario habitual':'Regular visiting hours'} · {extras.length}</h2>
             <p>{es?'Confirma horarios y cierres especiales antes de salir. Estas visitas se cuentan aparte.':'Check hours and closures before visiting. These are counted separately.'}</p>
