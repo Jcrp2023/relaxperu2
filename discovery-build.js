@@ -23,7 +23,7 @@ export function discoveryPages(dir){
    return page.replace('</head>','<link rel="stylesheet" href="/legal.css" id="rp-intro"></head>').replace('<div id="root"></div>',()=>'<div id="root"><header><a href="/">✳ relaxperú.</a> · <a href="/turismo-peru.html">Turismo</a></header><main><article><h1>'+esc(title)+'</h1>'+html+'</article></main></div>');
  };
  const today=limaDate(), now=new Date(today+'T00:00:00-05:00');
- const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura'),...singlesRows]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
+ const items=dedupeActivities([...compileAgenda([...data('agenda'),...data('cultura'),...singlesRows,...data('concerts')]),...outings,...touristActivities,...localAgenda,...activities,...data('auto-activities'),...data('vaope-activities')]);
  const live=plans(items,today);
  const cards=list=>'<ul class="picks">'+list.map(i=>'<li><a href="'+eventHref(i)+'"><strong>'+esc(i.title)+'</strong><br>'+esc([i.nextDay.split('-').reverse().join('/'),i.district,i.city,i.price].filter(Boolean).join(' · '))+'</a></li>').join('')+'</ul>';
  const urls=['/','/contacto.html','/publicidad.html'];

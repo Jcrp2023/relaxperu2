@@ -176,7 +176,7 @@ export function filterActivities(items, {
     if (exactDate && (exactDate < today || !dates.includes(exactDate))) return false;
     if (['today', 'week', 'weekend', 'month'].includes(when) && !dates.some(date => date >= start && date <= end && (!exactDate || date === exactDate))) return false;
     if (when === 'explore' && (item.kind === 'event' || dates.length)) return false;
-    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, regionOf(item), provinceOf(item), item.organizer, item.district, item.venue, item.source, ...(item.tags || [])].join(' ')).includes(needle)) return false;
+    if (needle && !normalized([item.title, item.titleEn, item.description, item.descriptionEn, item.city, regionOf(item), provinceOf(item), item.organizer, item.district, item.venue, item.source, item.ticketUrl?.split('/')[2], ...Object.values(item.sales || {}).map(url=>url.split('/')[2]), ...(item.tags || [])].join(' ')).includes(needle)) return false;
     return true;
   }).sort((a, b) => {
     const ad = upcomingDate(a, today, now) || '9999';
