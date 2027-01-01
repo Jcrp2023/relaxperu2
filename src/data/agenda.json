@@ -26040,5 +26040,286 @@
     "ticketUrl": "https://www.joinnus.com/events/concerts/lima-aleks-syntek-tour-35-aniversario-81270",
     "reviewedAt": "2026-12-31",
     "tags": []
+  },
+  {
+    "title": "Venecia Run 10K",
+    "date": "2027-01-03",
+    "time": "08:00",
+    "venue": "Playa Venecia",
+    "district": "Villa El Salvador",
+    "price": "Consultar por distancia",
+    "organizer": "Club Deportivo Escorpiones Perú",
+    "category": "Deporte",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "sports",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "url": "https://www.running4peru.com/eventos/carrera-venecia-run-2027",
+    "reviewedAt": "2027-01-01",
+    "kids": true
+  },
+  {
+    "title": "San Bar 10K",
+    "date": "2027-01-09",
+    "time": "",
+    "venue": "Parque Principal Los Vientos",
+    "district": "San Bartolo",
+    "price": "Consultar",
+    "organizer": "Sports United",
+    "category": "Deporte",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "sports",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "url": "https://www.running4peru.com/eventos/carrera-san-bartolo-10k-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Media Maratón Ciudad de Mollendo",
+    "date": "2027-01-17",
+    "time": "",
+    "venue": "Primera Playa",
+    "district": "Mollendo",
+    "price": "S/ 60 hasta el 13 de enero según cupos",
+    "organizer": "Event Sports Perú",
+    "category": "Deporte",
+    "province": "Islay",
+    "department": "Arequipa",
+    "city": "Mollendo",
+    "interest": "sports",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "url": "https://www.running4peru.com/eventos/media-maraton-ciudad-de-mollendo-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Santa María 7.5K Run by Tottus",
+    "date": "2027-01-30",
+    "time": "08:00",
+    "venue": "Arco de ingreso a Santa María del Mar",
+    "district": "Santa María del Mar",
+    "price": "Consultar por distancia",
+    "organizer": "Sports Perú Entertainment",
+    "category": "Deporte",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "sports",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "url": "https://www.running4peru.com/eventos/santa-maria-7-5k-run-by-tottus-2027",
+    "reviewedAt": "2027-01-01",
+    "kids": true
+  },
+  {
+    "title": "Bithon Huarmey",
+    "date": "2027-01-17",
+    "time": "08:00",
+    "venue": "Huarmey · punto exacto por confirmar",
+    "district": "Huarmey",
+    "price": "S/ 128",
+    "organizer": "Sports United",
+    "category": "Deporte",
+    "province": "Huarmey",
+    "department": "Áncash",
+    "city": "Huarmey",
+    "interest": "sports",
+    "tags": [
+      "Deporte",
+      "Verano 2027"
+    ],
+    "url": "https://www.running4peru.com/eventos/bithon-ancash?amp=1",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-07",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-12",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-14",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-19",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-21",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-26",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Taller para ser clown · Curso de siete sesiones",
+    "date": "2027-01-28",
+    "time": "18:30",
+    "venue": "Centro Cultural CAFAE-SE · Av. Arequipa 2985",
+    "district": "San Isidro",
+    "price": "S/ 190 por el curso",
+    "organizer": "Grupo Puesta",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://puroteatro.pe/clasificados/taller-para-ser-clown-grupo-puesta-2027",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Festival de la Chicha",
+    "date": "2027-01-30",
+    "time": "15:00",
+    "venue": "Estadio San Marcos · Ciudad Universitaria",
+    "district": "Cercado de Lima",
+    "price": "Consultar",
+    "organizer": "Prodisar",
+    "category": "Concierto",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "shows",
+    "tags": [
+      "Concierto",
+      "Verano 2027"
+    ],
+    "url": "https://www.ticketmaster.pe/event/festival-de-la-chicha",
+    "reviewedAt": "2027-01-01"
+  },
+  {
+    "title": "Asichiq XV Aniversario · Job Mansilla",
+    "date": "2027-01-30",
+    "time": "20:00",
+    "venue": "Teatro Canout",
+    "district": "Miraflores",
+    "price": "Consultar",
+    "category": "Teatro",
+    "province": "Lima",
+    "department": "Lima",
+    "city": "Lima",
+    "interest": "culture",
+    "tags": [
+      "Teatro",
+      "Verano 2027"
+    ],
+    "url": "https://www.teleticket.com.pe/city/lima-9373/venue/teatro-canout-95307/?affiliate=EBE",
+    "reviewedAt": "2027-01-01"
   }
 ]
